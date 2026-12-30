@@ -1,0 +1,94 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+checked Core 5.3
+checked Bound00 32.28
+checked Bound03 32.3
+checked Bound04 32.45
+checked Bound02 32.89
+checked Bound01 33.05
+checked Bound09 64.8
+checked Bound05 65.0
+checked Bound08 65.28
+checked Bound07 65.44
+checked Bound06 65.81
+checked Bound12 97.75
+checked Bound11 98.67
+checked Bound14 98.7
+checked Bound10 99.2
+checked Bound13 100.69
+checked Bound15 126.2
+checked Bound16 126.97
+checked Bound17 127.42
+checked Bound18 127.62
+checked Bound19 128.83
+checked Bound20 153.56
+checked Bound21 154.34
+checked Bound22 154.41
+checked Bound23 154.45
+checked Bound24 155.45
+checked Bound25 186.22
+checked Bound27 186.86
+checked Bound28 187.27
+checked Bound26 187.73
+checked Bound29 188.0
+checked Bound30 216.16
+checked Bound32 216.55
+checked Bound31 216.61
+checked Bound33 218.03
+checked Bound34 218.44
+checked Bound36 246.5
+checked Bound35 247.62
+checked Bound38 248.58
+checked Bound37 248.64
+checked Bound39 249.78
+checked Bound40 278.0
+checked Bound41 278.89
+checked Bound42 279.62
+checked Bound44 281.3
+checked Bound43 281.39
+checked Bound45 314.22
+checked Bound46 315.81
+checked Bound47 316.11
+checked Bound48 317.92
+checked Bound49 318.62
+checked Bound50 344.44
+checked Bound51 347.22
+checked Bound52 347.67
+checked Bound53 349.91
+checked Bound54 350.48
+checked Bound55 378.38
+checked Bound56 380.92
+checked Bound57 382.0
+checked Bound59 385.38
+checked Bound58 385.41
+checked Bound60 414.73
+checked Bound61 417.52
+checked Bound62 419.19
+checked Bound63 423.7
+'Four.four_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Four 430.77
+checked Arith 437.03
+checked Dual 444.39
+checked Span 463.14
+checked Split 487.08
+checked Weight 497.77
+checked Network 506.67
+'Four.four_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Rotation 518.25
+checked Sites 528.67
+'Four.strict_four_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.example₄_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.example₆_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Examples 541.59
+'Four.covered6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked SixCertificate 684.39
+'Four.six_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Six 695.64
+'Four.six_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Optimum 707.66
+PASS 78 source modules

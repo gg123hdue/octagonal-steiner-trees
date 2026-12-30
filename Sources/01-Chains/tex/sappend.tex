@@ -1,0 +1,45 @@
+\section{Verification and scope}\label{ss:repro}
+The comparison in \eqref{eq:headline} uses only \cref{ss:intro,sl:split,ss:four}. The two local theorems use the rows and matrix identities in \cref{ss:basis,ss:separation,ss:growth}. The strip and chain bounds use separate computer-assisted arguments.
+
+\step{Automated checks}
+From the archive root run \texttt{python checks/reproduce.py} using Python 3.10 or later. No linear programming library, remote data or network service is used in the checks.
+\begin{itemize}
+\item \texttt{four.py} checks the six templates and all support words. \texttt{four\_replay.py} repeats this with normalization at the last pair and direct testing on primal rays, without a certificate file.
+\item \texttt{short\_proof.py} checks the small separating table, all 105 tree names and the explicit inverse choices for \cref{sl:basis}. \texttt{stability.py} checks 48 vertices and all 324 opposite-sign vertex pairs on the section. It also verifies the gap with individual dual vectors for all 104 competitors against both signs through \(\rho\). The additional checker \texttt{whole\_ball.py} tests the competing placements through radius \(1/2\) by cutting the movement ball with each of the two comparison half-spaces.
+\item \texttt{modulus.py} checks the contact gradients, determinant, quotient estimate, all 510 rank inequalities and both signs on the 55 spanning trees. It verifies the primal and dual bases realizing the sharp lower constant.
+\item \texttt{six\_exact.py} checks the optimum and dimension of every topology on \(P\) and \(Q\). There are 18 distinct levels for \(P\) and 11 for \(Q\). The highest dimensions on nonoptimal topologies need not obey local optimality conditions for the unrestricted network.
+\item \texttt{family\_verify.py}, \texttt{family\_rank.py} and \texttt{family\_mst.py} verify \cref{ss:family}. A cost triple \((a,b,d)\) denotes \((a+br)/d\), with \(d>0\). Infinity in the parameter table means the ray \((0,1)\). Boundary values are evaluated homogeneously.
+\item \texttt{strips.py} constructs the ten directed graphs for positive \(t\) and for zero. It checks all potential inequalities of \cref{ss:stripcert,ss:stripzero} and recovers the equality moves. No table of admissible arcs is taken on trust. The script \texttt{strip\_formula.py} verifies the construction identities and sample contact sets.
+\item \texttt{chains.py} checks the fifteen additional graphs and twelve short walks of \cref{ss:chainproof}. The graphs have 557 non-sink states and 934 arcs in total. It checks the charge certificates for each interval and the final change of frame.
+\end{itemize}
+
+\step{How the witnesses were found}
+Numerical optimization suggested active columns for some of the six-point witnesses. Linear equations then recover rational pairs. Only primal feasibility, dual inequalities, rank and exact order enter the certificates. In particular, the generation of a partition need not be trusted to find every corner. Full coverage and the endpoint checks are imposed by the verifier. For a second implementation one can instead give the four free junctions eight real coordinates and introduce one length variable per edge bounded below by the eight supporting linear forms.
+
+\step{Scope and disclosure}
+The separate \texttt{Lean-Four-Six} archive verifies the coordinate and finite parts of the four- and six-terminal comparisons in Lean. The passage from networks to the indicated tree types, the stability and strip arguments and any general lower bound lie outside that verification. This paper uses no all-cardinality lower bound. OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Cieslik}
+D. Cie\'slik, \href{https://math-inf.uni-greifswald.de/storages/uni-greifswald/fakultaet/mnf/mathinf/boldt/pdf-dateien/cieslik-steiner-ratio.pdf\#page=53}{\emph{The Steiner Ratio of Metric Spaces. A Report}}, University of Greifswald, \S4.8, table following Theorem 4.8.2 and reference [246].
+\bibitem{Du}
+D.-Z. Du, B. Gao, R. L. Graham, Z.-C. Liu and P.-J. Wan,
+\href{https://link.springer.com/content/pdf/10.1007/BF02189328.pdf\#page=14}{Minimum Steiner trees in normed planes},
+\emph{Discrete Comput. Geom.} \textbf{9} (1993), 351--370.
+\bibitem{Lee}
+D. T. Lee, C. F. Shen and C. L. Ding,
+\href{https://doi.org/10.1109/ISCAS.1995.523734}{On Steiner tree problem with \(45^\circ\) routing},
+\emph{Proc. IEEE ISCAS}, vol. 3 (1995), 1680--1682.
+\bibitem{Schulze}
+A. Schulze,
+\href{https://kups.ub.uni-koeln.de/2519/1/AnnaSchulze.pdf\#page=18}{\emph{Approximation Algorithms for Network Design Problems}},
+doctoral thesis, University of Cologne, 2008.
+\bibitem{Swanepoel}
+K. J. Swanepoel, \href{https://arxiv.org/abs/math/0603616}{The local Steiner problem in finite-dimensional normed spaces}, \emph{Discrete Comput. Geom.} \textbf{37} (2007), 419--442.
+\bibitem{Wan}
+P.-J. Wan, D.-Z. Du and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/97_01_steiner_ratio.pdf}{The Steiner ratio for the dual normed plane},
+\emph{Discrete Math.} \textbf{171} (1997), 261--275.
+\end{thebibliography}
+\endgroup

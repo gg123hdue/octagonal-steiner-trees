@@ -1,0 +1,78 @@
+
+\clearpage
+\normalsize
+\lhead{\sffamily\footnotesize\color{teal}PROOF RECORD}
+\phantomsection
+\addcontentsline{toc}{section}{Dependencies and exact checks}
+\section*{Dependencies and exact checks}
+
+The input results are the ordered-price formulas, the
+geometric reductions and a fixed-development theorem. The
+following key locates the input texts in the accompanying archive.
+The consolidated price theorem appears in the companion paper
+\emph{A sharp disk-to-plane inequality for eight terminals
+in the regular octagonal norm}. The references below also
+preserve earlier details on fixed developments. The detailed input lists in the three
+parts specify which assertions are needed.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Key&Material used&File\\\midrule
+{[D]}&Disk geometry and regular selection&
+\texttt{source/ordered-reduction.tex}\\
+{[U]}&Rank, uncrossing and lower tables&\texttt{Uncrossing.pdf}\\
+{[C]}&Price forms and split arithmetic&\texttt{One-Chord.pdf}\\
+{[T]}&Plane minimum and fixed demands&\texttt{One-Pair-Transfer.pdf}\\
+{[E]}&Exceptional diagrams&\texttt{Plane-Equality.pdf}\\
+{[P]}&Prescribed marked positions&\texttt{Prescribed-Developments.pdf}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof checks use the ordered field $\mathbb Q(\sqrt2)$.
+For a number $(a+b\sqrt2)/d$ use integers with $d>0$.
+For opposite signs of $a,b$ compare $a^2$ and $2b^2$.
+Normalization, elimination, tests on faces and comparisons
+of geometric models all use this order.
+
+\begin{itemize}
+\item Part~I. Run \texttt{ordinary.py} for the 939 templates,
+pair alignments, stabilizers and counts. Run
+\texttt{ordinary\_examples.py} and \texttt{distance\_twins.py}
+for the examples and the exchanged pairs.
+\item Part~II. Run \texttt{gap.py} for the 75 templates,
+exceptional tests and counts. Run \texttt{gap\_table.py}
+for the 21 printed rows and \texttt{gap\_jump.py} for
+the limiting distance.
+\item Part~III. Run \texttt{split.py} for the small factors,
+joins, tables and deformation. This test independently solves
+the contact systems by elimination with arbitrary-size integers.
+\end{itemize}
+
+The first programs in Parts~I and II compile the large
+enumerators with integer-overflow and undefined-behavior traps.
+All other checks above need only standard Python with assertions.
+The scripts check the finite parts of the argument. OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript. The discrete
+reductions and geometric lemmas require mathematical verification.
+
+The supplementary query \texttt{plane\_query.py} takes
+seven lengths in $\mathbb Q(\sqrt2)$. It returns all classes
+at $Q<T$. At $Q=T$ it returns all active rank partitions
+and one certified split example. The optional flag
+\texttt{--full} includes coordinates and arms.
+The small direct models used by this query are checked
+against \texttt{split-models.json} by \texttt{split.py}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{du} D.-Z. Du, B. Gao, R. L. Graham, Z.-C. Liu and P.-J. Wan,
+\href{https://doi.org/10.1007/BF02189328}{Minimum Steiner trees
+in normed planes}, \emph{Discrete Comput. Geom.} \textbf{9}
+(1993), 351--370.
+\bibitem{it} A. O. Ivanov and A. A. Tuzhilin,
+\href{https://geodesic.mathdoc.fr/item/SM_2006_197_9_a3/}{Uniqueness
+of Steiner minimal trees on boundaries},
+\emph{Sb. Math.} \textbf{197} (2006), 1309--1340.
+\end{thebibliography}
+\endgroup
+\end{document}

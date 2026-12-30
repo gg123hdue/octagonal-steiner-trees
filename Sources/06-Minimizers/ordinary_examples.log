@@ -1,0 +1,10 @@
+corner M 23 classes, 0 symmetric, Q (67-3r)/8 T (19+31r)/8
+strict eight 8 classes, 0 symmetric, Q (1436+1361r)/398 T (-235+1355r)/199
+integer seven 7 classes, 0 symmetric, Q (2846+1409r)/4 T (1428+701r)/2
+integer twenty-one 21 classes, 0 symmetric, Q (435+33r)/7 T (215+43r)/4
+constant 1 classes, 1 symmetric, Q (37+3r)/7 T (9+2r)/2
+symmetric corner 9 classes, 1 symmetric, Q (64-5r)/8 T (16+29r)/8
+symmetric overlap 5 classes, 1 symmetric, Q 15-6r T (40+4r)/7
+first segment 23 classes, 0 symmetric, Q (171-35r)/16 T (75+33r)/16
+second segment 23 classes, 0 symmetric, Q (953-33r)/112 T (3319+219r)/448
+PASS. Exact supporting examples.

@@ -1,0 +1,150 @@
+Both cones lie in the nonnegative orthant.
+For $\eta_1$ in $40$ this follows from $[13,10,48]$, which reads
+\[
+       -u+(1+r)\eta_1/5-(1835+1307r)d_*/35\ge0 .
+\]
+For each set of $n-1$ independent target rows in dimension $n$,
+compute their common null line and keep the nonzero orientation
+satisfying all rows if it exists. This gives every extreme ray
+since its active rows have rank $n-1$. Normalize by the first
+positive coordinate and discard duplicates. The checks in
+\texttt{choices.py} give
+\[
+  \begin{array}{c|rrr}
+   i& n &\text{facets}&\text{rays}\\\hline
+   40&5&20&38\\
+   41&3&4&4
+  \end{array}
+\]
+In each case the rays have rank $n$ and those tight on each
+listed inequality have rank $n-1$. We prove sufficiency in
+Theorem~\ref{th:images} together with a sharper inverse statement.
+
+\subsection{How many affine maps are needed to recover a list?}
+Call a family of affine maps a reconstruction if, at every feasible
+tuple satisfying the conditions of Theorem~\ref{th:images}, at least one of the
+maps gives a list with those parameters, index and gap. The choice
+of the map is unrestricted. Input coordinates are
+$(u,v,\eta_1,\eta_2,d_*)$, $(\eta_2,\eta_3,d_*)$ and
+$(t,\eta_2,\eta_3,d_*)$ in cases $40,41,43$, respectively.
+
+\begin{theorem}\label{th:reconstruct}
+In all three cases one may prescribe $\lambda=(x_7-x_6)/x_6$
+arbitrarily in $[0,\infty)$. For every fixed $\lambda$ the least
+sizes of affine reconstructions in cases $40,41,43$ are
+$4,1,1$ respectively. There are continuous piecewise linear
+choices attaining these bounds. In case $40$ even recovering
+the first entry alone needs four affine maps, with or without
+prescribing $\lambda$.
+\end{theorem}
+\begin{proof}
+Work first with $\Delta_7=0$. For $i=40,41$ write $\widehat G$ for $G$
+with the seven omitted comparisons evaluated at $\Delta_7=0$ added back.
+Their indices are $19,20,44,46,58,66,91$. We construct first
+six increments with all comparisons met and an ordinary tie
+independent of $\Delta_7$. Thus we can finish by taking
+$\Delta_7=\lambda x_6$.
+
+\paragraph{Case $41$.}
+Solve the seven independent equations
+\[
+ M\xi=(\eta_2,\eta_3,d_*)^{\mathsf T},\qquad
+ b_{31}=b_{37}=b_{47}=d_*,\qquad \Delta_4=0 .
+\]
+To check $\widehat G\xi\ge0$, it suffices to substitute the four
+target rays. With $A=69+49r$ these can be taken as
+\[
+   (0,1,0),\quad (1+r,1,0),\quad (3+r,A,1),\quad(13+9r,A,1).
+\]
+Indeed put $\eta_3=A d_*+p$. The conditions are $p,d_*\ge0$ and
+$0\le \eta_2-(3+r)d_*\le(1+r)p+(10+8r)d_*$.
+
+\paragraph{Case $43$.}
+Solve the four equations of Theorem~\ref{th:images}
+with $\Delta_1=\Delta_3=\Delta_7=0$. Add
+$3(t+\eta_2+\eta_3+d_*)B_{43}$ to the first six increments.
+On each coordinate vector of $(t,\eta_2,\eta_3,d_*)$, substitution
+gives strictly positive first five increments and strict comparisons
+$b_l>d_*$ for all rows except $14,g7,g0$. The remaining rows are
+fixed by the four equations and the two direct lower bounds on
+the intercepts. The conclusion follows by nonnegative linear
+combination and the prescribed maximum test.
+
+\paragraph{Case $40$, upper bound.}
+Let $y=(u,v,\eta_1,\eta_2,d_*)^{\mathsf T}$ and impose
+\[
+            M\xi=y,\qquad G_{13}\xi=0,\qquad \Delta_1=z .
+\]
+These seven equations are independent. Write their solution as
+$\xi=Dy+wz$. In particular
+\[
+ w=\big(1,(-17+8r)/3,(14-9r)/3,0,0,(-11+12r)/6,0\big)^{\mathsf T}.
+\]
+Use $z=\max(Z_{12},Z_{37},Z_{48},Z_*)$ with the four forms
+\begin{align*}
+41 Z_{12}&=(54+33r)(u+v-\eta_2)+(508+356r)d_*,\\
+97 Z_{37}&=(156+72r)u+(114+75r)(v-\eta_2)+(1436+1006r)d_*,\\
+7 Z_{48}&=(1712+1210r)d_*,\\
+529 Z_*&=-(678+513r)u+(390+267r)\eta_1-(2656+1916r)d_* .
+\end{align*}
+Here the first three choices impose equality of the row indicated
+by the subscript. For any row $g$ of $\widehat G$, put
+$l_g(y,z)=gDy+(gw)z$. Check the following on the 38 target
+rays, using one choice throughout the rays of a given test.
+\begin{itemize}
+\item For the 62 rows with $gw\le0$, one has $l_g\ge0$ for
+each of the four choices.
+\item For 44 of the positive-slope rows there is at least one
+choice with $l_g\ge0$. For the remaining row, number 71,
+the inequality holds at $(Z_{12}+Z_*)/2$.
+\end{itemize}
+All these tests are linear in the target tuple, so they hold
+throughout the cone. In the positive-slope case the chosen
+maximum is at least the value tested. In the other case every
+choice passes. This proves feasibility using four linear maps.
+In all three cases the ordinary tie enforces the stated gap. This
+completes Theorem~\ref{th:images} and the reconstruction upper bounds.
+For fixed $\lambda$ the final increment is linear in the first six,
+so continuity is preserved.
+
+\paragraph{Case $40$, lower bound.}
+Consider four facets $[13,j,k]$ with
+\[
+           (j,k)=(12,28),\ (68,85),\ (11,37),\ (48,57).
+\]
+On each such facet a relatively open part satisfies $d_*>0$
+and $cu>d_*$. One can check this from the tight rays. The four sets have respectively
+$10,7,10,4$ tight rays, each set of rank four, with
+a positive $d_*$ somewhere and $cu>d_*$ somewhere. Add small
+positive multiples of the other tight rays to the latter ray.
+Thus the full parameter criterion holds on the required open part.
+
+Let $B$ have the three source rows $G_{13},G_j,G_k$.
+All have zero coefficient on the omitted increment
+$\Delta_7$. Every lift on this facet satisfies $B\xi=0$
+by positivity of the coefficients defining the facet.
+The ranks of $B$ and of its stack with $M$ are 3 and 7.
+Thus the lift in $\xi$ is forced, linear on the facet hyperplane,
+and its values there fill the four-dimensional space $\ker B$.
+Any two of the four matrices $B$ have stacked rank 5.
+
+Suppose finitely many affine scalar rules recover just
+$x_1=\Delta_1$. At least one rule must agree with the forced
+value identically on each of the four facet hyperplanes, since
+finitely many proper affine subspaces cannot cover a relatively
+open set. Such a rule is linear, as the hyperplane goes through
+zero. Substituting the rule for $z$ in $Dy+wz$ therefore gives a
+linear map whose image contains $\ker B$. If one rule worked on
+two of the hyperplanes its image would contain a space of dimension
+$4+4-(7-5)=6$, impossible for a map from five variables.
+Four rules are necessary.
+\end{proof}
+
+The freedom to prescribe $\lambda$ concerns existence of a lift.
+It need not hold with the first six list entries fixed.
+For $(10,22,25,36,53,62,62)$ one has $L=Q=f_{44}$. Replacing the
+last entry by $63$ gives
+\[
+       L=f_{43}=(1755+1074r)/14
+       \quad <\quad Q=(637+211r)/4 .
+\]

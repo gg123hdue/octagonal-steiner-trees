@@ -1,0 +1,33 @@
+PASS basis
+PASS separation
+PASS growth
+PASS phases
+PASS grid
+PASS fourpoints
+Matched 0-110001 37 62
+Matched 1-100011 14 18
+Matched 1-110001 25 37
+Matched 2-100011 39 62
+Matched 3-000111 37 62
+Matched limit-0-110001 35 62
+Matched limit-1-100011 4 1
+Matched limit-1-110001 12 14
+Matched limit-2-100011 26 30
+Matched limit-3-000111 27 38
+Matched M-0-110001 37 62
+Matched M-1-100011 14 18
+Matched M-1-110001 25 37
+Matched M-2-100011 58 87
+Matched M-3-000111 60 99
+Matched H-0-110001 36 66
+Matched H-1-100011 16 23
+Matched H-1-110001 32 54
+Matched H-2-100011 48 94
+Matched H-3-000111 28 51
+Matched A-0-110001 52 115
+Matched A-1-100011 21 21
+Matched A-1-110001 25 31
+Matched A-2-100011 63 102
+Matched A-3-000111 42 74
+PASS graph_tables
+The source table labels match the certificates and computed columns.

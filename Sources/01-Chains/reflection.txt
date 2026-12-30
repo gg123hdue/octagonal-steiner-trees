@@ -1,0 +1,2 @@
+Endpoint row maps, dual symmetry, four frames and all side labels verified.
+Four-site recurrence preserves the two-step difference.

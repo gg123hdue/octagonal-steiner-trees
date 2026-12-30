@@ -1,0 +1,45 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,tikz}
+\usepackage{microtype}
+\usepackage[labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={The Steiner ratio of the regular octagonal plane and all equality networks}}
+\input{byline}
+\begin{document}
+\title{\vspace{-1.45em}The Steiner ratio of the regular octagonal plane\\
+and all equality networks}
+\author{\bylineText}\date{\vspace{-1.1em}}
+\maketitle
+\begin{abstract}
+For the norm with a regular octagonal unit ball the
+infimum of Steiner length divided by minimum spanning tree
+length is \((7+\sqrt2)/10\). We give a six-terminal
+construction and a computer-assisted proof of the lower
+bound. Every equality set is assembled from scaled copies
+of the six-terminal model. Every optimal network at equality
+comes from such an assembly. The possibilities are finite
+but can grow exponentially in the number of terminals.
+The proof reduces an extremum
+on a marked disk to a single distance level. At that level
+a measure on spanning trees determines forces at the
+terminals. Eliminating ears tests those forces on subtrees
+of unknown total size. Exact computations and a Lean proof of the finite step
+cover 398 rows without a cardinality cutoff. To handle
+equality limits, we track separations of selected pairs on
+the disk boundary.
+\end{abstract}
+\input{intro}
+\input{disks}
+\input{directions}
+\input{unit}
+\input{equality}
+\input{networks}
+\input{formal}
+\input{references}
+\end{document}

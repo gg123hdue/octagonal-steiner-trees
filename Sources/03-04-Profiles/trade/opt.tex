@@ -1,0 +1,148 @@
+\section{Optimal records with two prescribed lists}\label{sec:opt}
+We use the same convention as Theorem~\ref{th:records}. In
+particular the recorded matrix is $H_h(x)$, and a record
+does not include the choice of merger ranks within a tie.
+Throughout this section $s=T(x,y)<Q(x)$.
+
+\begin{theorem}\label{th:multi}
+There are at most four minimizing records. This is sharp in
+each of $40,43$ even for strictly increasing $x$ and $y$
+with $0<y_l<x_l$ for every $l$. In $41$ the sharp bound
+is two.
+\end{theorem}
+
+Here is the full list of candidates. The letters are defined
+in Section 2. For $40$ allow $\mathrm B$ as well, joining
+$1,7$ and then attaching the pair, and use the same final
+exchange for $\mathrm B^+$ as for $\mathrm A^+,\mathrm C^+$.
+\[
+\begin{array}{c|l|l}
+ i & \text{types}&j\\\hline
+40&\mathrm A,\mathrm B,\mathrm C,\mathrm A^+,\mathrm B^+,\mathrm C^+&1,2\\
+41&\mathrm A&2,3\\
+43&\mathrm A,\mathrm B,\mathrm C,\mathrm D&2,3
+\end{array}
+\]
+For each type construct the matrix $H$, cost $W$ and centre
+$p^*$ as in Section 2. In the table of Section 1 the shifts
+for $\mathrm B$ in $40$ are those for $\mathrm C$ with
+$\Delta_5$ set to zero in the shifts only. In $40$ the plus
+change on any of the three types increases $W$ by
+$2(4r-5)\Delta_7/7$, changes the rank from 6 to 7 and adds
+$(2-r)\Delta_7,r\Delta_7$ to the two shifts, respectively.
+For $\mathrm B3$ in $43$ use the shift of $\mathrm C3$.
+These identities follow from the seven step lists.
+
+\paragraph{The test.}
+Ignore $W>s$. For the rest put
+\[
+ l(H)=\min\{l:x_l=H_{13}\},\qquad
+ D(H)=H_{13}-y_{l(H)},\qquad
+ G(H)=\min_j \Gamma_j(s).
+\]
+Keep $H$ precisely if $G(H)\le D(H)$.
+For $W=s$ the only possible record for this matrix is the
+centre. For $W<s$ use
+\[
+         p=p^*+(s-W)D_{u_j}
+            \quad\text{for each }j\text{ attaining }G(H).
+\]
+Identify repetitions. The resulting records are exactly all
+the minimizers.
+
+\begin{proof}
+For any $H$, the two blocks containing $1,3$ just below
+their common level can be merged first among all mergers
+at this level. This keeps the entire matrix and realizes
+rank $l(H)$ for the pair. Since all other pairs can meet
+their full $H$ in the construction, this refinement is
+sufficient. Conversely no refinement gives a smaller
+demand than $y_{l(H)}$ at the pair. Lemma~\ref{lem:input}
+and the support maxima therefore give the stated test.
+If $W<s$ we must have equality $D(H)=G(H)$ at a retained
+matrix. A strict inequality would persist at a slightly
+lower budget. Hence the equality case of the support
+maximum gives precisely the stated positions. At $W=s$
+the position polytope is a point.
+
+To see that the candidate list suffices, start with any
+minimizer and a realizing history, without yet changing the
+rank. Choose a maximizing heading $j$ for its chord. Apply
+the assignment in \eqref{eq:transport}. The original maximum
+of $W$ and $Z_j-a_j(x_k-y_k)$ is at most $s$, and the
+assigned maximum is at least $s$ by Theorem~\ref{th:two}.
+Each arm has weakly decreased. Thus at least one arm
+agrees at $s$. It follows that either $W=W'$ or
+\[
+             Z_j-a_j x_k=Z'_j-a_jx_{k'} .
+\]
+For the second alternative use $k\ge k'$ and the order of
+$y$. Both differences are nonnegative on all seven step
+lists. In the second alternative, on every step list where
+equality holds the history and the assigned reference have
+the same 28 demands. In the first alternative use the
+intersection test of Theorem~\ref{th:records} with the
+candidate types listed here. There is always one common type
+matching the demands on every step list where equality holds.
+These are direct comparisons in \texttt{deficit.py} for the
+234 assignments of Section 2. Applying the step equalities
+on all positive increments gives the asserted completeness.
+
+\paragraph{Counting in $40,41$.}
+In $40$ both headings use $D_{23}$. In the group
+$\mathrm A,\mathrm B,\mathrm C$ all types have the same
+$d_0=D(H)$. The costs are $L,b,b$. The successive
+$G$ values weakly decrease, strictly at each step where
+the matrices differ. Indeed the first reduction uses
+$\Delta_4$ and the second uses $\Delta_5$, each multiplied
+by a positive number in both lines. A vanishing increment
+identifies the two corresponding matrices.
+If $s\ne b$ there is thus at most one record in this
+group, since a type with $W<s$ needs $G=d_0$ and a cheaper
+deficit would already have won. Only at $b$ could there
+be three. The plus group obeys the same rule with a
+later entry if $\Delta_7>0$, and coincides with the
+first group otherwise. Hence there are at most four.
+In $41$ there are just the two shifts for one matrix.
+
+\paragraph{Counting in $43$.}
+Write $t=\Delta_6$ and $\kappa=9r-12$. If $t=0$ the
+matrices of $\mathrm A,\mathrm B,\mathrm D$ agree, leaving
+at most two matrices and two shifts each. Let $t>0$.
+Types $\mathrm B,\mathrm C$ enter together at $b=L+ct$,
+and $\mathrm D$ enters strictly later at $L+2a_2t$.
+At or before $b$ the chain gives at most two records and
+$\mathrm B,\mathrm C$ at most a centre each.
+
+After $b$ abbreviate the chain lines by $A_2,A_3$ and put
+$z_0=A_3-A_2$. Types $\mathrm A,\mathrm B$ have the same
+rank and need the same deficit. Over these two types
+the minimum is $\min(A_3,A_2-qt)$, since their other two
+lines are strictly higher than one of these. A double record
+here requires $z_0=-qt$. A double record at $\mathrm C$
+requires $z_0=-(q+\kappa)t$, and one at $\mathrm D$
+requires $z_0=-(6q-r)t$. These three values are distinct.
+Thus among the three groups at most one contributes two
+records. This gives the bound four.
+
+\paragraph{Examples.}
+In $40$ use $x=(1067,2536,3041,3045,3048,5151,5152)$,
+$s=L+c\Delta_4$ and
+\[
+ y=(1,2,3,4,5,\ 434+2892r,\ (-46063+54965r)/7).
+\]
+In $43$ use the list of Proposition~\ref{th:jump} at
+$s=s_2$ and put
+\[
+ y=(1,2,3,4,\ 19321-4410r,\ 19321-4408r,\ 20130-4408r).
+\]
+Substitution gives $L<s=T<Q$ in both examples. The winning
+types are $\mathrm A,\mathrm B,\mathrm C,\mathrm A^+$ and
+$\mathrm A,\mathrm B,\mathrm C,\mathrm D$, respectively,
+with different matrices within each example. The uniqueness
+of the chart makes their records inequivalent.
+For $41$ use the two-record example of
+Theorem~\ref{th:records} and $y_l=(x_l-E_x(s))_+$.
+The absolute loss is strictly decreasing, so the two-list
+minimum is $s$ and both records qualify.
+\end{proof}

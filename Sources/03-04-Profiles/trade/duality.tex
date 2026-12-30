@@ -1,0 +1,206 @@
+\section{From the chord triangle to the formula}
+We state the geometric input explicitly to make the dependency on
+the finite verification in [I] clear.
+
+\paragraph{Numbering and placement.}
+Let $H=H_h(x)$, transport $h$ as well as $H$ when renumbering,
+and fix the cyclic order. In a chart use labels $0,\ldots,7$
+in cyclic order, allowing reversal together with a reflection,
+and choose octagonal coordinates with $p_0=0$. Let $h_j$ be the
+rotation of $(1,q)$ through $j\pi/4$. This indexed symbol
+denotes a supporting functional, distinct from the history $h$.
+Write $\pi p=p_1-p_3$, $R_jp=h_j\cdot\pi p$. A heading of a
+vector means an index maximizing its scalar product with $h_j$.
+Define a matrix $A$ by $(Ap)_{ij}=h_l\cdot(p_i-p_j)$ on the
+following contacts, in this order.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ ij&01&12&23&34&45&35&25&56&26&67&27&17&07\\
+ l&2&3&1&3&6&4&3&5&4&7&6&5&3
+\end{array}
+\]
+Use $E$ for these thirteen pairs. Write $v_j$ for the unit
+vector at angle $j\pi/4$. The $14$ by $13$ matrix $\Pi$ has
+one column per entry of the following table. A column places
+$v_l$ at the leaves of the indicated interval and zero at the
+other leaves. Here $34$ denotes the entire interval $[3,4]$,
+and similarly for longer intervals.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ \text{interval}&1&2&3&4&34&5&35&25&6&26&7&27&17\\
+ l&6&4&4&7&6&0&7&6&0&7&2&0&7
+\end{array}
+\]
+With $\mathbf1$ the all-ones column of length thirteen, put
+\[
+ \omega^{\mathsf T}=\mathbf1^{\mathsf T}(A\Pi)^{-1},\qquad
+ W=\omega\cdot H_E,\qquad p^*=\Pi(A\Pi)^{-1}H_E,\qquad
+ D_e=\Pi(A\Pi)^{-1}\mathbf e_e/\omega_e .
+\]
+The inverse exists and the weights are positive. These are
+the same quantities as in [I], by its equations for the
+exceptional contact graph.
+
+\begin{lemma}[Input from [I]]\label{lem:input}
+Fix $L\le s<Q$. A disk of cost at most $s$ with $B\ge H$
+in the prescribed order exists if and only if one numbering
+has $W\le s$. Such a numbering is unique. In the selected
+chart, the possible chord vectors are exactly
+\[
+    \pi p^*+(s-W)\operatorname{conv}
+            \{\pi D_{12},\pi D_{23},\pi D_{56}\}.
+\]
+For any convex combination of the three columns the corresponding
+placement $p=p^*+(s-W)\sum_e\lambda_eD_e$ occurs with cost
+exactly $s$, with all developed distances except possibly $13$
+meeting $H$. For all such disks, including other placements
+and disks with additional labels, the shortfall at $13$ is
+at least $(3+r)(Q-s)$.
+\end{lemma}
+\begin{proof}
+These are the chord triangle theorem, its construction, and
+the estimate for the selected chart in [I]. Use a cap
+$s<Z<Q$ in the transfer step and let $Z$ increase to $Q$.
+\end{proof}
+
+\paragraph{History and sector tests with seven steps.}
+Here is a short way to obtain the relevant lists of histories and
+the strict sector tests, conditional on the chord triangle in [I].
+We work with $W\le s<Q$. Of the $162$ histories surviving the
+single-row tests on the exceptional graph in [I], exactly $54$
+dominate $f_i$ in suffix sums for each $i=40,41,43$. These three
+groups partition the histories. Thus only the group of the
+unique base minimizer can apply. In group $41$ discard the $45$
+histories for which $W$ dominates $f_{41}+c\Delta_6$. Indeed
+writing $B_{41}=f_{41}+(13r-18)\Delta_3/28$, the seven suffix
+sums of the left side below dominate those on the right.
+\[
+\begin{aligned}
+994(f_{41}+c\Delta_6)\ &\ge (490-42r)B_{41}
+          +(264+164r)f_{47}\\
+ &\quad +(16+25r)f_{37}+(224-147r)G_{41,2}.
+\end{aligned}
+\]
+This is also the last comparison in the proof of Proposition 13 of [I]. All four forms on the right are at least $Q$, the last because
+$f_{41}<Q\le\max(f_{41},G_{41,2})$. The positive weights sum to
+$994$. This leaves the lists of $54,9,54$ words used below.
+
+Write $X=X_3-X_1$ and $Y=Y_1-Y_3$. For a linear form $a$ in
+these two coordinates regard $a$ as acting on placements.
+The table gives $m=-\min_{e\in\{12,23,56\}}aD_e$ and a row $g$.
+For each remaining history in the indicated group,
+\[
+                W+\frac{a p^*}{m}\ \ge\ g\ \ge\ Q .
+\]
+The first comparison is on the entire ordered cone and is
+checked on the seven step lists. The second follows from the
+single terms of the plane formula.
+\[
+\begin{array}{c|c|c|c}
+ i&a&m&g\\\hline
+ 40&Y+X&9+7r&f_{28}\\
+ 40&Y-X&3+2r&f_{24}\\
+ 41,43&X&(6+5r)/2&f_{12}\\
+ 41&Y&(12+9r)/2&f_{68}\\
+ 43&Y&(12+9r)/2&(2f_{49}+f_{55})/3
+\end{array}
+\]
+The chord triangle gives $ap\ge ap^*-m(s-W)\ge m(Q-s)>0$.
+Thus possible maximizing headings are $1,2$ in cell $40$
+and $2,3$ in cells $41,43$.
+
+Put $u_1=u_2=23$, $u_3=12$. The maximum of $R_jv$
+over these 79 generators is $1/a_j$, attained only at
+$D_{u_j}$ for $j=1,2,3$. This is a direct scalar product
+test, or follows by evaluating the three vertices of the
+chord triangle and the equality lists there. In particular,
+in the notation of [I], the whole position set
+$\Psi\le s$ has the same maximizer for each of these
+linear functionals, namely $p^*+(s-W)D_{u_j}$.
+
+Let $k=h(1,3)$. For this arbitrary history write
+\[
+ Z_j=W+a_j(x_k-R_jp^*),\qquad
+ \Gamma_j(s)=\frac{Z_j-s}{a_j}.
+\]
+When $W\le s<Q$, the least deficit $x_k-N(\pi p)$ equals
+the smaller of the two relevant $\Gamma_j(s)$. Both are
+positive by Lemma~\ref{lem:input}. Indeed the largest norm
+is the largest of the two support maxima. It follows that
+the two-list requirements are attainable with this history
+and cost at most $s$ if and only if some relevant $j$ satisfies
+\begin{equation}\label{eq:h}
+          W\le s,\qquad Z_j-a_j(x_k-y_k)\le s.
+\end{equation}
+For sufficiency use the point just exhibited. The same
+placement computation also gives sufficiency for any listed
+history and heading for which \eqref{eq:h} holds, without
+needing to check that this heading actually gives the norm.
+
+\subsection{Reducing the histories}
+The letter $\mathrm A$ denotes the chain obtained by joining
+the first two marks and then adding one mark at a time, in
+the order
+\[
+   40:\ \texttt{25671034},\qquad
+   41:\ \texttt{25634710},\qquad
+   43:\ \texttt{25346710}.
+\]
+For $40$ and $43$ the main block is respectively $\texttt{256}$
+or $\texttt{25346}$. In $\mathrm A$ the next three mergers
+add $7,1,0$. In $\mathrm B$ join $1$ with $7$, merge the
+pair into the main block, then add $0$. In $\mathrm C$
+join $1$ with $7$, add $0$ to this pair and then merge the
+triple into the main block. Keep the rest unchanged.
+For $40$ the superscript $+$ exchanges the last two marks
+$3,4$. The type $\mathrm D$ for $43$ is the chain
+$\texttt{25346170}$.
+
+Compute $W,Z_j$ on the seven step lists with $x_l=0$ for $l<b$
+and $x_l=1$ for $l\ge b$, $1\le b\le7$. This gives exactly the
+entries of Section 1 in the basis of increments. For example
+$\mathrm C$ in cell $40$ increases $W$ by $c\Delta_4$ and reduces
+$Z_2$ by $a_2(q\Delta_4+\Delta_5)$ from the chain. Interchanging
+$3,4$ increases $W$ further by $2(4r-5)\Delta_7/7$ and the
+rank of the pair $13$ changes from 6 to 7.
+
+For any history with $W\le s<Q$ use the $54,9,54$
+possibilities from the sector tests in cells $40,41,43$, respectively.
+For each relevant $j$, compare to the history of a listed
+term with that $j$, denoted by primes. The sufficient test is
+\begin{equation}\label{eq:transport}
+     k\ge k',\qquad W\ge W',\qquad
+           Z_j-Z'_j\ge a_j(x_k-x_{k'}).
+\end{equation}
+The last two inequalities are required on the entire ordered
+cone. They are checked on the same seven step lists. Since
+$y_k\ge y_{k'}$, both inequalities in \eqref{eq:h} then
+pass to the primed history. The data below show the numbers
+assigned to each reference, trying the alternatives for
+that row in the printed order here.
+\[
+ \begin{array}{cc|l}
+ i&j&\text{references and counts}\\\hline
+40&1&\mathrm A\ (26),\ \mathrm C\ (10),\
+              \mathrm A^+\ (13),\ \mathrm C^+\ (5)\\
+40&2&\mathrm A\ (39),\ \mathrm C\ (15)\\
+41&2&\mathrm A\ (9)\\
+41&3&\mathrm A\ (9)\\
+43&2&\mathrm A\ (30),\ \mathrm C\ (12),\
+              \mathrm B\ (3),\ \mathrm D\ (9)\\
+43&3&\mathrm A\ (36),\ \mathrm C\ (9),\ \mathrm D\ (9)
+ \end{array}
+\]
+
+These counts and all entries in Section 1 are checked by
+\texttt{deficit.py}, using the merger histories for one
+calculation and explicit coefficients for the other.
+
+If $S<Q$ choose $s=S$ and a witnessing history. Lemma~\ref{lem:input},
+\eqref{eq:h} and \eqref{eq:transport} give an entry of the formula
+at most $S$. For the reverse bound, every term of value less
+than $Q$ is associated with the unique exceptional index,
+since $W\ge f_i$. It satisfies \eqref{eq:h} at its value, so
+the construction attains the required upper bound. At value
+$Q$ use the plane lift. This proves the minimum formula
+including attainment.

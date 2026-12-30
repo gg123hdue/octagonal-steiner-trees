@@ -1,0 +1,106 @@
+\clearpage
+\section*{One set with two cut types}
+
+Here $\theta=1/10$, $\phi=9/10$ and the seven lengths are
+$(11,12,15,16,40,41,42)$. The four-point attachment
+is unchanged. At the common terminal $p_2$ its site $z_1$
+remains fixed. The two enlargements at right show the
+five-point factor at the two ends of the deformation.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line join=round,line cap=round,
+  tr/.style={draw=teal,line width=1.15pt},
+  pt/.style={circle,fill=navy,inner sep=1.65pt},
+  jct/.style={circle,draw=teal,fill=white,inner sep=1.40pt,line width=.85pt},
+  cut/.style={circle,draw=orange!78!black,line width=1pt,inner sep=3pt}]
+\newcommand{\fivepart}[1]{
+\coordinate (p0) at (9.855,-5.178);
+\coordinate (p1) at (11.735,10.296);
+\coordinate (p2) at (-2.796,13.842);
+\coordinate (p3) at (0,0);
+\coordinate (p4) at (.228,-10.906);
+\coordinate (X) at (5.178+#1,-5.178);
+\coordinate (Y) at (#1,0);
+\coordinate (Z) at (.750,10.296);
+\draw[tr] (p4)--(X)--(p0) (X)--(Y)--(Z) (Z)--(p1) (Z)--(p2);
+\draw[tr] (p3)--(Y);
+\foreach \t in {0,...,4}\node[pt] at (p\t){};
+\foreach \t in {X,Z}\node[jct] at (\t){};
+\node[cut] at (p2){};
+}
+\begin{scope}[x=.14cm,y=.14cm,shift={(39,13)}]
+\fivepart{0}
+\coordinate (z0) at (-35.451,31.575);
+\coordinate (z2) at (-3.899,54.385);
+\coordinate (z3) at (-38.468,72.325);
+\coordinate (A) at (-20.529,31.575);
+\coordinate (B) at (-20.529,54.385);
+\draw[tr] (z0)--(A)--(p2) (A)--(B)--(z2) (B)--(z3);
+\foreach \t in {0,2,3}\node[pt] at (z\t){};
+\foreach \t in {A,B}\node[jct] at (\t){};
+\node[cut] at (p3){};
+\node[above right] at (z3) {$z_3$};
+\node[right] at (z2) {$z_2$};
+\node[left] at (z0) {$z_0$};
+\node[above right] at (p2) {$p_2=z_1$};
+\node[left=2pt] at (p3) {$p_3$};
+\node[right] at (p0) {$p_0$};
+\node[right] at (p1) {$p_1$};
+\node[left] at (p4) {$p_4$};
+\end{scope}
+\foreach \y/\a/\lab in {9.4/0/334,2.85/1/45}{
+\begin{scope}[shift={(10.5,\y)},x=.20cm,y=.20cm]
+\fivepart{\a*.5}
+\ifnum\a=0
+\node[cut] at (p3){};
+\node[left=3pt] at (p3) {$p_3=Y$};
+\node[above right] at (2,13) {$h=0$};
+\else
+\node[jct,inner sep=.72pt] at (Y){};
+\node[left] at (p3) {$p_3$};
+\node[above right=1pt] at (Y) {$Y$};
+\node[above right] at (2,13) {$h=1/2$};
+\fi
+\node[above left] at (p2) {$p_2$};
+\node[below left] at (p4) {$p_4$};
+\node[right] at (p0) {$p_0$};
+\node[right] at (p1) {$p_1$};
+\node[below right] at (Z) {$Z$};
+\node[above right] at (X) {$X$};
+\node[below,quiet] at (6,-11) {Type $\lab$};
+\end{scope}}
+
+\begin{scope}[shift={(.4,-2.35)}]
+\draw[quiet!35] (-.2,-1.62) rectangle (13.2,1.64);
+\node[anchor=west,quiet] at (0,.28) {Detail at $p_3$};
+\node[anchor=west,font=\footnotesize,quiet] at (0,-.28) {Enlarged $16\times$};
+\foreach \dx/\ell in {4/0,9/1}{
+\begin{scope}[shift={(\dx,0)}]
+\node[anchor=west,font=\footnotesize] at (-.92,1.2) {$h=\ifnum\ell=0 0\else 1/2\fi$};
+\ifnum\ell=0
+\draw[tr] (.080,1.10)--(0,0)--(.92,-.92);
+\node[above right] at (.080,1.10) {to $Z$};
+\node[right] at (.92,-.92) {to $X$};
+\node[cut] at (0,0){};
+\node[left=3pt] at (0,0) {$p_3$};
+\node[right=3pt] at (0,0) {$Y$};
+\else
+\draw[tr] (1.627,1.10)--(1.6,0)--(2.52,-.92);
+\draw[tr,orange!78!black] (0,0)--(1.6,0);
+\node[above right] at (1.627,1.10) {to $Z$};
+\node[right] at (2.52,-.92) {to $X$};
+\node[jct] at (1.6,0){};
+\node[below,orange!78!black] at (.8,0) {$1/2$};
+\node[left] at (0,0) {$p_3$};
+\node[right=1pt] at (1.6,0) {$Y$};
+\fi
+\node[pt] at (0,0){};
+\end{scope}}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\small
+Filled points are terminals. Open circles are free junctions.
+The larger rings mark the cuts of the complete tree. The small
+eastward move at $p_3$ separates $Y$ from this terminal and
+opens the new arm. Only the plotted coordinates are rounded.

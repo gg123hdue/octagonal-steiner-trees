@@ -1,0 +1,67 @@
+\section{Why all fifteen pairs are necessary}
+The proof uses the following elementary observation, also
+used in [I]. Suppose $V$ is a minimum of finitely many maxima
+of affine functions. For each maximum find an interior point
+where it alone is minimal and its own affine functions tie.
+Take the point on the graph at that input. The segment to
+any other chosen graph point leaves the epigraph immediately.
+Indeed at the second point some affine function in the first
+maximum is strictly above the graph, and it agrees with the
+graph at the first point. Near the first point that maximum
+still gives the minimum. Hence the number of terms is the
+minimum size of a cover of the epigraph by convex subsets.
+In particular it is also the least number of convex functions
+needed in a pointwise minimum.
+
+Use the 96 single-term inputs $x$ given in [I] with
+$y=(1-10^{-9})x$. For the 15 paired terms take the following
+$x$ in their respective cells. To hit the switch between
+the two arms put
+\[
+ t_0=x_k-(Z_j-W)/a_j,\qquad
+ y_l=\begin{cases}
+     (1-10^{-9}(k-l))\min(x_l,t_0),& l<k,\\
+     t_0,&l=k,\\
+     (1-10^{-9})x_l,&l>k .
+ \end{cases}
+\]
+\[
+\begin{array}{ccc|rrrrrrr}
+ i&n&j&x_1&x_2&x_3&x_4&x_5&x_6&x_7\\\hline
+40&\mathrm A&1&245&401&518&521&522&958&959\\
+40&\mathrm A&2&245&401&518&521&524&758&759\\
+40&\mathrm C&1&285&463&592&593&594&1091&1092\\
+40&\mathrm C&2&294&477&611&612&613&905&906\\
+40&\mathrm A^+&1&150&247&318&320&321&588&589\\
+40&\mathrm C^+&1&400&649&830&831&832&1529&1530\\\hline
+41&\mathrm A&2&362&913&949&956&1203&1271&1272\\
+41&\mathrm A&3&1492&3213&3443&3560&4600&4879&4880\\\hline
+43&\mathrm A&2&245&539&540&572&742&783&784\\
+43&\mathrm A&3&245&538&539&579&762&812&813\\
+43&\mathrm C&2&416&915&1120&1309&1498&1499&1500\\
+43&\mathrm B&2&323&712&870&1016&1164&1165&1166\\
+43&\mathrm C&3&305&670&822&962&1100&1101&1102\\
+43&\mathrm D&2&533&1174&1437&1680&1922&1923&1924\\
+43&\mathrm D&3&533&1173&1439&1683&1925&1926&1927\\
+\end{array}
+\]
+The exact checks in \texttt{price\_tables.py} verify the
+strict inequalities in the two lists, $0<y_l<x_l$ for all $l$,
+equality of the chosen arms and strict superiority over every
+other term. The table appears in \texttt{folds.json}. Thus
+111 convex sets are necessary. They suffice by Theorem~\ref{th:two}.
+The two arms in a pair have different gradients, so both
+are uniquely active on adjacent open sets near the switch.
+This proves also the assertions concerning the entries of
+$y$ and completes Theorem~\ref{th:two}.
+
+As a consequence the minimum number of affine occurrences in
+a minimum of maxima of affine functions is $96+2\cdot15=126$.
+Indeed any such maximum touching the graph at a paired witness
+must have at least two affine functions, since a single
+affine majorant cannot touch both distinct gradients there.
+The touching terms are distinct by the segment test. The displayed
+formula also minimizes the number of \emph{distinct} affine
+functions, which is 119 by direct comparison. Each occurs on
+an open set, which a finite union of proper hyperplanes
+cannot cover.

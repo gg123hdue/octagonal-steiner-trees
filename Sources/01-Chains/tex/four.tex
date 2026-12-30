@@ -1,0 +1,124 @@
+\section{A four-terminal obstruction}\label{ss:four}
+The next certificate works for arbitrary edge displacements, including zero edges.
+It uses neither a planar embedding nor a regularity theorem for shortest trees.
+
+\begin{theorem}\label{th:four}
+For two to four distinct terminals the best common bound is
+\[
+                S\ \ge\ \eta M,\qquad
+             \eta=\frac{15+2r}{21}>\alpha.
+\]
+Equality requires four terminals. Up to translation, octagon symmetry and
+positive scale there is just one unlabelled equality set. It has one optimal
+binary topology and one minimizing junction placement.
+\end{theorem}
+\begin{proof}
+Repeat a terminal to make four labels if necessary. This preserves both lengths.
+By resolving vertices with zero edges we need only handle one binary topology
+\(01\mid23\), after relabelling. Number the pairs in the order
+\(01,02,03,12,13,23\). Take the eight dual vertices
+\(d_j\) in counterclockwise order from \(d_0=(1,q)\).
+For each \(i<j\) choose \(g_{ij}\) so that
+\[
+       d_{g_{ij}}\cdot (X_i-X_j)=N(X_i-X_j)=:\ell_{ij}.
+\]
+A common rotation makes \(g_{01}=0\). The other five indices can be arbitrary,
+so \(8^5\) words cover even configurations with ties in their supporting directions.
+
+\step{Six rows of weights}
+Write \(B=(2+r)/4\), \(V=(1+2r)/7\), \(U=(10-r)/14\),
+\(d=1-U\). Use all distinct permutations of a row as candidate nonnegative
+weights \(w_{ij}\), with \(W=\sum w_{ij}\). Keep only those for which
+each vertex has incident weight at least \(W/3\).
+Every entry is at most \(W/3\). Thus a two-against-two cut also has
+weight at least \(W/3\), as only two pairs are missing.
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}c l c r r@{}}
+\toprule
+&Weight multiset&\(W\)&Kept&First successes\\\midrule
+1&\(0,0,1-u,u,u,B\)&\(3B\)&72&32\,394\\
+2&\(0,q^2,q^2,2-r,2q,2q\)&\(4-r\)&72&72\\
+3&\(0,r/4,r/4,1/2,1/2,B\)&\(3B\)&144&152\\
+4&\(0,0,1/2,1/2,(3-r)/2,(3-r)/2\)&\(4-r\)&18&78\\
+5&\(0,(9r-12)/4,1-u,(12-7r)/4,u,B\)&\(3B\)&288&48\\
+6&\(0,d,d,V,U,U\)&\(3\eta\)&144&24\\\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+For each word try the retained permutations in row order. Form \(Y_i\)
+by adding \(w_{ij}d_{g_{ij}}\) at \(i\) and subtracting it at \(j\) for each
+\(i<j\). Accept if
+\begin{equation}\label{eq:fourtest}
+  \max\{N^*(Y_0),N^*(Y_1),N^*(Y_2),N^*(Y_3),N^*(Y_0+Y_1)\}\le1.
+\end{equation}
+The last column counts the words first accepted in each row. The sum is
+32\,768. For reproducibility, \texttt{four.py} checks \eqref{eq:fourtest}
+on every word using the indices in \texttt{four.json}. The enumeration above
+also recovers the column without the data file. It requires only integer pairs
+after multiplication by 28, with signs decided by squaring when the two terms
+have opposite signs.
+
+\step{From a row to a bound}
+Let \(x\le y\le z\) be the three MST edge lengths, including any zeroes.
+Integrate the total weight of pairs with \(\ell_{ij}\ge t\) over \(t>0\).
+Below \(x\) all pairs remain. Between \(x\) and \(y\) at most one pair is
+lost, since any two distinct pairs form a forest. Between \(y\) and \(z\)
+the shorter pairs fail to connect the labels, so a whole cut remains.
+By the split argument of \cref{sl:split} we have
+\[
+  \cost_{01\mid23}(X)\ \ge\ \sum_iY_i\cdot X_i
+   =\sum_{i<j}w_{ij}\ell_{ij}
+   \ \ge\ Wx+\frac{2W}{3}(y-x)+\frac W3(z-y)
+   =\frac W3M\ \ge\ \eta M .
+\]
+The last inequality is strict in the first five rows.
+
+\step{The equality geometry}
+For the 24 words in row 6, permute within the two cherries, interchange
+them if desired, and normalize the directions again, allowing reflection.
+More explicitly, reversing an ordered pair adds 4 to its index modulo 8.
+Subtract the first index from all six, and allow a common sign change.
+The least resulting words are
+\[
+ \texttt{001134},\qquad\texttt{011134},\qquad\texttt{012310}
+\]
+with eight occurrences each. In the third case interchange 2 and 3.
+All three now have the form \(0*1134\).
+Use \(w=(U,0,d,d,V,U)\), so the starred index is immaterial.
+Its maximum weight is \(U<\eta\), and all cuts have weight strictly
+greater than \(\eta\). Hence equality requires \(x=y=z\), which we scale to 1.
+The five positive-weight pairs must all have length 1.
+
+The forces in \eqref{eq:fourtest} expose respectively the sole rays
+northeast, west, southwest, east and north. This can be checked by pairing
+with the eight unit directions. With the second junction at the origin the
+terminals therefore have the form
+\[
+ (ua,v+ua),\qquad (-b,v),\qquad (-uc,-uc),\qquad (e,0),
+ \qquad a,b,c,e,v\ge0 .
+\]
+The five distance equations read
+\[
+       a+b=a+v-qe=c+v-qb=b+e+qv=c+e=1 .
+\]
+Thus \(b=e=uv,\ v=1/(2r-1)=V,\ a=c=U\).
+Conversely these values give the five indicated lengths, with the sixth
+length greater than one. The tree costs \(2+V=3\eta\).
+
+The sole long pair is \(02\), of slope \(1+V/(2uU)\) strictly between
+1 and \(1+r\). No reflection axis of the octagon is parallel or
+perpendicular to this line. Only the identity and the central half-turn
+can preserve the set. Both preserve the partition and the junctions
+as an unlabelled pair. This proves uniqueness, including against any
+other labelling or topology, and excludes repeated terminals.
+\end{proof}
+
+\begin{center}
+\begin{minipage}[c]{.28\linewidth}\centering\FourCell\end{minipage}\hspace{1.5em}%
+\begin{minipage}[c]{.53\linewidth}\small\color{grey}
+The unique four-point shape. All five teal segments have length one.
+The two junctions on the orange tree are joined vertically by an edge of length
+\(V\). Its four leaf arms cost \(2U+2uV=2\).
+\end{minipage}
+\end{center}

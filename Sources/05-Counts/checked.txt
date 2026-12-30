@@ -1,0 +1,78 @@
+Two-column states and transitions [(0, (0, 0)), (2, (0, 1)), (1, (0, 0))] [[0, 1, 2], [0, 1], [0, 2]]
+Two-column recurrence checked through 30 rows
+Twelve-column states and edges 16219 966941
+Nine-step return count 3607666510062603
+Minimum integer slack 33242242678027
+All comparisons passed. The per-terminal bound is > 134/125.
+ARRAYS PASS
+terminal span 2
+columns raw 3 10
+states arcs co-suffix 10 12 14
+supports maps 10 12
+records peak checks 10 1 12
+terminal records [(1, 1)]
+terminal span 3
+columns raw 5 24
+states arcs co-suffix 22 32 34
+supports maps 22 32
+records peak checks 22 1 32
+terminal records [(1, 1)]
+terminal span 4
+columns raw 9 62
+states arcs co-suffix 58 106 152
+supports maps 70 138
+records peak checks 259 1 478
+terminal records [(1, 1), (2, 1), (3, 1), (4, 1)]
+terminal span 5
+columns raw 13 202
+states arcs co-suffix 194 400 1050
+supports maps 272 660
+records peak checks 919 1 2164
+terminal records [(1, 1), (2, 1), (3, 1), (4, 1)]
+terminal span 6
+columns raw 23 582
+states arcs co-suffix 552 1376 6000
+supports maps 1026 3856
+records peak checks 5909 8 22584
+terminal records [(1, 1), (2, 1), (3, 1), (4, 1), (7, 3), (9, 5), (19, 50)]
+terminal span 7
+columns raw 33 1710
+states arcs co-suffix 1626 4684 58518
+supports maps 8198 46444
+records peak checks 93156 20 573400
+terminal records [(1, 1), (2, 1), (3, 1), (4, 1), (7, 3), (9, 5), (19, 50)]
+diagonal span 8
+columns raw 21 1378
+states arcs co-suffix 580 1460 1502
+supports maps 580 1460
+records peak checks 580 1 1460
+terminal records [(4, 1)]
+diagonal span 10
+columns raw 50 12534
+states arcs co-suffix 6512 24387 70928
+supports maps 7192 27755
+records checks 96484 8620
+terminal counts [1, 1, 1, 1, 2, 2, 3, 3, 5, 5, 8, 8, 13, 13, 21, 21]
+diagonal span 12
+columns raw 120 117539
+states arcs co-suffix 63423 348168 5790673
+supports maps 81834 559567
+records 2771788 terminal counts [1, 1, 1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 13, 16, 21, 26, 34, 42, 55, 68, 89, 110, 144, 178, 233, 288, 377, 466, 610, 754, 987, 1220, 1597, 1974, 2584, 3194]
+pairs checks 361547 2543125
+STRIPS PASS
+Central endpoints and joining comparisons passed
+span 2 all families verified for s=1..22
+ambient count [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1)]
+span 4 all families verified for s=1..22
+ambient count [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 2), (7, 2), (8, 4), (9, 4), (10, 4)]
+span 6 all families verified for s=1..22
+ambient count [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 2), (7, 3), (8, 4), (9, 5), (10, 6), (13, 12), (16, 24), (19, 50), (22, 100)]
+diagonal span 10 families verified for s=1..25
+ambient count [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 2), (7, 3), (8, 3), (9, 5), (10, 5), (11, 8), (12, 8), (13, 13), (14, 13), (17, 34), (18, 34), (23, 144), (24, 144)]
+diagonal span 12 even families verified for s=8,10,...,28
+ambient count [(8, 4), (10, 6), (12, 10), (14, 16), (16, 26), (18, 42), (20, 68), (22, 110), (24, 178), (26, 288), (28, 466)]
+rectangle width 2 ambient counts [(3, 3), (4, 7), (5, 17), (6, 41), (7, 99), (8, 239), (9, 577)]
+rectangle width 3 ambient counts [(3, 4), (4, 15), (5, 52), (6, 184)]
+rectangle width 4 ambient counts [(3, 5), (4, 31), (5, 151)]
+EXAMPLES PASS
+ALL CHECKS PASSED

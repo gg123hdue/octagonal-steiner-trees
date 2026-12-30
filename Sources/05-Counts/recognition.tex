@@ -1,0 +1,173 @@
+\section{Recognition and counting by central edges}
+\label{sec:central}
+
+Let \(P\) be a set of \(m\ge2\) terminals, and let \(B(a,b)\)
+be the first threshold at which \(a,b\) become connected in
+the terminal distance graph. Write \(\delta(a)\) for the distance
+from \(a\) to its nearest other terminal.
+The \emph{central edge} of a block is the segment corresponding
+to \(p_2p_3\). Call a copy of a block of scale \(l\) a candidate if
+all six sites belong to \(P\), if \(B(a,b)=l\) for every two
+distinct sites in it, and if its central edge has
+\(\delta(p_2)=\delta(p_3)=l\), using local labels.
+These tests use no prior decomposition.
+
+\begin{theorem}\label{ct:main}
+For every \(P\), the graph of all candidate central edges
+is a disjoint union of straight paths, including isolated sites.
+Each path has constant spacing and each edge supports at most
+two candidates. Every admissible decomposition uses a matching
+in this graph.
+
+For \(m=5s+1\), choose \(s\) edges of a matching and one
+candidate at each. This gives an admissible decomposition
+exactly when incidence on \emph{all} sites is connected and
+the multiset consisting of five copies of each chosen scale
+equals the terminal MST length list. Consequently the number
+of shortest networks at equality is at most
+\[
+                 2^s\binom{4s+1}{s}.
+\]
+\end{theorem}
+
+\paragraph{A fact about the unit circle.}
+If \(x,y,x-y\) have norm one, every point on the unit arc
+in their positive cone has the form \(a x+b y\) with
+\(0\le a,b\le1\). Two points on this arc have distance
+at most one, with equality only for the original two endpoints.
+Indeed a norming functional of \(x\) has strictly positive
+value at \(y\). Otherwise its value at \(x-y\) must be one
+also, putting two points at distance one on the same face,
+whereas every side of the unit ball has norm length \(2q<1\).
+The analogous statement with the roles exchanged gives
+the asserted coefficient bounds, strict at interior points.
+At an interior point any norming functional takes positive
+values on both \(x\) and \(y\), since the coefficients are
+strictly less than one. Thus the two coefficients of points
+on the arc are oppositely ordered. The difference has form
+\(c x-d y\) up to sign, with \(0\le c,d\le1\).
+Its norm is at most \(\max(c,d)\), by convexity applied to
+\(0,x,-y,x-y\). Equality at distance one requires an entire
+coefficient gap of one and hence both endpoints.
+
+\begin{lemma}\label{ct:singleton}
+Every block of an admissible decomposition is a candidate.
+A central endpoint can belong to at most one other block
+of the decomposition. Such a block has the same scale and
+uses that terminal as \(p_0\) or \(p_5\).
+\end{lemma}
+\begin{proof}
+In a tree of blocks the path maximum of the scales is the
+terminal bottleneck matrix. In one direction each block
+is connected by its contacts, while in the other direction
+removing a block of maximal scale on the path separates
+the endpoints, and every terminal edge between the resulting
+components has at least that length. In particular all distinct
+pairs in one block have bottleneck equal to its scale.
+
+Normalize the chosen block to scale one, taking \(p_2=0\).
+The four unit neighbors of the origin are
+\[
+                 b,\quad c,\quad b-c,\quad -c.
+\]
+Let another incident block have scale \(t>0\).
+At every site of a block two incident contacts complete
+an equilateral triangle. Thus this other block supplies
+points \(tu,tv\) with \(N(u)=N(v)=N(u-v)=1\).
+For every displayed unit neighbor \(a\), admissibility gives
+\(N(a-tu)\ge\max(1,t)\). Thus \(N(a-u)\ge1\), by convexity
+applied to \(a-tu\) if \(t\le1\), and to \(u-a/t\) otherwise.
+The same holds for \(v\) and for any further contact direction
+of this other block.
+
+In order round the unit circle the six points
+\[
+                  b,\ c,\ c-b,\ -b,\ -c,\ b-c
+\]
+form six arcs of the preceding type. Only the closed arc
+from \(c-b\) to \(-b\) can contain \(u,v\), by the four
+unit-neighbor exclusions. Their distance is one, so they
+are its two endpoints. If \(0<t<1\), then
+\[
+             N(c-t(c-b))=N((1-t)c+tb)<1.
+\]
+If \(t>1\), then
+\[
+ N((c-b)-c/t)=N((1-1/t)(c-b)+(1/t)(-b))<1.
+\]
+Each strict inequality uses a segment between unit points
+at unit distance, which cannot belong to a common face.
+Both contradict admissibility. Hence \(t=1\), and no
+third contact fits the arc. This forces a tip of the other
+block. Two other blocks would have these same contacts,
+contradicting tree incidence. Thus no path from the origin
+starts with a smaller block, so its nearest distance is one.
+Central inversion gives the assertion at the other endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:main}]
+Use the orthogonal frame of Section~\ref{grid:lattice}, with \(b=(1,0)\) and
+\(c=(1/2,\tau)\) where \(\tau=(2r-1)/2\).
+Fix a candidate with \(p_2=0,\ p_3=b\) after rescaling.
+Its only possible competitor at the same central edge
+is the reflection across the line of that edge. In fact
+an ordered central edge fixes the image of \(b\), leaving
+only these two symmetries. Its order can be chosen freely
+by central inversion of the model.
+
+Suppose a different central edge \(0w\) is available.
+Its length is also one by the nearest-distance tests.
+Being a candidate endpoint, \(w\) has distance at least
+one from every distinct site of the original block.
+The four-neighbor argument places \(w\) on the closed
+arc from \(c-b\) to \(-b\), unless it coincides with one
+of those four neighbors. Coincidence is excluded since only
+\(b\) among them has the Euclidean length of \(b\).
+The permitted directions are spaced by \(45^\circ\).
+Since \(c-b=(-1/2,\tau)\) has argument between \(90^\circ\)
+and \(135^\circ\), the only possibilities are \(-b\)
+and \(w=(-u,u)\).
+
+In the latter case write \(J(X,Z)=(-Z,X)\).
+The candidate at \(0w\) has one of the two additional sites
+\[
+       -w/2\ \pm\ \tau Jw\ \in\
+       \{(u-1,-1),(1,1-u)\}.
+\]
+The second lies strictly within unit distance of \(b\),
+which is excluded by \(\delta(b)=1\).
+The first lies strictly within unit distance of both
+\(-c\) and \(b-c\), at distances \((r-1)/2\) and
+\((3-r)/2\) respectively. This would give a bottleneck
+strictly below one between these two sites of the original
+block. Thus all candidate central edges lie on straight
+paths of constant spacing. There is no cycle on a line.
+If \(w=-b\), either candidate on \(0w\) contains \(-c\)
+as well as the origin. Incidence of two such blocks would
+give a cycle. This proves the matching assertion.
+
+For the converse, connected incidence on all sites is already
+tree incidence by the number of edges. Let \(B'\) be the
+matrix of path maxima of the chosen block scales. At any
+threshold, the blocks of scale at most that threshold
+connect their sites, so the partition for \(B'\) refines
+that for \(B\). Each block at or below the threshold
+decreases the component count by five because incidence
+is a tree. The stipulated agreement of lists gives equal
+component counts and hence equal partitions at all thresholds.
+Thus \(B'=B\) and the actual terminal distances dominate
+the path maxima. This also proves the necessity of the list test.
+
+Finally, connecting the paths end to end can only increase
+the number of matchings. A path on \(m\) vertices admits
+\(\binom{m-s}{s}\) matchings of size \(s\), by subtracting
+\(0,1,\ldots,s-1\) from their ordered left endpoints.
+There are at most two choices per selected edge.
+Apply the structural hypothesis.
+\end{proof}
+
+In particular there are at most \(2(m-1)\) candidate blocks.
+They can be generated by inspecting all pairs at their mutual
+nearest distance, trying at most two blocks each and applying
+the listed tests. The terminal bottlenecks can be computed
+once on any terminal MST.

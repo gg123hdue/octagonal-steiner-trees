@@ -1,0 +1,136 @@
+\section{The exceptional contact graph}\label{sec:gstar}
+
+Return to $m=8$. A chart means a cyclic numbering of the marks
+and an octagonal symmetry of the coordinates taking the disk to a positive
+development in that order. The numbering may be reversed together with
+a reflection. Reanchor the coordinates at mark zero. Transport all
+demands with the numbering. The special graph of Section~\ref{sec:inv}
+in the numbering used below has the three words
+\[
+          G_*=\texttt{36447002}\quad\texttt{126534}\quad
+                           \texttt{2313643547653}.
+\]
+Define the maps
+$A_{ij}p=h_{j(ij)}\cdot(p_i-p_j)$ on the 13 contacts $E$
+in the following table, in the displayed order.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ ij&01&12&23&34&45&35&25&56&26&67&27&17&07\\
+ j(ij)&2&3&1&3&6&4&3&5&4&7&6&5&3
+\end{array}
+\]
+For $\ell=\texttt{36447002}$ put
+$F(t)p=\sum_{i=0}^7 F_{\ell_i}(t)\cdot p_i$, where
+\[
+ F_0=(1,t-q),\quad F_3=(-t,r-t),\quad F_6=(t-1,-1),\quad
+ F_{j+4}=-F_j,\qquad 1-q\le t\le2q .
+\]
+Let $F_-,F_+$ be the rows at the endpoints of this interval
+in increasing order, $\Delta=F_+-F_-$ and
+$f(p)=\max(F_-p,F_+p)$. Here $f$ acts on positions and the
+base rows $f_i$ act on lists. The stacked matrix $(A,\Delta)$
+on the 14 relative coordinates is nonsingular. There are
+strictly positive weights $\omega$ with
+\[
+ A^{\mathsf T}\omega=F(t_*),\qquad t_*=(19r-22)/7 .
+\]
+For each history compute
+\[
+ Ap^*=H_E,\qquad \Delta p^*=0,\qquad W=\omega\cdot H_E .
+\]
+For a contact $u$ denote by $D_u$ the column determined by
+$AD_u=\mathbf e_u/\omega_u,\ \Delta D_u=0$.
+
+For all $j$ define $R_jp=h_j\cdot(p_1-p_3)$. Put
+$a_2=d=(3-r)/7$ and $a_3=(2+3r)/28$ and for $j=2,3$ set
+\[
+   Z_j=W+a_j(H_{13}-R_jp^*),\qquad u_2=23,\quad u_3=12.
+\]
+$W$ is the cost of an equilibrium \eqref{unc:eq} on this graph,
+because those equations determine the weights uniquely.
+
+\paragraph{The associated tree.}
+Consider the directed trivalent topology rooted
+at terminal 0. The leaves below an edge form the indicated
+interval, where $ab$ includes all labels from $a$ to $b$.
+The direction $v_{k_l}$ points away from the root.
+\begin{equation}\label{pe:tree}
+\begin{array}{c|rrrrrrrrrrrrr}
+ l&0&1&2&3&4&5&6&7&8&9&10&11&12\\
+ \text{interval}&1&2&3&4&34&5&35&25&6&26&7&27&17\\
+ k_l&6&4&4&7&6&0&7&6&0&7&2&0&7
+\end{array}
+\end{equation}
+Let column $l$ of $\Pi$ have $v_{k_l}$ at the nonroot leaves of
+its interval and zero elsewhere. The matrix $A\Pi$ is invertible. Direct multiplication gives $\operatorname{im}\Pi=\ker\Delta$ and $F(t)\Pi=\mathbf1^{\mathsf T}$.
+The force summed over the interval of arm $l$ is exactly
+$F_{k_l}(t)$. Thus $f$ bounds below the cost of any tree of
+this topology on the same positions. At $t_*$ the calibrated
+ray on each arm is unique.
+
+For an arbitrary ordered tree topology, a balanced list of leaf vectors is
+a valid lower bound on length if all its cut sums have dual norm at most
+one. Indeed root the tree at a leaf and assign each arm the sum of the
+forces at the descendants. Pairing each such vector with the displacement
+along the arm and summing gives exactly the paired positions of the leaves.
+This argument works in an overlapping disk because every arm length bounds
+the norm of its developed displacement.
+
+\paragraph{All histories for this graph.}
+Compute the cost $W$ on all
+$\prod_{j=2}^8\binom j2=1\,587\,600$ merger histories of these
+eight labelled vertices. As before, suffix coordinates are the total
+charges crossing successive partitions. At each partial history carry
+the subset of the 96 single rows still below or equal to these
+coordinates so far. At the end a nonempty subset certifies $W\ge\BM$.
+The recursion in \texttt{history\_check.py} with this subset and the
+partition as state leaves 1,059 histories and 830 distinct vectors.
+Exact convex averages of the singles in \texttt{transport.json}
+discard all but 153 vectors. Reconstructing their histories gives 162
+rank words. A word records the first common block rank, less one, in
+lexicographic pair order. This recursion uses all block pairs, whether
+or not joined by an edge of $G_*$. In particular it remains valid for
+a fixed demand matrix.
+
+\begin{lemma}\label{lem:priceW}
+In every numbering, $W\ge L$. For each exceptional $i$, the chain
+history obtained by reading the corresponding word below, joining its
+first two labels and then adjoining one label at a time, has $W=f_i$,
+$Z_2=g_i^7$ and $Z_3=g_i^0$.
+\[
+  \begin{array}{c|ccc}
+   i&40&41&43\\\hline
+   \text{word}&\texttt{25671034}&\texttt{25634710}&\texttt{25346710}
+  \end{array}
+\]
+\end{lemma}
+\begin{proof}
+The discarded histories have $W\ge\BM\ge L$. For every one of the
+162 remaining words compare its seven suffix coordinates with each of
+$f_{40},f_{41},f_{43}$. Each word dominates at least one of the
+three componentwise. The identities for the three chain histories
+are verified on all seven ordered step vectors. The arithmetic is
+in \texttt{plane\_equal.py}.
+\end{proof}
+
+\begin{proposition}\label{sm:lower}
+For $2\le m\le8$ one has $D_m(x)\ge P_m(x)$.
+Moreover at eight marks with $z<\BM$ and no tight extra condition,
+every extremum from Lemma~\ref{lem:selection} has the frame $G_*$
+in some chart, with $Ap=H_E$ and $S=f(p)=W$.
+\end{proposition}
+\begin{proof}
+For two marks a segment and the bottleneck bound suffice.
+Proceed by induction. If $x_1=0$ apply \eqref{ord:zero} and
+Lemma~\ref{sm:split}. Otherwise any violation gives a cost cap
+$z<P_m(x)\le T_m(x)$ by induction and the split lemma. Fix the
+order and a history giving the prescribed lower bounds. Use no
+extra inequality. By Section~\ref{sec:max} the cost of the selected
+extremum is among those in the equilibrium enumeration.
+The preceding comparisons give at least $P_m(x)$ through seven,
+and at least $\BM\ge L$ at eight with the sole possible exception
+of $G_*$. Lemma~\ref{lem:priceW} handles that graph. The same reasoning
+when all extra conditions are slack and $z<\BM$ leaves only $G_*$
+at eight. Its active edges are tight and the leaf forces calibrate
+all arms for every $t\in I$. This proves the final statement.
+\end{proof}

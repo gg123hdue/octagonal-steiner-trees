@@ -1,0 +1,273 @@
+\section{Which loss curves can occur?}\label{sec:shape}
+The formulas above give curves from lists. We now solve an
+inverse problem, allowing all ordered real lists. Translate
+the budget by $L$ and write
+\[
+ w=s-L,\qquad d_*=Q-L>0,\qquad
+ \sigma_j=1/a_j,\qquad
+ \eta_j=(G_{i,j}-f_i)/a_j .
+\]
+Use $u=\Delta_4,\ v=\Delta_5$ in $40$ and $t=\Delta_6$ in
+$43$. All of $u,v,t$ are nonnegative. The chain lines for
+the absolute loss are $\eta_j-\sigma_j w$. The next table summarizes the shifts from those lines.
+\[
+\begin{array}{c|c|c|c}
+ i&\text{chain headings}&\text{entry time of further lines}
+       &\text{shifts in heading order}\\\hline
+40 &1,2&cu &-u-qv,\ -qu-v\\
+41 &2,3&\text{none}&\\
+43 &2,3&ct &-qt,\ 0
+\end{array}
+\]
+Take the minimum of all available lines for $0\le w<d_*$,
+and set the value at $d_*$ equal to zero.
+
+\begin{theorem}[Range of the absolute parameters]\label{th:images}
+The following are necessary and sufficient for the indicated
+parameters to come from a list with exceptional index $i$ and
+gap $d_*$.
+\begin{enumerate}
+\item In $43$ one needs
+\[
+  \eta_2\ge\sigma_2d_*,\qquad
+  \eta_3\ge\sigma_3d_*,\qquad
+  \max\{ct,a_2(\eta_2-qt)\}\ge d_* .
+\]
+For any such tuple one can also prescribe
+$\lambda=(x_7-x_6)/x_6$ arbitrarily in $[0,\infty)$.
+The first five increments can all be positive.
+\item In $41$ one needs
+\[
+  \eta_2\ge\sigma_2d_*,\qquad
+  \eta_3\ge(69+49r)d_*,\qquad
+  (1+r)\eta_3-\eta_2\ge(154+109r)d_* .
+\]
+\item In $40$ one needs
+\[
+  \eta_2\ge\sigma_2d_*,\qquad
+  \max\{cu,a_2(\eta_2-qu-v)\}\ge d_*
+\]
+and the sixteen linear inequalities specified below.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{The ordinary comparisons.}
+Work in the seven increment coordinates. For each $i$ consider
+the rows $f_l-f_i$ for $l\ne i$ and the three additional rows
+\[
+   G_{i,2}-f_i,\qquad G_{i,3}-f_i,\qquad
+   f_{41}+(13r-18)\Delta_3/28-f_i .
+\]
+Call them $b_l$ with indices $l$ or $g7,g0,h$ respectively.
+All must be at least $d_*$ by the alternative formula for $Q$
+and the single rows of [I]. Conversely if these comparisons
+and the displayed maximum test when present hold, then $L=f_i$
+and $Q-L\ge d_*$. If any ordinary comparison is tight we have
+$Q-L=d_*$. We will produce such a tie. The coefficient of
+$\Delta_7$ in every $b_l$ is nonnegative. The parameters
+$\eta_j$ do not use $\Delta_7$.
+
+\paragraph{Case $43$.}
+Set $\Delta_7=0$. The four rows
+$(\Delta_6,\eta_2,\eta_3,b_{14})$ on the remaining six
+coordinates are independent. They vanish on
+\[
+ B_{43}=\big((3906+2511r)/34,\ (1395+2139r)/17,\
+             (-383+2883r)/34,\ 107,\ 93,\ 0\big).
+\]
+All $b_l$ except $b_{14},b_{g7},b_{g0}$ are strictly positive
+on it, by substitution. First solve the four equations for the
+target $(t,\eta_2,\eta_3,d_*)$. Adding a sufficiently large
+multiple of $B_{43}$ then enforces all remaining comparisons
+and makes the first five increments positive. Finally set
+$\Delta_7=\lambda x_6$, preserving the tie $b_{14}=d_*$.
+This proves the assertion for $43$.
+
+\paragraph{Two small projections.}
+For $i=40,41$ take seven variables $\xi=(\Delta_1,\ldots,
+\Delta_6,d_*)$. Form a matrix $G$ with their coordinate rows
+and the rows $b_l-d_*$ for which $b_l$ is independent of
+$\Delta_7$. The omitted comparisons can all be met by
+increasing $\Delta_7$. Let $M$ be the linear map from $\xi$
+to $(u,v,\eta_1,\eta_2,d_*)$ or $(\eta_2,\eta_3,d_*)$, respectively.
+For a list $J$ of row names write $[J]$ for the inequality
+\[
+               p\,M\xi\ge0,\qquad p M=\sum_{l\in J}\beta_l G_l,
+                        \quad \beta_l>0 .
+\]
+The coefficients are determined up to a positive scalar for
+each list used below. The notation specifies a linear inequality
+on the target alone. It requires only a nullspace of dimension
+one, and in particular gives necessary inequalities.
+
+For $40$ the sixteen extra inequalities are $[13,j,k]$ with
+\[
+\begin{array}{c|rrrrrrrr}
+ j&12&12&68&37&48&12&11&11\\
+ k&28&68&85&68&68&57&12&37\\\hline
+ j&10&28&48&11&37&67&48&10\\
+ k&37&48&57&48&67&84&67&48
+\end{array}
+\]
+where the top and bottom blocks each give eight pairs.
+Together with $u,v,d_*\ge0$ and $[g7]$ they define a cone
+of twenty facets. For $41$ use $[31,37,47,51]$,
+$[31,37,47,h]$, $[g7]$ and $d_*\ge0$. These give the three
+displayed inequalities in that case and the sign of $d_*$.
+
+\input{choices}
+
+\subsection{The durations of the linear pieces}
+The inverse theorem has particularly simple consequences
+when all pieces occur. Durations here are measured on the
+budget axis, without normalizing $d_*$.
+
+\begin{corollary}\label{cor:durations}
+Let $a,b_0,c_0,e>0$ be four durations in order, summing to
+$d_*$. An absolute curve with these durations exists
+\begin{align*}
+ \text{in }40 &\iff b_0+c_0\le 2(a+b_0)/c,\\
+ \text{in }43 &\iff b_0+c_0=(3+2r)(a+b_0)/c .
+\end{align*}
+In $40$ the strict inequality characterizes realizability by
+strictly increasing lists. In $43$ one may always choose a
+strictly increasing list and prescribe the left limit at $Q$
+arbitrarily in $[0,\infty)$. In $41$ every pair of positive
+durations is realizable by a strictly increasing list.
+\end{corollary}
+\begin{proof}
+Write $T_0=a$ for the crossing time of the two chain lines
+and $U_0=a+b_0+c_0$ for the crossing of the two lines after
+entry. Using $\sigma_2-\sigma_1=1-r/2$ and
+$\delta=\sigma_3-\sigma_2=5r-7>0$ gives
+\[
+ \begin{array}{c|cc}
+       &a+b_0& U_0-T_0\\\hline
+   40 &cu&2(u-v)\\
+   43 &ct&(3+2r)t .
+ \end{array}
+\]
+This proves necessity. For $43$ take $t=(a+b_0)/c$ and
+$\eta_3=h+\sigma_3d_*,\ \eta_2=\eta_3-\delta a$ for
+$h\ge0$. The inequalities follow from
+$d_*>a+(3+2r)t$. Theorem~\ref{th:images} gives the desired
+curve with final left limit $h$.
+
+For $40$ choose $u,v$ by the table. Prescribe
+$\eta_2-\eta_1=(\sigma_2-\sigma_1)a$.
+For $41$ take the two desired durations $a,d_*-a$ and
+prescribe $\eta_3-\eta_2=\delta a$.
+The following vectors of increments allow the remaining
+inequalities to be made strict except for one ordinary tie.
+\begin{align*}
+ B_{40}&=\big((3906+2511r)/34,\ (4847-227r)/34,\ 93,\ 0,\ 0,\ 379,\ 1\big),\\
+ B_{41}&=\big((15013+7219r)/17,\ (-11350+49095r)/34,\ 229,\ 119,\ 1030,\ 277,\ 1\big).
+\end{align*}
+Use the four independent rows
+$(\Delta_4,\Delta_5,\eta_2-\eta_1,b_{13})$ for $40$ and
+the two independent rows $(\eta_3-\eta_2,b_{12})$ for $41$.
+In each case solve the equations with the last row equal
+to $d_*$. They are unchanged on adding a large multiple
+of the corresponding vector. Every other comparison and
+each chain intercept is strictly positive on that vector,
+by substitution. This proves sufficiency and the assertions
+on strict lists.
+\end{proof}
+
+\subsection{Relative loss}
+In $40,41$ relative loss is just absolute loss divided by
+$x_6$. In $43$ the new denominator at entry makes a difference.
+Put $\kappa=9r-12$, $A_j=\eta_j-\sigma_j w$ for $j=2,3$,
+and $\lambda=(x_7-x_6)/x_6$. Before $ct$ the value of
+$x_6R_x(L+w)$ is $\min(A_2,A_3)$. From $ct$ onwards it is
+\[
+       \min\{C_2,C_3,A_3\},\qquad
+       C_2=\frac{A_2-qt}{1+\lambda},\qquad
+       C_3=\frac{A_3+\kappa t}{1+\lambda}.
+\]
+Here we used $A_2\ge C_2$. The function is strictly decreasing and right-continuous, as the lines decrease and are available from the entry time itself. There are at most five affine intervals and at most one interior jump.
+
+\begin{theorem}\label{th:five}
+Five positive durations $a,b_0,c_0,e,f$ occur for the
+relative loss in that order if and only if
+\[
+                 b_0+c_0=(9+5r)(a+b_0)/c .
+\]
+In this case the lines, after multiplication by $x_6$, are
+$A_2,A_3,C_2,C_3,A_3$. One can always realize them with
+strictly increasing $x$ and any prescribed nonnegative final
+left limit for the multiplied function.
+\end{theorem}
+\begin{proof}
+For five intervals $t,\lambda>0$ and both stages have all
+their lines active on intervals. The slopes impose the order
+in the statement. The chain crossing at $a$ precedes the
+entry time $ct=a+b_0$. The crossing of $C_2,C_3$ is
+\[
+ U_0=a+(\kappa+q)t/\delta=a+(9+5r)t .
+\]
+This proves necessity. Conversely write $d_*=U_0+e+f$,
+$t=(a+b_0)/c$ and use the same intercepts as in the proof
+of Corollary~\ref{cor:durations} with final value $h\ge0$.
+Choose
+\[
+       \lambda=\frac{\kappa t}{h+\sigma_3 f} .
+\]
+All parameters are available by Theorem~\ref{th:images}.
+We have $C_3<A_3$ precisely before $d_*-f$.
+Thus $C_2<C_3<A_3$ at entry, giving a genuine jump.
+The five pieces follow. This also permits a separate jump at
+$Q$ by taking $h>0$.
+\end{proof}
+
+\paragraph{An integer example.}
+For $x=(9415,27669,33077,43395,47807,47808,47820)$
+substitution gives $i=43$, $L=f_{43}$ and $Q=f_{49}$.
+In the original budget variable the successive endpoints
+are
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ L&(1647393+1015404r)/14&L+a&(242267+140161r)/2\\
+ L+ct&L+c&L+U_0&(242285+140171r)/2\\
+ Q-f&(833107+501133r)/7&Q&(568954+220679r)/4 .
+\end{array}
+\]
+They are strictly ordered reading row by row. The left limit of
+$R_x$ at $Q$ is $(242133-169166r)/47808>0$.
+
+\begin{corollary}
+The relative loss has at most three minimizing records,
+even with ties. The bound is sharp for strictly increasing
+integer lists.
+\end{corollary}
+\begin{proof}
+Set $\rho=R_x(s)$ and $y=(1-\rho)x$ for $L\le s<Q$.
+Since $R_x$ is strictly decreasing, $T(x,y)=s$. The
+record test applies with $D(H)=\rho H_{13}$. A record
+requires equality $G(H)=\rho H_{13}$ even at a centre,
+since otherwise a smaller relative loss is possible.
+In $40$ the plus group cannot win unless $\Delta_7=0$
+by the weighted average argument of Theorem~\ref{th:budget},
+which also applies to $\mathrm B^+$ for the first heading.
+The second heading adds $r\Delta_7$ to its unscaled line
+and so cannot improve the ratio either. Both headings
+use one shift. As in the proof of Theorem~\ref{th:records},
+only one matrix remains. For $41$ the bound two is immediate.
+
+In $43$ type $\mathrm D$ loses strictly for $t>0$ and
+agrees with $\mathrm A$ at $t=0$. Both headings for
+$\mathrm B$ lose to $\mathrm C$ for $\Delta_7>0$ when
+affordable and the matrices coincide for $\Delta_7=0$.
+If $t=\Delta_7=0$ all matrices agree. Otherwise, from $ct$
+onwards $C_2$ strictly beats $A_2$ in the relative formula,
+so only $C_2,C_3,A_3$ remain. Before entry there are at most
+two records.
+For $x=(207,503,567,742,840,841,870)$ and $s=(4223+2553r)/2$
+we have
+\[
+  L=(28477+18636r)/14 < L+c < s < Q=(10318+3783r)/4 .
+\]
+All three winning ratios are $(9r-12)/29$. The two matrices
+are distinct. The two $\mathrm C$ positions differ because
+$s>L+c$ and $D_{12}\ne D_{23}$. Thus all three records occur.
+\end{proof}

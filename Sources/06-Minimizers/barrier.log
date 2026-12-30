@@ -1,0 +1,13 @@
+Cell 40 arm index 0 9 histories 196 different records
+Cell 40 arm index 1 54 histories 216 different records
+Cell 41 arm index 2 9 histories 127 different records
+Cell 43 arm index 3 9 histories 478 different records
+Cell 43 arm index 4 54 histories 631 different records
+All central projections, minimum ratio 3+r
+Tied minimizing assignments 1
+Other pairs {(0, 2): '22222', (0, 3): '11222', (0, 4): '22222', (0, 5): '22222', (0, 6): '22222', (1, 4): '22233', (1, 5): '33333', (1, 6): '33333', (2, 4): '22222', (3, 6): '44444', (3, 7): '55566', (4, 6): '66555', (4, 7): '66566', (5, 7): '66666'}
+Force rows 36 cover all 131 alternative topologies.
+PASS. The pure leaf word is forced.
+Chains 76 headings 801 nearest choices 4089
+Fan exclusions Counter({'two rays': 2216, 'nearest terminal': 1103, 'no balance': 495, 'circuit': 275})
+PASS. All one-chord transfer inequalities hold.

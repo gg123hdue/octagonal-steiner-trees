@@ -1,0 +1,138 @@
+\section{Exact distance to the first tie}\label{ss:separation}
+Here is a short certificate for comparing \(\X\) with all other topologies. It can be checked without any optimization routine.
+
+\subsection{Eight force rows}
+Put \(\beta=5-3r\) throughout this section. In the two tables below write \(a=2q,\ d=2-r,\ s=q^2\). The entries in columns \(A,\ldots,F\) give the six two-dimensional leaf forces of a vector \(Y\).
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}c*{6}{c}@{}}
+\toprule
+&\(A\)&\(B\)&\(C\)&\(D\)&\(E\)&\(F\)\\\midrule
+1&\((-a,d)\)&\((-s,-1)\)&\((0,a)\)&\((-a,-d)\)&\((a,d)\)&\((1,-q)\)\\
+2&\((-a,d)\)&\((-s,-1)\)&\((0,a)\)&\((-q,-1)\)&\((q,1)\)&\((1,-q)\)\\
+3&\((-1,q)\)&\((-a,-d)\)&\((a,d)\)&\((-a,-d)\)&\((a,d)\)&\((1,-q)\)\\
+4&\((-q,1)\)&\((-d,-d)\)&\((-1,q)\)&\((s,-1)\)&\((a,d)\)&\((1,-q)\)\\
+5&\((-q,1)\)&\((-d,-a)\)&\((-q,1)\)&\((q,-1)\)&\((d,a)\)&\((q,-1)\)\\
+6&\((-1,q)\)&\((-1,q)\)&\((-1,q)\)&\((1,-q)\)&\((1,-q)\)&\((1,-q)\)\\
+7&\((-1,q)\)&\((-1,-q)\)&\((0,0)\)&\((0,0)\)&\((1,q)\)&\((1,-q)\)\\
+8&\((-d,a)\)&\((-q,-1)\)&\((-d,d)\)&\((-q,-q)\)&\((1,q)\)&\((1,-q)\)\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Each row sums to zero and every displayed pair has dual norm at most 1.
+In particular the first two \(A\)-entries have negative first component
+\(-a\), cancelling the horizontal sum \(a\) of the other five entries. Denote the half-turn of row \(i\) by the corresponding lowercase letter \(\tn{a},\ldots,\tn{h}\). This reverses the six entries and negates each pair. Since \(P\) has this symmetry and \(g_\pm\) are invariant, the following three values are unchanged by that operation.
+\[
+             b_Y=Y\cdot P-7-r,\qquad L_\pm(Y)=\|Y-g_\pm\|_* .
+\]
+\begin{center}
+\begingroup\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}c*{8}{c}@{}}
+\toprule
+Row&1&2&3&4&5&6&7&8\\\midrule
+\(b_Y\)&\(w\)&\(q\)&\(\beta\)&\(3w\)&\(6r-8\)&1&\(4q-1\)&\((5q-1)/2\)\\
+\(L_+\)&\(d\)&\(d\)&\(d\)&\(r\)&\(a\)&\(r\)&1&1\\
+\(L_-\)&\(\beta\)&\(3r-4\)&\(\beta\)&\(3q\)&\(2-r\)&\(3-r\)&1&1\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+For example, the force difference at \(E\) in row 1 against \(g_-\) is \((a-w+m,d-1)\). Its dual norm is \(\beta\), attained with a positive horizontal and negative vertical coordinate of equal magnitude. For rows 2 through 8 one obtains
+\[
+ b_Y>w,\qquad b_Y-\tfrac12 L_\pm(Y)\ \ge\ (5q-2)/2>0 .
+\]
+Consequently \(b_Y-L_\pm(Y)\varepsilon>w-\beta \varepsilon\) on \([0,1/2]\) by linear interpolation. Row 1 gives the non-strict comparison directly, with \(L_+<\beta=L_-\). All comparisons apply also after the half-turn.
+
+\subsection{Coverage of the topologies}
+Removing the six leaves leaves either a path on four vertices or a three-leaf star. For a path choose the side of the middle split containing \(A\) in \(\binom52=10\) ways. Each triple has three choices of cherry, taken in lexicographic order. In the following table each row of three strings gives a three-by-three matrix of valid force rows, left cherry first. The dot marks \(\X\). For the star pair \(A\) with another letter and pair the first unused letter with one of the three others in order. The final pair is forced.
+\begin{center}
+\begin{tabular}{@{}cc@{\hspace{14pt}}cc@{\hspace{15pt}}cc@{}}
+\toprule
+Path&Rows&Path&Rows&Star&Rows\\\midrule
+\(ABC\)&\texttt{21. 33a 23b}&\(ACE\)&\texttt{777 667 667}&\(AB\)&\texttt{582}\\
+\(ABD\)&\texttt{445 44d 6dd}&\(ACF\)&\texttt{733 d22 d22}&\(AC\)&\texttt{h33}\\
+\(ABE\)&\texttt{228 363 223}&\(ADE\)&\texttt{b44 33d 232}&\(AD\)&\texttt{b44}\\
+\(ABF\)&\texttt{242 242 343}&\(ADF\)&\texttt{bb4 224 337}&\(AE\)&\texttt{3d3}\\
+\(ACD\)&\texttt{33h b6b b3b}&\(AEF\)&\texttt{3d3 bdb bdb}&\(AF\)&\texttt{262}\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check an entry add the forces in the indicated row on each of its three internal splits. Both coordinates must have magnitude at most 1 and their absolute sum at most \(r\). For example, row 1 occurs on \(\topo{AB.ABC.DF}\). Its three sums are \((-1,-q),(-1,q),(s,-1)\). This table accounts for \(90+15=105\) topologies. Only \(\topo{AB.ABC.DF}\) and \(\topo{AC.ABC.EF}\) use row 1 or its half-turn.
+
+\begin{proof}[Proof of \cref{st:gap}]
+Choose the sign according to \(K\cdot X\). By \cref{sl:split,sl:basis}, any entry \(Y\) of the coverage table gives
+\[
+  \cost_T(X)-\cost_{\X}(X)
+       \ge (Y-g_\pm)\cdot X
+       \ge b_Y-L_\pm(Y)\varepsilon\ge w-\beta \varepsilon.
+\]
+For \(\varepsilon>0\), equality requires the minus sign and either row 1 or its half-turn. In row 1 the only negative extremal pairings of \(Y-g_-\) with a unit move are \(D\) southeast and \(E\) northwest. In its half-turn the two moves are \(B\) southeast and \(C\) northwest. This follows by checking the eight unit directions at each terminal. Since the sum metric has these 48 single moves as unit ball vertices, only mixtures of the stated moves can realize equality.
+
+For attainment, move \(B,C\) as in the theorem. Put \(t=a+c\le u/2,\ z=u/2\), so \(K\cdot X=-t\). On \(\topo{AC.ABC.EF}\), place the four junctions in path order, incident with \(AC,B,D,EF\), at
+\[
+        (a+z,z-u+a+2c),\quad X_B+(z,z),\quad X_D,\quad (2h+u,-u).
+\]
+The first arm to \(A\) has vertical rise \(3u/2-a-2c>0\), at most its leftward component \(3u/2+a\). The arm to \(C\) goes northeast by \((1+u)/2-t\) in each coordinate. The first internal edge points north from junction 2 to junction 1, with length \(w+2t\). From \(D\) to junction 2 the rise is \(z+q/2-a>0\), no greater than the leftward component. The arm to \(D\) has length zero. All these displacements and the remaining arms attain the force bounds of the half-turn of row 1. The cost difference is therefore \(w-\beta rt\). This proves sharpness at every radius. Since \(w=\beta\rho\), the difference becomes negative as soon as \(\varepsilon>\rho\) along these moves. Uniqueness at the centre follows from \cref{sl:basis}.
+\end{proof}
+
+\subsection{The exact optimum up to radius one half}
+Let \(Y_R\) be row 1 and \(Y_L\) its half-turn. Write \(T_L=\topo{AC.ABC.EF}\) and \(T_R=\topo{AB.ABC.DF}\). In this subsection write \(x_i,y_i\) for the components of \(X_i\), and \(i^+=x_i+y_i\).
+
+\begin{theorem}[Three candidate costs]\label{st:ball}
+For \(\varepsilon\le1/2\) the unrestricted length is
+\[
+             S(X)=\min\{g\cdot X+m|K\cdot X|,\ Y_L\cdot X,\ Y_R\cdot X\}.
+\]
+The optimal topologies correspond exactly to the minimizing entries, in order \(\X,T_L,T_R\). The last two entries cannot both attain the minimum. No larger concentric ball satisfies this length formula.
+\end{theorem}
+\begin{proof}
+By the tables, all remaining 102 topologies have cost at least \(\cost_{\X}+(5q-2)/2\). It suffices by symmetry to prove that \(Y_L\) gives the true length on \(T_L\) whenever \(Y_L\cdot X\le\cost_{\X}\).
+
+\step{Feasible displacements}
+Put
+\[
+  l=y_C-x_C+x_B-y_B,\qquad d=F^+-x_E-y_D,\qquad H=x_E-x_D.
+\]
+We first show that \(l,d,H-d\ge0\) suffice. Place the junctions at
+\[
+ X_C-(s,s),\quad X_B+(t,t),\quad X_D,\quad (x_E,F^+-x_E),
+                 \qquad s=x_C-x_B-t.
+\]
+The first internal displacement from junction 2 to junction 1 is \((0,l)\). The last is \((H,d)\). The arms at \(E,F\) point north and southeast, since \(E^+-F^+\ge1-u\) and \(x_F-x_E\ge u-1/2\). The other ray and sector requirements of \(Y_L\) are
+\begin{equation}\label{se:t}
+ \max\{0,(A^+-y_C+x_C-2x_B)/2,y_D-y_B\}
+ \le t\le
+ \min\{x_C-x_B,y_A-y_C+x_C-x_B,(D^+-B^+)/2\}.
+\end{equation}
+For example, from junction 1 to \(A\) the rise must be nonnegative and no larger than the leftward component. These are the middle upper and middle lower constraints. For the nine upper minus lower differences, in lower-row and upper-column order, the values at \(P\) and norms of the corresponding covectors are
+\[
+ \begin{pmatrix}
+ h&r&(1+u)/2\\
+ (1+u)/2&3u/2&1/2\\
+ r&r+q/2&3u/2
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ 1&r&u\\
+ u&u&u\\
+ r&r&u
+ \end{pmatrix}.
+\]
+Every difference is strictly positive on the ball. In particular, when \(T_L\) wins it admits a segment of optimal placements.
+
+\step{Why the three conditions hold}
+Let \(\delta_i=X_i-P_i,\ e_i=N(\delta_i)\), \(s_0=q^2\). If \(Y_L\cdot X\le g_-\cdot X\), the six pairs of \(Y_L-g_-\) are
+\[
+ (-s_0,-s_0),\ (1-4q,q),\ (4q-1,-q),\ (s_0,s_0),\ (0,0),\ (0,0).
+\]
+The first and fourth have norm \(rs_0\). Hence
+\[
+ w\le\beta(e_B+e_C)+rs_0(\varepsilon-e_B-e_C).
+\]
+Since \(\beta-rs_0=3s_0\) and \(\beta/2-w=s_0/2\), the budget outside \(B,C\) is at most \(1/6\), with at least \(1/3\) on this pair. This gives \(d\ge1/2-r/6>0\) and \(H-d\ge u-2/6>0\). The \(B,C\) contribution to the change in the pairing is \(-q(l-w)-rs_0(\delta_{B,x}-\delta_{C,x})\). Thus \(q(l-w)\ge w-rs_0 \varepsilon\ge s_0>0\).
+
+If \(Y_L\cdot X\le g_+\cdot X\), then \(L_+=2w\) forces \(\varepsilon=1/2\) and all moves are mixtures of \(A\) northeast, \(B\) southeast and \(C\) northwest, by checking the unit rays. Now \(l\ge w\) and the two right-hand conditions keep their centre values. This proves attainability in either case. When \(K\cdot X\le0\), both competitors winning would require at least \(1/3\) on each of the disjoint pairs \(BC,DE\). For the other sign, it would require all the budget on each of \(ABC,DEF\). Both are impossible.
+
+\step{Sharpness of the ball}
+Move only \(C\) south by \(1/2+\epsilon\). Then \(K\cdot X=0\). Equality for \(\X\) in \eqref{se:basis} would force the nine principal columns alone, by the support \(g\). The \(C\) amplitude would be \(-\epsilon\). At \(\epsilon=0\) neither competitor attains the principal value by the preceding budget and direction tests. The other 102 topologies have a positive margin. All fixed-topology costs are continuous, since shifting a leaf changes cost by at most its move length. Thus for every sufficiently small \(\epsilon>0\), the principal tree still wins but the proposed expression underestimates its cost.
+\end{proof}

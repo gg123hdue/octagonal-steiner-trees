@@ -1,0 +1,11 @@
+peak23 23
+peak8 8
+gap12 12
+gap7 7
+one active types ['36']
+two active types ['334', '36', '45']
+finite active types ['45']
+flex active types ['334', '36', '45']
+Fixed terminals and changing cut type verified.
+Small integer lists Counter({'unsplit': 154, ('36',): 117, ('45',): 31, ('334', '36', '45'): 28})
+PASS consolidated query examples.

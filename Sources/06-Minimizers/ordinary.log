@@ -1,0 +1,15 @@
+Order 8 signed words 31 frames 1206595
+ALL 1206595 53067 0 517540 535993 99995 0
+DONE 99995 graphs 299191 lines 295323 automatic 3868 pending
+Normalized vertices 1631 without active split 81
+Eight zero-charge frames reduce to four words.
+Profile survivors 64 records 124 diagrams 82
+Masks 1018, nested partitions 1888, normalized charts 939.
+Tests Counter({'sector': 780, 'noncontact': 24}) extra pairs 3
+Compatible ordered pairs Counter({'tried': 12637, 'compatible': 486})
+All 30 exceptional templates pass the 43-force check.
+Seven templates admit a half-turn. No other nonidentity symmetry.
+All 5134 faces. Counts before the exceptional chord test [(1, 435), (2, 1234), (3, 1506), (4, 1007), (5, 469), (6, 267), (7, 103), (8, 72), (9, 7), (10, 13), (12, 7), (14, 2), (16, 6), (18, 2), (21, 1), (23, 3)]
+Strict lists [(1, 69), (2, 326), (3, 531), (4, 380), (5, 209), (6, 58), (7, 15), (8, 1)] ordinary open cells [(1, 41), (2, 10), (3, 3), (4, 2), (7, 1)]
+Exact maximum 23, strict maximum 8. Peak parameters verified.
+PASS. All templates agree with the query atlas.

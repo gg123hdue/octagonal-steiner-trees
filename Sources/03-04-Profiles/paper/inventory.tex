@@ -1,0 +1,250 @@
+\section{Enumerating the regular systems}\label{sec:inv}
+We now use the exact support equations for $3\le m\le8$.
+No list of candidate input lengths enters the enumeration.
+
+\paragraph{All signed trees.}
+Read the leaves in cyclic order and write down the compass index
+of each leaf arm directed toward its leaf. A planted subtree with
+first direction $f$ consists of a single leaf with index $f$, or
+two consecutive subtrees. Their directions are the two members
+following $f+4$ in its cyclic triple. The triples are $(0,3,6)$
+and $(4,7,2)$. For each choice of first leaf $\ell_0$, append
+a planted subtree of size $m-1$ with first direction $\ell_0+4$.
+The order rule follows by tracing a thin oriented neighborhood
+of the tree in the disk.
+
+Keep the least word under cyclic shifts, the half-turn on
+directions, and reversal accompanied by $j\mapsto6-j$ on
+directions. These preserve the frame and disk orientation,
+using reflection for the last operation. This reflection replaces the force parameter $t$ by $r-t$, preserving $I$. Transport all labels
+and the prescribed history with the transformation.
+The program \texttt{frames.py} recovers each retained tree
+independently from its word by testing every consecutive split
+and joining compatible child directions. There is exactly one
+recovery for each retained word through order eight.
+
+\paragraph{Possible headings.}
+The support on an ordered edge $ij$, $i<j$, is for $p_i-p_j$.
+The path from $j$ to $i$ in the signed tree is a positive
+combination of its directed steps. For every $a$ such that
+the steps lie in the closed semicircle
+$v_a,\ldots,v_{a+4}$, the sum lies in its open half-plane.
+Indeed the path includes two nonparallel consecutive steps.
+Thus a possible support index must be in
+$\{a,a+1,a+2,a+3\}$ for every such $a$.
+
+For $i<k<j$, write $A,B,C$ for the support indices on $ik,kj,ij$.
+The directed triangle has successive headings $A,B,C+4$.
+Every cyclic difference must be in $\{2,3,4\}$ modulo eight.
+To prove this, each exterior turn is strictly between zero and
+$\pi$ by positive orientation. Closed sector membership thus
+allows differences only from zero to four. A difference of
+zero or one gives strictly positive pairing of either heading
+with the other vector. The norm of their sum would strictly
+exceed both lengths, contradicting the two equal largest sides.
+This argument includes headings at sector boundaries.
+
+Starting at the interval $[0,m-1]$, try each possible heading
+and every interior splitting vertex. Combine the two subintervals
+only with the permitted three differences. This lists all
+triangulations with admissible supports. The check is deliberately
+inclusive. Simultaneous realizability of the sector choices is not
+required at this stage.
+
+\paragraph{Exact singularity test.}
+The dual of the triangulation, with one outer leaf for each
+polygon side, is a tree on $m-2$ trivalent nodes and $m$ leaves.
+Assign a vector potential to each inner node. The leaves at
+$i,i+1$ have potentials $\sum_{a=0}^i F_{\ell_a}(t)$.
+The leaf at $0,m-1$ has potential zero. With this last leaf
+as the original root, require the child potential minus its
+parent potential across edge $e$ to equal $\mu_e h_e$.
+In fact the root-to-leaf path for the cut after $i$ meets exactly the edges $jk$ with $j\le i<k$. The potential at that leaf equals $\sum_{j\le i<k}\mu_{jk}h_{jk}$ by telescoping. Taking differences at successive cuts gives the equilibrium equations in \eqref{unc:eq}, and the reverse implication follows by summing them.
+
+Eliminating $\mu_e$ leaves $2m-3$ scalar equations in
+$2(m-2)$ potential coordinates and $t$. Each equation requires
+the difference to have zero determinant with $h_e$.
+Any system supplied by \eqref{unc:eq} with nonsingular arm matrix is nonsingular.
+Indeed a kernel direction would yield an affine family of
+solutions to the equilibrium identities without sign restrictions.
+The invertible arm matrix makes $\mu$ unique even over the
+whole field, and then determines $t$ and every potential.
+
+A nonsingular matrix of this form has a usable root edge.
+Expand its determinant along the $t$ column, then in the two
+columns of each internal node. Some nonvanishing term chooses
+one row as root and partitions all other rows into pairs of
+incident edges at the nodes, each pair having independent
+headings. In the dual tree such a partition must give every
+node its two edges pointing away from the root edge.
+To see this, delete the root edge. In either component an
+internal endpoint has just two available edges and must take
+both. Proceed outward. Hence it suffices to try every root
+edge and find one whose child pairs are nonparallel.
+
+The checker \texttt{inventory.cpp} solves from both sides
+toward that edge. Each step intersects two directed lines,
+retaining both signs from the original orientation. The
+residual determinant at the root edge is affine in $t$.
+Two evaluations at zero and one determine it. Discard a
+zero slope, a root outside $[1-q,2q]$, or a negative charge.
+Endpoint values and zero charges are retained. All retained
+equations are checked again by summing at the leaves.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & Words & Frames & No root & Outside $I$ & Negative & Retained\\
+\midrule
+3&1&2&0&0&0&2\\
+4&2&30&0&8&0&22\\
+5&2&187&0&73&38&76\\
+6&6&4,124&26&1,729&1,347&1,022\\
+7&10&50,512&891&21,158&20,894&7,569\\
+8&31&1,206,595&53,067&517,540&535,993&99,995\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $I=[1-q,2q]$. No attempted root had zero final slope.
+
+\paragraph{Comparing all histories.}
+For a given graph and history, the cost is
+\[
+ W(b,x)=\sum_{ij}\mu_{ij}x_{b(ij)}
+        =\sum_{k=1}^{m-1}w_k(x_k-x_{k-1}),\qquad x_0=0 ,
+\]
+where $w_k$ is the total weight crossing the partition just
+before merger $k$. Write $b(ij)$ for the rank of first common block. For orders three through seven compare to
+the suffix vectors of the rows defining $P_m$. At eight
+marks use the 96 singles $\mathcal B$ defining part of $Q$
+in \eqref{eq:Q}. Separate off the graph
+\[
+   \texttt{00236447}\quad\texttt{651243}\quad\texttt{5772132071032}.
+\]
+It is $G_*$ with new label $i+3$ modulo eight for old label $i$,
+including reversal of a heading when the ordered pair reverses.
+The decisive pair $13$ becomes $46$ in these coordinates.
+
+A split word lists the splitting vertices in preorder, left interval first. A heading word lists the edges in postorder, including single boundary edges of the recursion. The checker \texttt{catalog.cpp} enumerates pair mergers of current blocks,
+prepending the current crossing weight and
+discarding larger suffix vectors at each partition. Mergers need
+only use edges of the triangulation, including its zero-charge
+edges. It is connected, and ordering its edges by their old
+merger ranks and running Kruskal gives no larger rank on any
+edge. This shortcut is used only for a bound independent of
+history. The history-sensitive passes below include every merger.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & Graphs & Suffix rows & Direct & Remaining & Averages\\
+\midrule
+3&2&2&2&0&0\\
+4&22&22&22&0&0\\
+5&76&81&79&2&2\\
+6&1,022&1,569&1,520&49&21\\
+7&7,569&16,187&15,887&300&125\\
+8&99,994&299,183&295,431&3,752&823\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A direct comparison means componentwise domination of one
+target suffix. Before taking the joint antichain of the remaining
+rows, remove the eight graphs treated in Section~\ref{sec:weak}.
+The final column gives the number of resulting vectors. Each
+dominates a convex average of target suffixes. The exact sparse
+coefficients are in \texttt{support.json}, including 14 further
+comparisons for the eight graphs. A check merely adds nonnegative
+weighted vectors with weights summing to one, then compares
+each coordinate.
+
+\paragraph{Arithmetic.}
+For two nonparallel headings the determinant reciprocal
+multiplied by four is one of
+$\pm(2+2r),\pm(2+r)$. Multiplying the starting potentials by
+$4^6$ therefore suffices for six successive eliminations.
+Exact divisibility is checked. Every quadratic pair stored in
+the C++ enumeration has both integer coordinates of magnitude
+strictly less than $2^{55}$. Products are formed in signed
+128-bit arithmetic before testing this bound. The coefficients
+of a product have magnitude below $3\cdot2^{110}$. Sums,
+differences and sign comparisons by squaring are also safe.
+The final parameter denominator is capped at $10^6$ and
+the common-denominator calculations for suffixes use input
+and accumulated denominators at most $10^9$, giving intermediate
+integer products at most $10^{18}$. The replay enables signed
+overflow and undefined-behaviour traps and rejects disabled
+assertions. The Python checks use unbounded integers.
+
+\section{Eight graphs with zero charges}\label{sec:weak}
+
+Two additional suffix vectors in the unfiltered calculation
+would violate the desired comparisons. A pair of examples
+is useful for showing why rank consistency matters. One vector
+has last coordinate $2-r<1$, and another has fifth coordinate
+$5/2<(15+2r)/7$. Each arises on four graphs. We show that
+the eight graphs always give safe prices on actual diagrams.
+
+All have leaf word \texttt{02347367}. Up to symmetry their
+split word is \texttt{152346} and their heading words are
+\[
+       \texttt{6703642025320},\quad\texttt{6703642125320},
+       \quad\texttt{7703642025320},\quad\texttt{7703642125320}.
+\]
+The other four have split word \texttt{421365}. The checker
+\texttt{weak\_cases.py} compares oriented edge data under all
+allowed relabelings and symmetries. In each of the four displayed
+graphs the headings occur in the order
+\[
+ 01,\ 12,\ 23,\ 34,\ 45,\ 35,\ 25,\ 15,\ 56,\ 67,\ 57,\ 17,\ 07 .
+\]
+Write $L_{ij}=x_{b(ij)}$. We need three consequences of regularity.
+\begin{enumerate}
+\item $L_{23}=L_{35}$. The headings $0,4$ are opposite.
+For two unit vectors on one side of the unit ball, the distance
+is at most $2q<1$. Thus the norm of a sum of two vectors in
+opposite closed sectors, of positive lengths $a\ge b$, is at
+most $a-b+2qb<a$. This gives $L_{25}<\max(L_{23},L_{35})$
+and the assertion follows from the ultrametric inequality.
+\item $L_{56}=L_{67}$. Name the four positive arm lengths
+$a,b,d,e$ so that from the branch point toward leaf $7$ the
+three displacements to leaves $5,6,7$ are respectively
+$d v_4+a v_3$, $d v_4+b v_6$, $e v_7$.
+These are the paths in the unique signed tree of the word.
+The headings give
+\[
+ L_{56}=a+b,\qquad L_{67}=b+q(d-e),\qquad L_{57}=a+d+e .
+\]
+The vector $p_6-p_7$ lies in sector $5$, implying
+$b\ge d+re$. Thus $L_{56}>L_{57}$ and the assertion follows.
+In particular $a=q(d-e)$.
+\item Put $j=2$ when edge $15$ has heading $0$, and $j=7$
+when it has heading $1$. Then $L_{1j}\ge L_{15}$.
+In the first case use $L_{23}=L_{35}$ and the identity
+\[
+ L_{12}+L_{23}-L_{35}-L_{15}
+     =(h_7-h_0)\cdot(p_1-p_2)\ge0 .
+\]
+In the second case, put $(X,Y)=p_1-p_5$. Since $Y\ge X$,
+direct substitution gives
+\[
+ (L_{17}-L_{15})+r(L_{17}-L_{57})
+                 =r(Y-X)+(1-q)e>0.
+\]
+Thus $L_{17}$ cannot be the unique shortest side in triangle
+$157$, hence is a longest side.
+\end{enumerate}
+
+Repeat the partition recursion on these four representatives,
+now allowing all mergers. At a step $k$ with $x_{k-1}<x_k$,
+the pairs internal to the current blocks are precisely those with
+rank length below $x_k$. Hence the flags for $23,35$ agree,
+the flags for $56,67$ agree, and the flag for $1j$ implies that
+for $15$. At a partition violating one of the three tests the
+increment is forced to zero. Replace the corresponding suffix
+coordinate by $9$. This leaves the true cost unchanged for any
+compatible history and does not change the prefix argument
+for the recursion. The four antichains have sizes $3,4,3,4$.
+All fourteen vectors dominate convex averages of the 96 target
+suffixes. No strict-order hypothesis has entered this step.

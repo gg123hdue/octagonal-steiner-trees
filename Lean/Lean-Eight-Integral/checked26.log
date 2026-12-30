@@ -1,0 +1,50 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PASS 98 original rows, six repairs and five switches, scale 328440
+checked Core 8.53
+checked Arith 15.06
+checked Seven 21.03
+checked Rows8 26.55
+checked Cell41 37.69
+checked Cell40 37.84
+checked Cell43 37.91
+checked Recover8 46.91
+checked Barrier 51.31
+'Four.peak_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.peak_upper_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked PeakUpper 55.34
+'Four.sharp_at_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked AtPeak 64.19
+'Four.sharp_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Sharp 69.17
+checked Gap 73.95
+'Four.example36' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Example36 81.42
+'Four.example9' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Example9 81.53
+'Four.example134' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Example134 81.59
+checked Round 85.7
+checked Combine 90.47
+checked Inequality 94.22
+checked Deriv9 99.2
+checked Failure 99.38
+checked Deriv36 101.17
+checked Deriv134 103.81
+'Four.Lattice.first9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Lattice.first36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Lattice.first134' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Threshold 107.66
+checked Scale 112.02
+'Four.Lattice.minimal9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Lattice.minimal36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.Lattice.minimal134' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+checked Minimal 116.28
+PASS 26 source modules

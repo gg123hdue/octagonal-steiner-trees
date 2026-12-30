@@ -1,0 +1,70 @@
+\section{A second proof of the finite exhaustion}\label{eq:lean}
+This section identifies the statement checked by the supplied
+Lean 4 sources. It is independent of the searches in
+\texttt{proof.py} and \texttt{check.py}. The interface to
+Lemma~\ref{eq:unit} consists of the geometric arguments that
+precede the finite exhaustion. In particular, the formal proof
+assumes a recursively admissible diagram. The passage from a
+plane network to such a diagram is a mathematical argument
+in Sections~\ref{ord:sec}--\ref{eq:reduce}.
+
+\paragraph{Conventions.}
+Write \(K=k\) for a run with \(s=0\), and \(K=k+4\) for a run with
+\(s>0\). Here \(0\le k<4\). All lengths and all pressures are
+scaled by \(40\). The two scalars \(s,t\) are common to the whole
+tree. They may belong to any linearly ordered commutative ring
+containing a nonnegative \(r\) with \(r^2=2\). In
+\texttt{Lattice.lean} the children are in cyclic order after the
+missing colour, and \emph{the first leaf} is the anchor. The last
+leaf has lattice index \(a_X\) in a branch \(X\). In a merge
+with middle step \(d\), put the second reflected child at
+\(d-a_X\). At the final join only the second tree is reflected,
+so the shift is \(a_X+d\). These two conventions explain the
+different row numbers and shifts from the preceding search.
+
+\paragraph{Local constraints.}
+A leaf has one of the three colours with the starting bounds on
+\(s,t\). Each merge checks legal colours, the step, positive arm
+lengths, both remaining child credits and the new credit.
+The direction and turn lists update by the path equations.
+In \texttt{Ears.lean} the fan test considers \emph{every}
+distribution of the complete turns. For each choice it strips the
+rightmost interior ear, recording affine conditions on \(t\).
+When solving an ear, the checker accepts a proposed quotient
+only after testing the vector equation and nonzero determinant
+exactly. If this fails, it stops adding inequalities for that
+choice. This relaxation can only enlarge the feasible set.
+The final join checks the return side, the equation transverse to
+the common arm, positive length and both credit bounds. Its cost
+need not be below the proposed minimum.
+
+\paragraph{Why this is exhaustive.}
+A table entry records the entire rooted construction, positions,
+credit, boundary data and two closed intervals. The Python files
+propose these entries and pointers to short proofs. In
+\texttt{Warrant.lean} every discarded system contains an incompatible
+pair of affine inequalities, with strictness retained. To certify an
+interval endpoint, one either reads the corresponding inequality or
+adjoins its strict negation and exhibits such a pair.
+\texttt{Linking.lean} proves closure by induction on the derivation.
+Each leaf is covered. For two covered children, the complete product
+of rows and all six possible steps are tested, with only certified
+incompatibilities omitted. Every admitted parent is covered at its
+actual parameters. This argument does not use the greatest depth or
+size reached in the search. \texttt{Measured.lean} independently sums
+arm lengths and proves the identity between cost and credit by
+induction.
+
+\paragraph{Statement and witnesses.}
+The theorem \texttt{Disk.six\_or\_strict} gives either cost
+strictly greater than \(H(m-1)\) or equality with
+\(m=6\), \(s=1\) and the six marks and nine segments of the model.
+The latter comparison uses twice a compass isometry followed by a
+translation, so its target is \(80P_6\). The two linear maps are
+\((x,y)\mapsto(\pm r(x+y),r(x-y))\) and the translations are \(80b\)
+for \(K=6\) and zero for \(K=7\).
+Theorem \texttt{Disk.both\_examples} gives actual admissible
+derivations in both modes with \(t=3r-4\).
+The checks use ordinary kernel reduction in Lean 4.37.1. See the
+separate \texttt{Lean-Unit-Diagrams} archive for the statements,
+input files, regeneration procedure and axiom reports.

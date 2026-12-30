@@ -1,0 +1,186 @@
+\section{Closing the finite upper bounds}\label{str:finite}
+
+Throughout, vector comparisons are coordinatewise and apply
+only within one support. All edges have nonnegative matrices.
+
+\subsection{Horizontal strips and uniqueness}
+
+A record \((m,v)\) consists of the cost already read and
+its path-count vector. For \(H_2,H_3,D_8\), simply ignore
+costs and keep only maximal vectors. In the other horizontal
+cases say that \((m,v)\) dominates \((n,w)\) if either
+\[
+ m=n,\quad v\ge w,
+ \qquad\text{or}\qquad
+ 6<m<n,\quad n=m+15j,\quad 2^jv\ge w
+ \quad(j\in\mathbb Z_{>0}).
+\]
+Each relation is preserved on applying the same transition
+to both records, since the costs have the same increment
+and the vector updates are nonnegative linear maps.
+
+Start from \((0,(1))\) on the initial support. For every
+retained record and outgoing map consider its successor.
+Discard it if dominated and otherwise insert it, removing
+any records it dominates. The verifier also checks
+that the initial record is present and every successor of
+every retained record is dominated by a retained one at the
+target. Thus the verified
+list dominates every reachable record by induction on the
+number of steps. No general termination property of the
+search is needed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Case&Records&Closure checks&Terminal records as \((s,n)\)\\
+\midrule
+\(H_2\)&10&12&count one\\
+\(H_3\)&22&32&count one\\
+\(H_4\)&259&478&\(I\cup\{(1,1)\}\)\\
+\(H_5\)&919&2164&\(I\cup\{(1,1)\}\)\\
+\(H_6\)&5909&22584&\(J\cup\{(1,1)\}\)\\
+\(H_7\)&93156&573400&\(J\cup\{(1,1)\}\)\\
+\(D_8\)&580&1460&count one\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the terminal state \(m=5s+1\), so an increase by
+\(15j\) adds \(3j\) blocks. The record \((1,1)\)
+cannot be shifted, by the strict condition on its cost.
+This proves all assertions of Theorem~\ref{str:main}
+except for the two wider diagonal strips.
+
+\subsection{A finite recurrence for six diagonal rows}
+
+For a support \(S\), let \(E_S(m)\) be the finite list
+of maximal vectors reachable at cost \emph{exactly} \(m\).
+At zero use the initial vector at its own support only.
+At increasing costs use all incoming transitions and
+delete vectors coordinatewise dominated by others.
+This recurrence is exact by nonnegativity and positive
+transition costs.
+
+For \(D_{10}\) the costs are between one and six. Compute
+all lists through cost \(84\). The verifier checks
+\[
+ \forall v\in E_S(m)\quad
+ \exists u\in E_S(m-10),\quad w\in E_S(m-20)
+ \quad\text{with}\quad v\le u+w                         \tag{3}\label{str:frec}
+\]
+on each support for \(79\le m\le84\).
+There are \(96484\) records in all, and \(8620\)
+checks of \eqref{str:frec}. This implies the same assertion
+for every \(m>84\). Indeed write \(v=Mv'\) for an incoming
+map of cost \(c\), \(1\le c\le6\). Its predecessor lies
+in \(E_{S'}(m-c)\), where \(79\le m-c<m\).
+Apply \eqref{str:frec} at the predecessor, carry both
+witnesses through \(M\), and dominate their images at
+the target by maximal vectors at the corresponding costs.
+
+The initial terminal counts for \(s=1,\ldots,16\) are
+\[
+        1,1,1,1,2,2,3,3,5,5,8,8,13,13,21,21 .
+\]
+The inequality \eqref{str:frec} lowers \(s\) by two
+and four respectively at the terminal state.
+The claimed Fibonacci sequence satisfies equality in
+this recurrence. Induction gives the required upper bound.
+
+\subsection{A second-order recurrence for seven diagonal rows}
+
+Here we compare pairs of vectors at costs twenty units apart. For vectors \(p,q\), define
+\[
+   Z_0(p,q)=p,\qquad Z_1(p,q)=q,\qquad
+   Z_{k+2}(p,q)=3Z_{k+1}(p,q)-Z_k(p,q).
+\]
+Write \((p,q)\succeq(a,b)\) if
+\(Z_k(p,q)\ge Z_k(a,b)\) for every \(k\ge0\).
+This has a simple exact test. For each coordinate difference
+\(x=p_i-a_i,\ y=q_i-b_i\), require
+\[
+              x\ge0,\qquad y\ge\frac{3-\sqrt5}{2}\,x .
+\]
+Indeed with \(\lambda=(3+\sqrt5)/2\), the difference
+sequence has the form \(A\lambda^k+B\lambda^{-k}\),
+where \(A\) has the sign of \(y-\lambda^{-1}x\).
+Nonnegativity is equivalent to \(A\ge0\) and \(A+B\ge0\).
+The checker requires \(x,y\ge0\) and tests whether
+\(3x-2y\le0\) or \((3x-2y)^2\le5x^2\).
+
+For \(D_{12}\) the costs are between one and seven.
+Compute the lists \(E_S(m)\) through cost \(185\).
+For \(146\le m\le165\) and every \(p\in E_S(m)\) choose
+a \(q\in E_S(m+20)\) such that \((p,q)\succeq(0,0)\).
+The checker takes the least value of
+\(\sum_i |100q_i-262p_i|\), breaking ties by lexicographic
+order. This only chooses a proposed pair. Its validity
+follows from the exact checks below.
+
+For every chosen pair \((p,q)\) at \(S,m\), and every
+outgoing transition \(M:S\to T\) with cost \(c\), write
+\(m+c=n+20j\) with \(146\le n\le165\), \(j=0\) or \(1\).
+One verifies that some chosen pair \((a,b)\) at \(T,n\)
+satisfies
+\[
+   \begin{cases}
+        (a,b)\succeq(Mp,Mq)&j=0,\\
+        (b,3b-a)\succeq(Mp,Mq)&j=1 .
+   \end{cases}                                            \tag{4}\label{str:pair}
+\]
+There are \(2771788\) initial records, \(361547\) pairs
+and \(2543125\) transition checks.
+
+It follows that every reachable vector at cost \(m+20k\),
+\(146\le m\le165\), is dominated by \(Z_k(p,q)\) for a
+chosen pair at its support and \(m\). For \(k=0\) this
+is the definition of the lists and the choice of a pair
+for every maximal vector. At any cost at least \(166\),
+the predecessor cost is at least \(159\). Apply the
+induction hypothesis at that cost, use nonnegativity of
+the transition matrix, and apply \eqref{str:pair}.
+For a wrap across the end of the interval use
+\(Z_k(b,3b-a)=Z_{k+1}(a,b)\).
+
+At the terminal support the check through cost \(185\)
+gives the stated values for \(1\le s\le36\). There is only
+one maximal scalar at a given cost. Its chosen pair consists
+of the stated values at \(s,s+4\). For each residue class
+of \(s\) modulo four those values continue by the recurrence
+of \(Z_k\), since \(F_{i+4}=3F_{i+2}-F_i\).
+This proves the last upper bound. Finally
+\(\varphi^3=2\varphi+1>4\) gives the strict growth comparison.
+\hfill\(\square\)
+
+The assertions concern the indicated strips of the unit
+lattice. The formulas give lower bounds for unrestricted
+equality sets. They do not assert optimality outside the
+specified strips.
+
+\subsection*{Examples and comparison}
+\begin{center}
+\input{strip-diagrams}
+\end{center}
+\noindent Both drawings use the \((x,z)\)-chart of
+\eqref{eq:str:shear}. Blue hulls indicate fixed blocks.
+Orange hulls indicate variable blocks, shown with all
+positive signs. Each drawing represents one admissible
+decomposition. The two examples use the same four-letter
+word constraint, and the one on the right allows an
+additional sign independently.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+\(s\)&5&6&7&8&9&10&11&12&13&14&15&16&19\\
+\midrule
+\(H_4=H_5\)&2&2&2&4&4&4&8&8&8&16&16&16&32\\
+\(H_6=H_7\)&2&2&3&4&5&6&8&10&12&16&20&24&50\\
+\(D_{10}\)&2&2&3&3&5&5&8&8&13&13&21&21&55\\
+\(D_{12}\)&2&2&3&4&5&6&8&10&13&16&21&26&55\\
+\bottomrule
+\end{tabular}
+\end{center}

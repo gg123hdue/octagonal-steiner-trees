@@ -1,0 +1,22 @@
+Two configurations (4, 8, 10, 10, 11, 16, 16) L (226+158r)/7 Q 43+15r
+Two configurations (2, 5, 5, 7, 8, 8, 9) L (275+179r)/14 Q 25+9r
+Spread checked on 25 vertices for arm 0
+History assignments 40 arm 0 primary 9 second 0
+Spread checked on 24 vertices for arm 1
+History assignments 40 arm 1 primary 45 second 9
+History assignments 41 arm 2 primary 9 second 0
+Spread checked on 28 vertices for arm 3
+History assignments 43 arm 3 primary 9 second 0
+Spread checked on 47 vertices for arm 4
+History assignments 43 arm 4 primary 45 second 9
+Distinct histories 117 largest displacement rate 8+4r
+Cell 40 arm index 0 9 histories 196 different records
+Cell 40 arm index 1 54 histories 216 different records
+Cell 41 arm index 2 9 histories 127 different records
+Cell 43 arm index 3 9 histories 478 different records
+Cell 43 arm index 4 54 histories 631 different records
+Tilt sign 1 amount per unit excess 5+4r edges [1, 2, 5, 8, 11]
+Tilt sign -1 amount per unit excess (13+9r)/2 edges [0, 4, 7, 10]
+Zero minima among the 15 tests on positive closed records Counter({1: 184})
+All 13 arm tests, both separation tests passed.
+PASS. Strict sublevels and equality templates.

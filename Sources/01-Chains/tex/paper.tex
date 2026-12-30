@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=23pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,array}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage{microtype}
+\usepackage{enumitem,caption,fancyhdr,titlesec,xcolor,tikz}
+\usetikzlibrary{calc,arrows.meta,angles,quotes,patterns}
+\definecolor{ink}{HTML}{172A39}
+\definecolor{deep}{HTML}{124F5A}
+\definecolor{teal}{HTML}{00796E}
+\definecolor{orange}{HTML}{B54B21}
+\definecolor{paper}{HTML}{E8F3F1}
+\definecolor{rulecol}{HTML}{B2C8C9}
+\definecolor{grey}{HTML}{435E6D}
+\usepackage[pdfencoding=auto,psdextra,colorlinks=true,allcolors=deep,linkcolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Octagonal Steiner trees and the four-point conjecture},pdfsubject={A counterexample, sharp local bounds, and a strip family},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{deep}OCTAGONAL NORM \hspace{4pt}\textcolor{rulecol}{/}\hspace{4pt} STEINER TREES}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Preprint \quad\textcolor{rulecol}{\textbar}\quad 30 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{deep}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\hspace{6pt}#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{deep}}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{deep}}{\thesubsection}{.62em}{}
+\titlespacing*{\section}{0pt}{2.5ex plus .7ex minus .4ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .6ex minus .3ex}{.7ex}
+\captionsetup{format=plain,font={small},labelfont={bf,sf,color=deep},labelsep=period,width=.95\textwidth}
+\newtheoremstyle{rth}{8pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\sffamily\bfseries\color{deep}}{.}{.65em}{}
+\theoremstyle{rth}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\step}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{deep}#1.}\enspace}
+\newcommand{\mhead}[1]{\noindent{\sffamily\bfseries\color{deep}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\p}{\pi}
+\newcommand{\desk}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tile}{\mathcal P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MS}{\operatorname{MST}}
+\newcommand{\length}{\operatorname{len}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eqdef}{\mathrel{\mathop:}=}
+\newcommand{\domain}{\Omega}
+\newcommand{\qedherebox}{\hfill\(\square\)}
+\setlist{leftmargin=1.9em,itemsep=.3ex,topsep=.6ex}
+\setlength{\parindent}{1.24em}
+\setlength{\emergencystretch}{1.35em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\widowpenalty=7500\clubpenalty=7500
+\raggedbottom
+\numberwithin{equation}{section}
+\input{art}
+
+\newcommand{\hruleline}{\noindent\textcolor{rulecol}{\rule{\linewidth}{.7pt}}\par}
+\newcommand{\cost}{\mathcal S}
+\newcommand{\X}{T_0}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sa}{\mathsf a}
+\newcommand{\sbx}{\mathsf b}
+\newcommand{\scx}{\mathsf c}
+\newcommand{\sdx}{\mathsf d}
+\newcommand{\se}{\mathsf e}
+\newcommand{\sense}{\mathsf J}
+\newcommand{\rrg}{\operatorname{rk}}
+\newcommand{\topo}[1]{\textsf{\small #1}}
+\newcommand{\tn}[1]{\textsf{#1}}
+\newcommand{\xstar}{X_\star}
+\input{sixart}
+\input{fourart}
+\input{stripart}
+\input{byline}
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\input{sintro}
+\input{sbasis}
+\input{ssep}
+\input{smod}
+\input{sphase}
+\input{sgrid}
+\input{four}
+\input{strip}
+\input{chains}
+\input{sappend}
+\end{document}

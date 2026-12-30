@@ -1,0 +1,139 @@
+\subsection{Eight boundary labels suffice at the plane price}\label{mk:lift}
+
+\paragraph{Eight-label lift.}
+For every positive list $x$ there exists a positive disk $X$ with
+precisely eight boundary vertices, all marked once, such that
+\[
+     S_X(A)=Q(x),\qquad \Lambda(P)=x,\qquad
+     b_N|_A\ge H_h(x),
+\]
+where $P$ consists of the developed marks and $h$ is a merger
+history of $P$. We prove this for the drawings selected by the
+upper construction, including its five final charts and all ties.
+This is an existence assertion at each list.
+
+\paragraph{Closing paths.}
+Cut a drawing at its internal terminals into components. Each
+component is a tree with its terminals as leaves and its other
+vertices trivalent, with cyclic gaps $90^\circ,135^\circ,135^\circ$
+in some order. Use the assigned directions even at zero lengths.
+Starting from a leaf, at each junction take the first ray clockwise
+from the backward ray. This path to the next leaf turns left by
+$45^\circ$ or $90^\circ$ at each step. Over the leaf cycle each
+directed arm occurs once. Write $v,w$ for a path's first and last
+unit directions, $z$ for its displacement, and $\tau$ for its
+total turn in units of $45^\circ$. The finite tests below give
+\[
+           1\le \tau\le6,\qquad
+           \det(v,z)\ge0,\qquad \det(z,w)\ge0,
+\]
+with strict signs if every arm is assigned length one. All
+internal arms have positive length.
+
+First add the same $\epsilon>0$ to each arm length, making
+both signs strict. Close each path by the straight chord back
+to its first leaf. All turns are strictly between zero and
+$\pi$, with sum a positive multiple of $2\pi$ below $4\pi$.
+The result is a convex polygon. Indeed the projections on
+the left normal of any edge first increase and then decrease
+to their starting value by the cyclic order of directions.
+
+Return to the original lengths. Contract any zero terminal
+arm. There is at most one per junction by distinctness of
+the marks, and a path only loses initial or final steps.
+If at least two steps remain, there is still a strict turn,
+so the limiting polygon has positive area. It is convex
+after deleting consecutive repetitions, with possible flat
+corners. To see simplicity, every vertex remains on a
+supporting line. Viewed from a fixed interior point of the
+limit hull, cyclic order is preserved and a ray meets its
+boundary only once. Thus repeated vertices can only be
+consecutive repetitions in cyclic order. A single remaining
+step serves as the boundary edge itself, adding no face.
+
+Glue separate copies of the positive polygons along the tree
+paths. A free junction has a plane chart since the three
+sectors fill $2\pi$. At a contracted junction the sector
+between its two positive arms still belongs to a positive
+polygon and is the center of a boundary fan, possibly extended
+on either side by other polygons. Every surviving leaf also
+has a boundary fan. In fact a single edge cannot have both
+sides missing since one endpoint would have to be a contracted
+junction and the intervening sector there survives. Components
+of order two do not occur. The result is a connected oriented
+surface with boundary and Euler characteristic one, hence a
+disk. Each added chord and its face together contribute zero to
+the Euler characteristic. The boundary visits each mark once.
+No gluing is made merely because developments overlap.
+
+Triangulate the polygons retaining any flat corners, then
+eliminate each interior vertex in turn. Its star develops
+to a simple polygon star-shaped about that vertex because
+its positive triangles occupy consecutive disjoint open
+angular sectors of total angle $2\pi$. Retriangulate the
+star using its boundary vertices alone, preserving the
+development and metric. Flat corners can be restored by
+subdividing a triangle along its side. No new diagonal
+can duplicate an edge outside the star. The resulting
+bigon would bound a disk with boundary developing into a
+line. A coordinate normal to the line has both extrema
+on the boundary by the interior plane charts, which is
+impossible. Thus only the original boundary vertices remain.
+
+\paragraph{Joining components.}
+At a common terminal $p$, let $L_i$ and $R_i$ point from $p$
+to the next and preceding boundary vertices of component $i$
+in the positive orientation. If $\det(R_1,L_2)>0$, glue in
+the triangle with ordered vertices $p,p+R_1,p+L_2$. The
+second option uses $\det(R_2,L_1)>0$. The two copies of $p$
+become one boundary vertex and the two disks become one
+positive disk. In a three-component join the two attachments
+use distinct edges of the middle component. This gives eight
+vertices and six triangles. The disk contains a network
+of cost $Q(x)$. Development cannot increase distances, so
+its intrinsic bottlenecks dominate the plane bottlenecks and
+any connecting tree projects to a connected network through $P$ of no greater cost. Hence $S_X(A)\ge S(P)=Q(x)$. This proves
+the assertion.
+
+\paragraph{Exact checks.}
+The script \texttt{source/check\_marked.py} checks the 101 base
+and 45 correction records in \texttt{upper.json}, then the five
+records in \texttt{switch.json}, in file order
+$(40,0),(40,1),(41,0),(43,0),(43,1)$. It checks the three
+input hashes and replays all 14576 arm and distance tests.
+The component orders $8$, $4+5$, $3+6$, $3+3+4$ occur
+$85,46,18,2$ times. The path counts are
+\[
+\begin{array}{c|rrrrrr}
+       \tau&1&2&3&4&5&6\\\hline
+       \#&396&132&365&344&13&26.
+\end{array}
+\]
+At $\tau\le4$ every summand of either endpoint determinant
+is nonnegative. For the other 78 signs, 55 follow from suffix
+sums, 11 after subtracting nonnegative combinations of arm
+rows and 12 using chart domain rows. Strict signs at unit
+lengths are checked on every path. A positive first residual
+suffix in the original upper witnesses certifies positivity
+of 611 internal arms and 1120 terminal arms. For the remaining
+eight internal arms the following replacement combinations
+leave first suffix at least $1/2$ and all other suffixes
+nonnegative. Here $b_k$ is domain row $k$ and indexing
+starts at zero. The last two records use the domain order
+of \texttt{check\_switch.py}.
+\[
+\begin{array}{cccl}
+\text{file}&(i,j)&\text{arm}&\text{combination}\\\hline
+\text{upper}&(40,99),(41,99),(43,99)&11&
+ (11-r)b_k/2,\quad k=13,8,21\text{ respectively}\\
+\text{upper}&(43,44),(43,46)&10&(6+4r)b_0+(2+2r)b_2\\
+\text{upper}&(43,98)&11&(15+5r)b_{21}/4\\
+\text{switch}&(40,1),(43,1)&11&(11-r)b_{99}/2
+\end{array}
+\]
+For a join, expand the determinant as a double sum along the
+two directed paths. Check that all direction determinants
+are nonnegative and some positive one has both lengths
+certified positive. This succeeds for all 68 joins. On base
+rows 33 and 53 the respective first triangles are $(0,6,1)$
+and $(2,6,3)$ in terminal indices. Both use $(6,7,4)$ second.

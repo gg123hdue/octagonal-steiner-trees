@@ -1,0 +1,19 @@
+import Rows7
+import Certificate
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+set_option Elab.async false
+namespace Disk
+def witness7_4_0 : List (List Action) := [[.bad 261,.bad 261,.give 12 917504 1441792,.bad 1536,.bad 261,.bad 261],[.bad 2560,.bad 261,.bad 261,.bad 264,.give 14 131072 1835008,.bad 1280],[.bad 261,.bad 261,.bad 264,.bad 2304,.give 32 917504 2621440,.bad 1536],[.bad 261,.bad 261,.bad 773,.bad 2304,.give 57 917504 393216,.bad 1536],[.bad 261,.bad 261,.bad 773,.bad 2304,.give 94 917504 393218,.bad 1536],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 823,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 823,.bad 1538],[.bad 261,.bad 261,.bad 264,.bad 2304,.give 114 917506 393216,.bad 1538]]
+#time theorem proven7_4_0 : Complete 7 table7 [(c7_8,c7_2),(c7_9,c7_0),(c7_9,c7_6),(c7_9,c7_19),(c7_9,c7_37),(c7_9,c7_49),(c7_9,c7_50),(c7_9,c7_51)] := complete_cert witness7_4_0 (by decide +kernel)
+def witness7_4_8 : List (List Action) := [[.pressure 8704,.bad 2309,.bad 2304,.bad 1792,.bad 1792,.bad 1538],[.pressure 8704,.bad 773,.bad 2304,.bad 1792,.bad 1792,.bad 1794],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 835,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 835,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 835,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.give 158 917506 393218,.bad 1538],[.pressure 11776,.bad 2309,.bad 2304,.bad 1792,.bad 1792,.bad 1538],[.pressure 11776,.bad 2309,.bad 2304,.bad 1792,.bad 1792,.bad 1538]]
+#time theorem proven7_4_8 : Complete 7 table7 [(c7_9,c7_69),(c7_9,c7_70),(c7_9,c7_84),(c7_9,c7_85),(c7_9,c7_86),(c7_9,c7_88),(c7_9,c7_110),(c7_9,c7_111)] := complete_cert witness7_4_8 (by decide +kernel)
+def witness7_4_16 : List (List Action) := [[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 847,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 847,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.pressure 847,.bad 1538],[.bad 261,.bad 261,.bad 773,.bad 2304,.give 200 917506 393218,.bad 1538],[.bad 773,.bad 773,.bad 2304,.bad 2304,.bad 2304,.pressure 16384],[.pressure 14848,.bad 2306,.bad 2304,.bad 1792,.bad 1792,.bad 1538],[.bad 773,.bad 773,.bad 773,.bad 2304,.pressure 859,.bad 1538],[.bad 773,.bad 773,.bad 773,.bad 2304,.pressure 859,.bad 1538]]
+#time theorem proven7_4_16 : Complete 7 table7 [(c7_9,c7_125),(c7_9,c7_126),(c7_9,c7_127),(c7_9,c7_129),(c7_9,c7_138),(c7_9,c7_155),(c7_9,c7_172),(c7_9,c7_173)] := complete_cert witness7_4_16 (by decide +kernel)
+def witness7_4_24 : List (List Action) := [[.bad 773,.bad 773,.bad 773,.bad 2304,.pressure 859,.bad 1538],[.bad 773,.bad 773,.bad 773,.bad 2304,.give 235 393218 393218,.bad 1538],[.pressure 16384,.bad 2309,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 16384,.bad 2309,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 19456,.bad 773,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 19456,.bad 773,.bad 2304,.bad 2304,.bad 2304,.bad 1794],[.pressure 24064,.bad 264,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 27136,.bad 2309,.bad 2304,.bad 2304,.bad 2304,.bad 1538]]
+#time theorem proven7_4_24 : Complete 7 table7 [(c7_9,c7_174),(c7_9,c7_176),(c7_9,c7_177),(c7_9,c7_180),(c7_9,c7_217),(c7_9,c7_221),(c7_9,c7_256),(c7_9,c7_272)] := complete_cert witness7_4_24 (by decide +kernel)
+def witness7_4_32 : List (List Action) := [[.pressure 30208,.bad 773,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 33280,.bad 2309,.bad 2304,.bad 2304,.bad 2304,.bad 1538],[.pressure 39424,.bad 773,.bad 2304,.bad 2304,.bad 2304,.bad 1538]]
+#time theorem proven7_4_32 : Complete 7 table7 [(c7_9,c7_286),(c7_9,c7_299),(c7_9,c7_301)] := complete_cert witness7_4_32 (by decide +kernel)
+theorem segment7_4 : Complete 7 table7 seg7_4 := (complete_union (complete_union proven7_4_0 proven7_4_8) (complete_union proven7_4_16 (complete_union proven7_4_24 proven7_4_32)))
+end Disk

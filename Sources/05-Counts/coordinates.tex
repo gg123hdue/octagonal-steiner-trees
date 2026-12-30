@@ -1,0 +1,56 @@
+\section{The model lattice}\label{grid:lattice}
+Take the orthogonal basis with first vector \(b\)
+and second vector the positive quarter-turn of \(b\).
+In this frame \(b=(1,0)\) and \(c=(1/2,\tau)\), with
+\(\tau=(2r-1)/2\).
+Its first axis has angle \(3\pi/8\) with the original
+horizontal axis, so the norm becomes
+\[
+              N(X,Z)=\max\{|X|,|Z|,(|X|+|Z|)/r\}.
+\]
+Indeed the supporting normals at the eight edges of the
+original unit ball have length \(1/|b|_2\), when normalized
+to value one, and angles \(\pi/8+j\pi/4\).
+In this frame the determinant of \(b,c\) equals
+\((2r-1)/2>1/2\), and in original coordinates it exceeds
+\(1/2\) as well. If \(v=ib+jc\) has \(N(v)\le1\), then its
+original Euclidean length is at most one. Applying the determinant
+to \(v,c\) and \(b,v\), using \(|b|_2,|c|_2\le1\), gives
+\(|i|,|j|<2\). Substitution now gives precisely
+\(\pm b,\pm c,\pm(c-b)\) as the nonzero lattice vectors with
+\(N\le1\), all of norm one. In particular
+\(N(b+c)=1+r/2\).
+
+For the single-scale lattice problem we use two integer
+coordinate systems related by a shear.
+\[
+      ib+jc\ \longleftrightarrow\
+      (x,y)=(2i+j-1,j),\qquad z=x+y.
+\]
+In the first system \(x+y\) is odd. In the second, \(z\)
+is odd and \(x\) is arbitrary. A block has centre \((a,h)\)
+with \(a+h\) even in the first system. Its four common sites
+and two variable sites are
+\[
+ (a\pm1,h),\quad(a,h\pm1),\qquad
+ (a-2,h-e),\quad(a+2,h+e),\quad e\in\{-1,1\}.
+ \tag{1}\label{eq:str:block}
+\]
+Indeed only the two lattice vectors \(\pm b\) have norm one
+and Euclidean length \( |b|_2\). Upon choosing the order of the
+central edge by central inversion, its only two orientations are
+the model and its reflection in the line parallel to \(b\).
+In the sheared system the centre is \((a,d)\) with \(d=a+h\)
+even, and the same block has sites
+\[
+ (a-1,d-1),\ (a,d-1),\ (a,d+1),\ (a+1,d+1),\qquad
+ (a-2,d-2-e),\ (a+2,d+2+e).                         \tag{2}\label{eq:str:shear}
+\]
+
+
+At unit scale any family of blocks covering the set is
+admissible if its incidence graph is a tree, by unit separation.
+Conversely, for a site set with unit MST edges, every admissible
+decomposition uses only unit blocks by the bottleneck argument
+in Lemma~\ref{ct:singleton}. Both observations will be used
+throughout the lattice constructions.

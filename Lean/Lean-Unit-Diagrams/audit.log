@@ -1,0 +1,13 @@
+s k rows max pairs final translations survivors
+zero 0 9 10 26 5 22 0
+zero 1 3 1 3 0 0 0
+zero 2 9 10 26 5 22 0
+zero 3 6 2 12 3 18 0
+positive 0 16 7 73 9 38 0
+positive 1 3 1 3 0 0 0
+positive 2 50 14 471 36 112 1
+verified nine edges 2 4 11 (1, -1)
+positive 3 302 29 8700 295 814 1
+verified nine edges 3 3 11 (-1, 2)
+extra turns [(0, 1368), (1, 446)]
+PASS unrestricted closure and both six-point models

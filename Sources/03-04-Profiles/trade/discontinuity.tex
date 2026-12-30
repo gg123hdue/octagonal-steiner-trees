@@ -1,0 +1,144 @@
+\section{Jumps and extremizing records}
+
+\begin{proposition}\label{th:jump}
+On $[L,Q)$ the absolute deficit is right-continuous, strictly
+decreasing and affine on at most four intervals. It has at most
+one jump in $(L,Q)$. Both bounds are sharp for strictly increasing
+lists in each of cells $40,43$. At $Q$ a further drop to zero
+is possible.
+\end{proposition}
+\begin{proof}
+There are at most two lines before $b$. From $b$ onwards,
+in $40$ the two lines of $\mathrm C$ are cheaper than or equal
+to the corresponding lines of $\mathrm A$, by the expressions
+$-d-qe$ and $-qd-e$. In $43$, $\mathrm C2$ is no more
+expensive than $\mathrm A2$. Thus there are again at most two
+lines. They are strictly decreasing. At $b$ new lines can enter,
+but none need be removed. In $41$ the two lines are valid
+throughout.
+
+Here are inputs giving four intervals. Denote the interior
+breaks by $s_1,b,s_2$.
+\[
+\begin{array}{c|l}
+40&(1067,2536,3041,3045,3048,5151,5854)\\
+43&(3207,8044,9855,11969,13505,13506,14315)
+\end{array}
+\]
+Direct substitution gives
+\[
+\begin{array}{c|cc}
+   &40&43\\\hline
+ L&10691+6851r&(474735+297105r)/14\\
+ s_1&6587+9753r&(70189+40768r)/2\\
+ b&(74869+47937r)/7&(474751+297095r)/14\\
+ s_2&6589+9753r&(70195+40772r)/2\\
+ Q&(53994+19469r)/4&(169414+61021r)/4\\\hline
+\text{lines in order}&
+ \mathrm A1,\mathrm A2,\mathrm C1,\mathrm C2&
+ \mathrm A2,\mathrm A3,\mathrm C2,\mathrm A3
+\end{array}
+\]
+Each column is strictly ordered from $L$ to $Q$. The first
+and second lines agree at $s_1$, and the third and fourth at
+$s_2$. The drops at $b$ are $(-49087+34735r)/7$ and
+$(-233208+164907r)/14$, respectively. The left limits at
+$Q$ are $(1084+975r)/4$ and $84778-59651r$, both positive.
+This proves the claim.
+\end{proof}
+
+In particular the relaxation in the cost direction can be
+discontinuous even though the price as a function of the two
+lists is continuous. The jump corresponds to a whole interval
+of tolerances on which the same budget is least.
+
+\subsection{Which positions can give the smallest deficit?}
+Keep $s<Q$. Consider the record consisting of $H$ and the
+developed marks, with their boundary order. We disregard
+translation and octagonal symmetry, and forget the starting
+label. Reflection reverses the cyclic order. Unmarked labels,
+the choice of refinement of a tied history and the drawing of
+the network are not recorded.
+
+\begin{theorem}\label{th:records}
+For each fixed $x,s$ there are at most four records minimizing
+the absolute deficit, and at most three for strictly increasing
+$x$. Both bounds are attained. In cell $40$ the record is
+unique. In $41$ the sharp bound is two.
+\end{theorem}
+\begin{proof}
+Use the same history as in the transfer, and choose a maximizing
+heading $j$ at the minimizing positions. For each of the
+$54,9,54$ words compare to a reference of the absolute
+formula, using only $W\ge W'$ and $Z_j\ge Z'_j$. Thus
+$e(H,p)\ge\Gamma_j(s)\ge g_{n,j}(s)\ge E_x(s)$.
+The counts in order are
+\[
+\begin{array}{c|cc|rr}
+i&j&\text{references}& \#\mathrm A&\#\mathrm C\\\hline
+40&1,2&\mathrm A,\mathrm C&39&15\\
+41&2,3&\mathrm A&9&0\\
+43&2&\mathrm A,\mathrm C&45&9\\
+43&3&\mathrm A&54&0
+\end{array}
+\]
+
+The counts are per heading, trying $\mathrm A$ first. Equality
+forces $Z_j=Z'_j$ at $x$. To determine the possible demand
+matrices, take every step list where these forms agree. Intersect
+the sets of reference types among $\mathrm A,\mathrm B,\mathrm C$
+giving exactly the same 28 demands on that step list as the word
+under consideration. In $41$ it suffices to use only $\mathrm A$.
+Each intersection is nonempty, by the tests in
+\texttt{deficit.py}. Since $Z_j-Z'_j$ is nonnegative on every
+step list, the ones with positive coefficient in $x$ all have
+equality. The corresponding $H$ therefore agrees with one of
+these types at $x$. Also the maximizer of $R_j$ on the
+closed position set is unique. The record must be given by
+\[
+       H,\qquad p=p^*+(s-W)D_{u_j}
+\]
+with $p^*$ and $W$ calculated for this $H$. In particular
+a separate rotation cannot add further records. If equivalent
+records led to different numberings or frames after identifying
+their labels, they would contradict the uniqueness in [I] for
+that fixed $H$ and order, using the same history refinement.
+
+For $40$ the shifts in both lines for $\mathrm B$ are those
+of $\mathrm C$ with $e=0$ in the $d_j$ columns of the table.
+Thus if $\mathrm C$ is affordable, $\mathrm B$ can win only
+at $\Delta_5=0$ when its $H$ equals that of $\mathrm C$.
+A tie involving $\mathrm A$ and an affordable $\mathrm C$
+requires $\Delta_4=\Delta_5=0$, when their $H$ also agree.
+Both headings use $D_{23}$. This proves uniqueness.
+For $41$ both headings use the same $H$, giving at most two records.
+
+For $43$, the $\mathrm B$ and $\mathrm C$ deficits agree for
+both headings. In particular for $\mathrm B3$ use the
+$\mathrm C3$ entry, irrespective of the rank. For $\Delta_6>0$
+and $s\ge b$, $\mathrm A2$ loses to $\mathrm B2$, and
+$\mathrm B3,\mathrm C3$ lose to $\mathrm A3$. This leaves at
+most $\mathrm A3,\mathrm B2,\mathrm C2$. Before $b$ there are
+only the two choices for $\mathrm A$. When $\Delta_6=0$ the
+matrices of $\mathrm A,\mathrm B$ coincide, leaving at most two
+matrices with two shifts each.
+
+Conversely retain any of the indicated records with $W\le s$
+and with attained deficit $E_x(s)$. The constructions in
+Lemma~\ref{lem:input} realize it, even for $\mathrm B$.
+The following examples give the sharp counts. For the two
+rows with tied projections we have $L<s<Q$, with positive
+displacement budget in both directions.
+\[
+\begin{array}{c|l|c|c}
+ i&x&s&\#\\\hline
+41&(165,360,386,396,517,548,695)&(2954+1659r)/2&2\\
+43&(54,135,163,199,226,226,257)&(1205+682r)/2&4
+\end{array}
+\]
+For the strictly increasing example in cell $43$ of
+Proposition~\ref{th:jump}, take $s=s_2$. The distinct
+records are $\mathrm A3,\mathrm B2,\mathrm C2$.
+The three counts follow by exact substitution, identifying
+equal matrices and equal positions.
+\end{proof}

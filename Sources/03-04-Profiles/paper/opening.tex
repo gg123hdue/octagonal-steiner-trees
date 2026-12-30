@@ -1,0 +1,95 @@
+\section{The two profiles}
+
+Let $r=\sqrt2,\ q=r-1,\ u=r/2$, and use the norm
+\[
+            N(a,b)=\max(|a|,|b|)+q\min(|a|,|b|).
+\]
+Write $v_j=(\cos(j\pi/4),\sin(j\pi/4))$ and $h_j$ for the rotation
+of $(1,q)$ through $j\pi/4$, with indices modulo eight.
+The unit ball has vertices $v_j$ and $N(w)=\max_j h_j\cdot w$.
+We call $j$ a heading of $w$ if this maximum is attained at $j$.
+It is strict when unique. On the corresponding sector a segment can
+equally well be replaced by a path in the two bounding directions.
+
+Given a set $P$ of $m$ distinct sites in the plane, let $S(P)$ be the
+minimum length of a tree through $P$ with additional vertices allowed.
+Write $\Lambda(P)$ for the ordered list of edge lengths of a minimum
+spanning tree (MST) on $P$, including repetitions. This list is independent
+of the chosen MST by the threshold description below. For
+$0<x_1\le\cdots\le x_{m-1}$ define
+\[
+ \mathcal F_m(x)=\inf_{\Lambda(P)=x}S(P),\qquad
+ \mathcal F_m^\uparrow(x)=\inf_{\Lambda(P)\ge x}S(P).
+\]
+All list comparisons are coordinatewise. Placing sites successively
+on a line shows feasibility.
+
+We also allow an abstract polygonal disk triangulated without interior vertices.
+Develop it in the plane with nonnegative face orientations, allowing overlap.
+Measure all lengths intrinsically. Mark $m$ of its boundary vertices.
+The remaining vertices can be used in bottleneck paths but the Steiner tree need
+only connect the marks. In Section~\ref{ord:sec} we define the resulting
+restricted bottleneck list and denote by $D_m(x)$ the infimum of intrinsic
+Steiner cost with this list at least $x$. The relaxation can avoid short
+straight connections between developed marks. Its comparison with the plane
+depends on the use of \emph{all} vertices in the bottleneck metric.
+
+\begin{theorem}[Profiles and maximum]\label{th:profile}
+For $2\le m\le7$, $D_m=\mathcal F_m^\uparrow=\mathcal F_m=P_m$.
+For $m=8$,
+\[
+          D_8=L,\qquad\mathcal F_8^\uparrow=\mathcal F_8=Q ,
+\]
+where the functions are given in Section~\ref{sec:prices}.
+For positive ordered lists the plane infima and disk values are attained.
+For $m=8$ and $x_1>0$ at least one plane minimizer also lifts to a positive disk with exactly
+eight boundary vertices, each marked once, whose minimum tree length
+is $Q(x)$ (Section~\ref{mk:lift}).
+For nonnegative lists the disk and lower-list formulas persist. The largest
+relative discrepancy at eight sites is
+\begin{equation}\label{eq:gap}
+  \max_{x\ne0}\left(\frac{Q(x)}{L(x)}-1\right)
+       =\frac{87558-61904r}{78319},
+  \qquad
+  Y=(12+4r,30-r,38-r,38-r,38-r,57-2r,57-2r).
+\end{equation}
+Equality holds precisely on the positive ray through $Y$.
+The strictly increasing cone has this supremum and no maximizing point.
+\end{theorem}
+
+\begin{theorem}[One deficient pair]\label{th:pair}
+For a disk with eight marks take the restricted bottleneck matrix $B$,
+a prescribed ultrametric $H\le B$ on the marks and its MST list $x$.
+Write $S$ for the minimum intrinsic tree cost and $p_a$ for the
+developed marks. If $S<Q(x)$ then some two marks satisfy
+\begin{equation}\label{eq:one}
+ H_{ab}-N(p_a-p_b)\ \ge\ (3+r)(Q(x)-S).
+\end{equation}
+One mark lies strictly between the pair on one of the two boundary intervals,
+counting only marks. The constant cannot be increased.
+\end{theorem}
+
+For instance at $Y$ the two costs are
+\[
+ L(Y)=(1754+995r)/14,\qquad Q(Y)=(306+103r)/2 .
+\]
+The maximum in \eqref{eq:gap} compares two minima with a fixed list.
+The classical Steiner ratio instead compares a Steiner tree to an MST
+on the same sites. For the latter question in normed planes see
+Du, Gao, Graham, Liu and Wan~\cite{Du} and Cie\'slik~\cite{Cieslik}.
+
+\paragraph{Method.}
+A passage to marked disks has been developed for the Euclidean problem,
+in particular in the account by Henriksson~\cite{Henriksson}.
+See also the discussion of planar deformations by Ivanov and
+Tuzhilin~\cite{IT} and the approaches in
+\cite{Bardamov,Ke,Zeng}. Here the unit ball has sides.
+At the exact norm the union of all MST edges can have crossings.
+We select supports permitting uncrossing without changing either
+the equilibrium equations or the pairs of components joined at each level.
+We then minimize at a fixed hierarchy. Below a threshold only one
+exceptional equilibrium survives. To control individual developed positions
+we add one active scalar constraint. The dimension count allows a
+single additional free vertex, dealt with by an enumeration of its neighbours.
+This gives \eqref{eq:one} directly, without enumerating all plane topologies
+on eight labelled terminals. The proof uses no Euclidean ratio estimate.

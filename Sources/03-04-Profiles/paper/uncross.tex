@@ -1,0 +1,188 @@
+% Standalone argument for the true octagonal norm.
+\section{Uncrossing at the exact octagonal norm}
+\label{sec:uncross}
+Let a positive disk have $n$ labels on its boundary. Each oriented
+face develops affinely to a positive triangle. The development is
+locally a plane chart at every interior point. It may have overlaps
+between distant sheets. The intrinsic norm distance $d$ charges the
+norm of a developed displacement for a step in a face. Set
+\[
+ B_{ij}=\min_{i=i_0,\dots,i_s=j}\max_{a<s}d(i_a,i_{a+1}).
+\]
+All labels enter this minimax path matrix, including unmarked ones.
+Call a pair active if $d(i,j)=B_{ij}$. At level $l=B_{ij}>0$,
+the \emph{rectangle} of $ij$ is the unordered pair of the two
+$B<l$ classes containing $i,j$, tagged with the level $l$.
+
+Write $p_i$ for developed positions. We shall choose an extreme
+support $h_{ij}$ of the regular octagonal norm for $p_i-p_j$,
+with $h_{ji}=-h_{ij}$. Define the row
+$\alpha_{ij}(w)=h_{ij}\cdot(w_i-w_j)$. Reversing a pair leaves
+its row unchanged. Denote by $e_R$ a distinct unit coordinate vector
+for each active rectangle $R$.
+
+\begin{theorem}[Simultaneous uncrossing]\label{unc:thm}
+One can choose the supports so that every nonnegative combination
+of the augmented rows
+\[
+        (\alpha_{ij},e_{R(ij)})\qquad(ij\text{ active})
+\]
+has a nonnegative representation on a noncrossing subfamily.
+Consequently their rank is at most $2n-3$. If the augmented
+rows have rank $2n-3$, every nonnegative combination has such a
+representation on a full-rank active triangulation, possibly with
+some zero coefficients. Every full-rank active triangulation meets
+every active rectangle, and its edge minimax matrix is $B$.
+\end{theorem}
+
+\paragraph{Straight representatives.}
+Every active pair has a unique straight lift. To see existence,
+choose a norm-shortest path, breaking ties by least Euclidean
+length in the intrinsic Euclidean metric of the triangles.
+Compactness and lower semicontinuity suffice for this choice.
+Indeed the two path distances are uniformly equivalent on this
+finite complex. Arclength parametrization and uniform convergence
+give a limit, and length is the supremum over partitions of sums
+of metric distances. An open part of a shortest path of an active
+pair cannot pass through a third label, since that would lower its
+bottleneck. Away from labels use small disk or half-disk charts.
+Straightening never increases norm length and strictly decreases
+Euclidean length unless the portion is already straight and monotone.
+Thus the path develops to a straight segment, has length
+$N(p_i-p_j)$, and is a proper interior arc or a boundary edge.
+
+Two distinct straight lifts with the same ends would bound a bigon.
+Indeed an interior overlap propagates uniquely until a label, so
+distinct lifts cannot meet internally. The whole bigon would map to
+the line of its boundary, by taking a linear functional normal to the
+line and using the interior plane charts for both extrema. This is
+impossible. Distinct active arcs sharing a label cannot meet elsewhere
+by the same argument or uniqueness of continuation. Two other arcs
+intersect in their interiors precisely for alternating ends, with one
+transverse crossing. We refer throughout to actual intersections in
+the disk.
+
+\begin{lemma}[A crossing quadrilateral]\label{unc:quad}
+Suppose active arcs $ab$ and $cd$ cross. After naming ends suitably,
+the two directions from $a$ to $b$ and from $c$ to $d$ have a common
+extreme support. It is unique. The sides $ad$ and $cb$ are active.
+They have the same respective rectangles as $cd$ and $ab$.
+Directed from $a$ to $d$ and from $c$ to $b$, their supports are
+uniquely the common one.
+\end{lemma}
+\begin{proof}
+Let the portions from the four ends to the crossing have positive
+norm lengths $a',b',c',d'$. Initially choose the shorter portions
+$a'\le b'$ and $c'\le d'$. If $a'<c'$, going from $c$ or $d$ to
+$a$ through the crossing costs less than $c'+d'$ in each case.
+This contradicts activity of $cd$. Thus $a'=c'=s$.
+
+First suppose $b',d'>s$. Put $L=s+b'$, $M=s+d'$.
+Since $d(a,c)\le2s<\min(L,M)$, activity forces
+$d(c,b)=L$ and $d(a,d)=M$ by the routes through the crossing.
+In fact $B_{cb}=L$ and $B_{ad}=M$ by the ultrametric inequality,
+and the rectangle assertions follow. At a bend with equality in
+the norm triangle inequality, the two consecutive vectors share
+a norming functional. Otherwise the corner could be shortened in
+a small interior chart. Thus the two directed crossing segments
+have a common support. For nonparallel directions this common
+support must be the unique vertex of the dual ball exposing the
+unit side that contains both normalized directions. A strictly
+positive sum of these nonparallel vectors has normalized direction
+in the relative interior of that side. This proves uniqueness
+on both replacement sides.
+
+The case $b'=s<d'$ is impossible. The distances from $c$ to
+$a,b$ are at most $2s<M$, forcing both $d(a,d)$ and $d(b,d)$
+to be $M$. A fixed direction would then share a unit-ball side
+with each of two opposite directions. Each side spans angle
+$\pi/4$, so this cannot happen. The case $d'=s<b'$ is symmetric.
+
+Finally let $b'=d'=s$. All four cross-distances between
+$\{a,b\}$ and $\{c,d\}$ are at most $2s$. In each row and column
+of this two-by-two array at least one entry equals $2s$, by
+activity of the other arc. At most one can do so by the same
+angle argument. Relabel to have $d(a,d)=d(c,b)=2s$.
+The two strict inequalities identify the two $B<2s$ classes,
+and the proof above applies.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=\linewidth]{fig-crossings.pdf}\\
+\parbox{.94\linewidth}{\footnotesize\color{quiet}
+Left, the replacements $ad,cb$ preserve both rectangles.
+Right, the forbidden arrangement of alternating ends in the
+proof below. This panel indicates only boundary order.}
+\end{center}
+
+\begin{lemma}[Coherent supports]\label{unc:consistent}
+For a fixed active arc, all crossings prescribe the same support
+when the arc has been given a fixed direction.
+\end{lemma}
+\begin{proof}
+Only an arc in a vertex direction can have two choices. Normalize
+it to $AC$ from $(0,0)$ to $(L,0)$ with $L>0$. Its supports are
+$h_+=(1,q)$ and $h_-=(1,-q)$, where $q=\sqrt2-1$.
+If both occur, take a crossing arc $DB$ pointing right and up,
+and a crossing arc $EF$ pointing right and down. The orientation
+of the abstract disk agrees with its development locally, so
+$B,E$ lie on the same boundary interval of $AC$, and $D,F$
+on the other. Indeed an arc meeting $AC$ crosses once, and the
+local side of each half specifies its boundary interval.
+By Lemma~\ref{unc:quad} the active directed sides $AB,DC$
+have unique support $h_+$, and $AF,EC$ have unique support $h_-$.
+
+If $B=E=(x,y)$ in developed coordinates with the same label,
+the two strict sectors imply $0<y<\min(x,L-x)$.
+Both $x+qy$ and $L-x+qy$ are strictly less than $L$, contradicting
+activity of $AC$. The same argument excludes $D=F$. Now $DB$
+cannot cross $AF$, $EC$ or $EF$, because the corresponding
+support sets are disjoint even up to reversing directions.
+Avoiding $AF$ puts $F$ before $D$ along the lower boundary
+interval from $A$ to $C$. Avoiding $EC$ puts $B$ before $E$
+along the upper interval from $A$ to $C$. But now $DB$ and
+$EF$ alternate, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unc:thm}]
+Use the prescribed support on every crossed arc. On each remaining
+arc choose either extreme support if a choice is necessary.
+For a crossing named as in Lemma~\ref{unc:quad}, the two
+replacement supports are forced. Hence with
+$\beta_{ij}=(\alpha_{ij},e_{R(ij)})$ we have
+\[
+                       \beta_{ab}+\beta_{cd}
+                         =\beta_{ad}+\beta_{cb}.
+\]
+Among nonnegative representations of a given sum choose one
+minimizing the sum of coefficients times the Euclidean lengths
+of the developed segments. A minimizer exists because the
+rectangle coordinates fix the total coefficient. A positive
+crossing would permit the indicated substitution with the lesser
+of the crossing coefficients, reducing this objective strictly by
+Euclidean strict convexity. Thus the support is noncrossing.
+
+Any noncrossing family has at most $2n-3$ members. A convex cone spanning
+a space of dimension $s$ has nonempty relative interior there and
+cannot be covered by finitely many subspaces of dimension less
+than $s$. Apply this to the augmented cone and the noncrossing
+supports just obtained. This proves the rank bound.
+
+Suppose now that the augmented rank is $2n-3$. Approximate any sum
+in the augmented cone by sums avoiding the spans of all
+lower-rank subfamilies. For instance add arbitrarily small
+generic positive combinations. Each approximant has a noncrossing
+representation on $2n-3$ independent rows. Such a family includes
+the boundary edges and is a triangulation. Choose a constant
+family along a subsequence and pass to the limit, using the
+rectangle coordinates to bound the nonnegative coefficients.
+
+Finally, the augmented rows of any full-rank active triangulation
+span all augmented rows. A missing rectangle would have a zero
+coordinate on that basis, which is impossible. Each edge of a
+label minimum spanning tree for $d$ is active by cut exchange.
+At each level $l$, the triangulation thus meets every rectangle
+used to join two $B<l$ classes in that minimum spanning tree.
+Induction on levels proves equality of the threshold partitions
+and hence of the minimax matrices.
+\end{proof}

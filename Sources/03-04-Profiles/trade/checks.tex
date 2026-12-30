@@ -1,0 +1,44 @@
+\section{Verification}
+The companion archive checks both papers. Run
+\texttt{python -B -S verify.py} in a fresh extracted copy.
+The parts specific to the present paper use the standard
+library of Python and exact operations in $\mathbb Q(\sqrt2)$.
+The principal files can be consulted separately.
+\begin{itemize}
+\item \texttt{price\_tables.py} uses the explicit formulas on
+the lists and the two small files \texttt{strict.json} and
+\texttt{folds.json}. It verifies strict activity of all single
+terms and strict switches of all paired terms independently
+of the geometric enumeration.
+\item \texttt{deficit.py} uses \texttt{plane\_equal.py} to
+repeat the history and support tests in [I]. It compares
+the results of the placement calculation with
+\texttt{price\_tables.py} on all seven ordered step lists.
+It checks the two-list reductions, the shorter absolute
+comparisons, equality assignments, breakpoints, multiple
+records and the nine small matrix identities.
+\item \texttt{resources.py} verifies the triangle used in
+[I] by determinants and regenerates the coefficient tables
+and the plotting data in memory. Decimal approximations are
+used only for plotting.
+\item \texttt{shapes.py} checks the inverse problem with
+\texttt{sourcefaces40.json} and \texttt{sourcefaces41.json}.
+The data are row indices. The letter \texttt{d} followed by
+an integer indexes the coordinates of $\xi$ from one, so
+\texttt{d7} means $d_*$. The index \texttt{H41} denotes $h$.
+\item \texttt{choices.py} reads only \texttt{rowsd5.dat}. It enumerates
+the target rays from active subsets and checks the explicit affine
+lifts and the four forced faces.
+\item \texttt{independent.py} uses its own field arithmetic and enumerates all $1{,}587{,}600$ histories, starting from [I]'s geometric results and row data. It independently tests the tables and the two losses. The script \texttt{examples.py} exercises the construction interface in \texttt{evaluate.py}.\end{itemize}
+The geometric inputs inherit the verification scope of [I].
+In particular the finite enumeration for [I] also needs
+a C++17 compiler. OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript.
+
+\begin{thebibliography}{I}
+\bibitem[I]{Prices}
+\emph{A sharp disk-to-plane inequality for eight terminals
+in the regular octagonal norm}, companion manuscript,
+included in this archive. See especially the formulas in
+Section 2, the transfer to the position polytope and the
+chord triangle theorem.
+\end{thebibliography}

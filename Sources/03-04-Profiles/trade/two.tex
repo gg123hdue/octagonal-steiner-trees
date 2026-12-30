@@ -1,0 +1,136 @@
+\section{Two requirements on the same hierarchy}
+Write $r=\sqrt2$, $q=r-1$. Use the norm
+\[
+ N(X,Y)=\max(|X|,|Y|)+q\min(|X|,|Y|).
+\]
+Our geometric input and the numbering of coefficient rows
+are those of the companion paper~\cite{Prices}.
+Here are the conventions. A disk is a triangulated polygon
+without interior vertices with a planar development of
+nonnegative face orientations. It can overlap itself. Charge
+the norm of displacement for a step in any face. Take intrinsic
+distances $d$ by concatenating steps and identifying points at
+zero distance. The vertices are the labels. Eight distinct
+labels are marked. A tree connects the marks and can have
+additional vertices at arbitrary points of the disk. Let $S$
+be the cost of a shortest such tree.
+
+Compute the minimax matrix of the labels using $d$ and
+\emph{all} labels as intermediate points, then restrict it to
+the marks. Denote this restriction by $B$. It is the restriction
+of the greatest ultrametric bounded by $d$. We allow off-diagonal
+zeros. For example $B_{ij}$ is the smallest $l$ at which $i,j$
+are in one component of the graph joining labels at distance
+at most $l$. Write $p_i$ for a mark's developed position.
+
+A history $h$ starts with eight singleton marks and merges two
+blocks at each rank $1,\ldots,7$. Write $h(i,j)$ for the first
+rank at which $i,j$ lie in the same block. An ordered list
+$x=(x_1,\ldots,x_7)$ gives an ultrametric
+\[
+ H_h(x)_{ij}=x_{h(i,j)}\quad (i\ne j),\qquad H_h(x)_{ii}=0 .
+\]
+Let both $x,y$ be nonnegative and nondecreasing with $y\le x$
+entrywise. Define
+\[
+ T(x,y)=\inf\{S:\ \text{some }h\text{ has }B\ge H_h(x),\
+                   N(p_i-p_j)\ge H_h(y)_{ij}\text{ for all }i,j\}.
+\]
+Vary the disk, marks, cyclic order and history. The two lists
+refer to the same mergers. Merely prescribing sorted lists
+for two unrelated trees would give a different constraint.
+In this notation $T(x,0)=L(x)$, the disk minimum of [I].
+At the other endpoint $T(x,x)=Q(x)$, the plane price of [I].
+Indeed the lift of a plane minimizer supplies the upper bound
+for positive $x$. Conversely the planar positions meet the same
+list of demand levels and every intrinsic tree projects to a
+plane network. For leading zeros one may also contract zero
+classes in the plane or take limits from positive lists.
+We will give a direct treatment below.
+
+\subsection{Coefficient rows}
+The following convention gives short explicit formulas. Let
+$\Delta_k=x_k-x_{k-1}$, with $x_0=0$. All $f_i$ are linear
+forms in $x$. The 98 rows $f_0,\ldots,f_{97}$ are printed
+in the appendix of [I] and included as \texttt{rowsd5.dat}.
+Only $i=40,41,43$ are exceptional. We use the 96 single
+terms $\mathcal B$ consisting of the other 95 rows and
+$f_{41}+(13r-18)\Delta_3/28$. Put
+\[
+ L=\min_i f_i,\qquad \BM=\min\mathcal B,\qquad
+ a_1=3r-4,\quad a_2=(3-r)/7,\quad a_3=(2+3r)/28,\quad
+ c=(8-5r)/7.
+\]
+For an exceptional $i$ use $S_{40}=(1,2,3,4,6)$,
+$S_{41}=(1,2,5,6,3)$, $S_{43}=(1,4,5,6,2)$, in the
+indicated order. Set
+\begin{align*}
+ G_{i,2}&= f_i+a_2x_6+
+    (4-6r,10r-16,10r-16,0,20-16r)x_{S_i}/28,\\
+ G_{i,3}&= f_i+a_3x_6+
+    (4-7r,r-2,r,-5r,4-r)x_{S_i}/28,\\
+ G_{40,1}&=(-45+33r,-7+6r,-13+10r,-26+20r,2,r,2)x/2 .
+\end{align*}
+Here $G_{i,2}=g_i^7$ and $G_{i,3}=g_i^0$ in [I].
+Use a letter $n$ for the merger type. A row of the next table
+specifies $W$, a rank $k$ and one or more numbers $d_j$. A dash
+omits that choice. Define
+\begin{equation}\label{eq:terms}
+ Z_j=G_{i,j}+a_j d_j,\qquad
+ A_{i,n,j}(x,y)=\max\{W, Z_j-a_j(x_k-y_k)\}.
+\end{equation}
+Here $W,k,Z_j$ depend on $i,n$, suppressed where unambiguous.
+In the table set $d=\Delta_4,\ e=\Delta_5,\ t=\Delta_6,\ v=\Delta_7$.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{cc|cc|ccc}
+ i&n&W-f_i&k&d_1&d_2&d_3\\\hline
+40&\mathrm A&0&6&0&0&-\\
+40&\mathrm C&cd&6&-d-qe&-qd-e&-\\
+40&\mathrm A^+&2(4r-5)v/7&7&(2-r)v&-&-\\
+40&\mathrm C^+&cd+2(4r-5)v/7&7&-d-qe+(2-r)v&-&-\\ \hline
+41&\mathrm A&0&6&-&0&0\\ \hline
+43&\mathrm A&0&6&-&0&0\\
+43&\mathrm B&ct&6&-&-qt&-\\
+43&\mathrm C&ct&7&-&-qt&(9r-12)t\\
+43&\mathrm D&2a_2t&5&-&rt&6qt
+\end{array}
+\]
+
+\begin{theorem}[Two-list price]\label{th:two}
+The infimum is attained, and
+\[
+ T(x,y)=\min\bigl(\mathcal B\cup
+        \{A_{i,n,j}(x,y):\text{the 15 entries above}\}\bigr).
+\]
+Only $y_5,y_6,y_7$ can affect the price. Each does so on an
+open set. The epigraph needs exactly 111 convex sets to cover
+it without adding points.
+\end{theorem}
+
+In particular the two-list price is continuous and piecewise
+linear. It is nondecreasing in either list, as also follows
+directly from the definition. All coefficients of $x$ in the
+displayed arms are positive, apart from a single zero coefficient
+of $x_5$ in the second arm of $(43,\mathrm D,3)$. There is an
+open set where $T$ is locally constant in $x_5$ at fixed $y$.
+This contrasts with strict coordinatewise increase on the
+diagonal and at $y=0$.
+
+\paragraph{The endpoints and the range of interest.}
+At $y=x$ the terms $(40,\mathrm A,2)$, $(41,\mathrm A,2)$,
+$(43,\mathrm A,2)$, $(43,\mathrm A,3)$, $(40,\mathrm C,2)$
+and $(43,\mathrm C,2)$ together with $\mathcal B$ give $Q$
+by [I]. Thus the right hand side of the theorem lies between
+$L$ and $Q$. For leading zeros, $L=Q$ by [I]. Lift the
+positive-list plane solution on fewer marks and add the missing
+marks at its terminals using zero segments, starting at a
+single position if all entries are zero. The additional mergers
+come first. The old bottlenecks are unchanged and the projected
+positions fulfil even $y=x$. In general the same bounds
+$L\le T\le Q$ hold by inclusion and the lift. Equality at
+$y=x$ for positive lists follows from the plane lower bound
+in [I]. It remains to compare competitors with cost strictly
+below $Q$. This is possible only if $L<Q$, all entries of $x$
+are positive and there is a unique minimizer $f_i=L$, with
+$i\in\{40,41,43\}$ and $f_l\ge Q$ for $l\ne i$, by [I].

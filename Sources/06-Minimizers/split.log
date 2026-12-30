@@ -1,0 +1,57 @@
+Singleton rows and minimum strict margins [(1, (2-r)/2), (2, (2-r)/4), (6, (3-2r)/4), (23, (10-7r)/2), (65, (3-2r)/4), (155, (3-2r)/4)]
+Three-leaf cells Counter({1: 4, 2: 2})
+Example 31 (5, 9, 10, 11, 17, 18, 19) [(4, 1, 2, (4, 5, 6))]
+Example 1 (11, 17, 24, 27, 33, 35, 36) [(3, 0, 0, (0, 1))]
+Example 33 (4, 5, 7, 10, 20, 21, 22) [(3, 0, 3, (0, 1)), (3, 0, 3, (2, 3)), (4, 1, 0, (4, 5, 6))]
+Example 50 (2, 5, 6, 14, 20, 24, 25) [(4, 0, 1, (0, 1, 2))]
+Example 53 (4, 5, 7, 11, 23, 26, 27) [(3, 0, 4, (0, 1)), (3, 0, 4, (2, 3)), (4, 0, 0, (4, 5, 6))]
+Flex lower bounds [(1979-1386r)/100, (-1816+1937r)/100, (21+336r)/50, 11] extension (501-234r)/20
+Linear solves 4 Counter({'total': 30, 'ok': 22, 'force': 8})
+order 4 verts 4 Counter({'rows': 22, 'occurs': 3}) charts 6 distinct tags 4 costs Counter({(4+r)/7: 4, r/2: 2})
+Sign tests Counter({('general', 'sector'): 4})
+Direct rows 4 {0: 1, 1: 1}
+Linear solves 5 Counter({'total': 187, 'ok': 76, 'force': 73, 'negative': 38})
+order 5 verts 9 Counter({'rows': 81, 'occurs': 18, 'edgeT': 9, 'zero': 9}) charts 22 distinct tags 8 costs Counter({-12+9r: 7, (4+r)/7: 7, r/2: 6, 12-8r: 2})
+Sign tests Counter({('general', 'sector'): 26, ('split', 'sector'): 5, ('split', 'arm'): 4})
+order 5 tags 8 pairs Counter({'tried': 426, (True, True): 17})
+Direct rows 5 {1: 1, 2: 1, 3: 1, 4: 3, 5: 2}
+Linear solves 6 Counter({'total': 4124, 'force': 1729, 'negative': 1347, 'ok': 1022, 'singular': 26})
+order 6 verts 32 Counter({'rows': 1569, 'occurs': 27}) charts 71 distinct tags 43 costs Counter({r/2: 27, -5+4r: 14, (-8+9r)/7: 10, (4+r)/7: 7, -12+9r: 5, 12-8r: 4, (14-9r)/2: 2, (-2+3r)/3: 2})
+Sign tests Counter({('general', 'sector'): 64, ('split', 'arm'): 14, ('split', 'sector'): 14})
+order 6 tags 43 pairs Counter({'tried': 1185, (True, True): 43})
+Direct rows 6 {0: 1, 1: 1, 2: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 3, 10: 1, 11: 1, 12: 2, 13: 1}
+Join 0 1 (0, 3, 1, 0, -1)
+Join 0 1 (0, 1, 1, 1, 1)
+Join 0 1 (0, 2, 1, 3, 1)
+Join 0 2 (0, 3, 1, 7, 1)
+Join 0 3 (0, 3, 1, 7, 1)
+Join 0 4 (0, 3, 3, 2, -1)
+Join 0 5 (0, 1, 3, 7, 1)
+Join 1 1 (0, 1, 1, 1, 1)
+Join 1 2 (0, 1, 1, 3, 1)
+Join 1 3 (0, 1, 1, 3, 1)
+Join 1 4 (0, 1, 1, 3, 1)
+Join 1 5 (0, 1, 1, 2, -1)
+Attach 0 (1, 3, -1)
+Attach 1 (4, 7, -1)
+Attach 2 (5, 7, -1)
+Attach 5 (1, 2, 1)
+Attach 6 (5, 7, -1)
+Attach 7 (1, 2, 1)
+Attach 8 (1, 2, 1)
+Attach 9 (1, 2, 1)
+Attach 10 (1, 2, 1)
+Attach 11 (1, 2, 1)
+Attach 12 (1, 2, 1)
+Attach 13 (2, 5, 1)
+(2+r)/4 0246 -1 12 Counter({'nodes': 484})
+(2+r)/4 0246 1 12 Counter({'nodes': 488})
+(2+r)/4 0347 -1 48 Counter({'nodes': 336})
+(2+r)/4 0347 1 12 Counter({'nodes': 487})
+(2+r)/4 cross 0 0 Counter({'nodes': 190})
+(10-r)/14 0246 -1 24 Counter({'nodes': 496})
+(10-r)/14 0246 1 24 Counter({'nodes': 500})
+(10-r)/14 0347 -1 96 Counter({'nodes': 402})
+(10-r)/14 0347 1 24 Counter({'nodes': 499})
+(10-r)/14 cross 0 0 Counter({'nodes': 190})
+PASS all split assembly tests

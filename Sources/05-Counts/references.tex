@@ -1,0 +1,53 @@
+\section*{Verification and scope}
+
+The exact checks are written in standard Python 3.10 or later.
+Run \texttt{python -B -S check.py} with assertions enabled.
+The file \texttt{arrays.py} verifies the growth certificate
+without using the strip calculation. The program \texttt{strips.py}
+constructs the full strip graphs and performs the inductive checks.
+The geometric search in \texttt{ambient.py} uses rational pairs
+in \(\mathbb Q(\sqrt2)\) and the central-edge test. The script
+\texttt{examples.py} applies it to explicit examples, starting
+from terminal coordinates. These example checks do not enter
+the proofs for arbitrary sizes.
+
+The exact values of the two growth rates in
+Theorem~\ref{cnt:main}, their possible equality, and the
+existence of an unrestricted growth rate remain open here.
+The strip bounds apply only to the designated single-scale
+lattice classes. The reduction from network counts to block
+decompositions relies on the companion research manuscript.
+OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript. The programs give finite integer
+checks. The geometric and combinatorial arguments require
+mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{Ratio}
+\emph{The Steiner ratio of the regular octagonal plane and
+all equality networks}, companion research manuscript,
+Theorems~1, 2 and 14,
+distributed as \texttt{Octagonal-Ratio.pdf}.
+
+\bibitem{Du}
+D.-Z. Du, B. Gao, R. L. Graham, Z.-C. Liu and P.-J. Wan,
+\href{https://doi.org/10.1007/BF02189328}{Minimum Steiner
+trees in normed planes},
+\emph{Discrete Comput. Geom.} \textbf{9} (1993), 351--370.
+
+\bibitem{Raff}
+P. Raff,
+\href{https://arxiv.org/abs/0809.2551}{Spanning trees in grid graphs},
+arXiv:0809.2551 (2008), \S5.
+
+\bibitem{Teplitskaya}
+Y. Teplitskaya,
+\href{https://arxiv.org/abs/2511.18217}{Open problems on Steiner
+trees and maximal distance minimizers},
+arXiv:2511.18217 (2025), Question~2.12, p.~5.
+
+\bibitem{WS}
+A. Weber and H. Seidl,
+\href{https://doi.org/10.1016/0304-3975(91)90381-B}{On the
+degree of ambiguity of finite automata},
+\emph{Theoret. Comput. Sci.} \textbf{88} (1991), 325--349.
+\end{thebibliography}

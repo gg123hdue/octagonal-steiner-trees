@@ -1,0 +1,108 @@
+\subsection{The price of a single separation constraint}
+\label{sec:singleprice}
+
+We next recover the formula for $Q$ by imposing a single separation in the position polytope. This calculation precedes the geometric transfer and applies on the whole ordered cone.
+The rows and the position cost are defined algebraically for
+every history, even without a disk. Write
+\[
+  \rho_j=\max_{v\in R} R_jv,\quad
+  \gamma_j=\max(3+r,\rho_j),\quad
+  \widehat Z_j=W+\frac{H_{13}-R_jp^*}{\gamma_j}.
+\]
+In order \(0,\ldots,7\), testing the generators of \(R\) gives
+\[
+   \rho=(r,(4+3r)/2,3+r,6r-4,8-3r,4+4r,8+5r,6+4r).
+\]
+In particular $\widehat Z_2=Z_2$ and $\widehat Z_3=Z_3$.
+
+\begin{proposition}\label{prop:oneprice}
+For each ordered list $x\in\mathcal O$, let \(H=H_h(x)\) run over all
+merger histories on the fixed eight indices. Then
+\begin{align}
+ L(x)&=\min\{\BM(x),\min_h W_h\},\\
+ Q(x)&=\min\{\BM(x),\min_{h,j}\max(W_h,\widehat Z_{h,j})\}\notag\\
+     &=\min\{\BM(x),\min_h\min_{N(p_1-p_3)\ge H_{13}}\Psi_h(p)\}.
+ \label{eq:oneprice}
+\end{align}
+For every history and placement with \(\Psi_h(p)<Q(x)\),
+\[
+ H_{13}-N(p_1-p_3)\ \ge\ (3+r)\bigl(Q(x)-\Psi_h(p)\bigr).
+\]
+For a fixed cyclic order and history there is at most one numbering,
+allowing reversal, that can have \(W<\BM\) anywhere on the ordered cone.
+\end{proposition}
+\begin{proof}
+The formula for \(L\) follows from Lemma~\ref{lem:priceW}.
+Only the 162 rank words retained in Section~\ref{sec:gstar}
+need consideration for \(W<\BM\). Their orbits under rotations
+and reversals contain \(16\cdot162=2592\) distinct words in total.
+This proves the assertion about numbering. In particular, at a given $H$ with ties one can take any one refinement for the comparison, since the cost $W$ uses only $H$.
+
+For each of the 162 words and each \(j\), concatenate the two
+suffix vectors of \(W,\widehat Z_j\), in that order. One obtains 1,284 distinct
+vectors, with exactly sixteen minimal in the componentwise order.
+The table gives a representative for each.
+Here \(\mathrm A\) denotes the chain in Lemma~\ref{lem:priceW}.
+For \(\mathrm C\) replace three successive attachments \(7,1,0\)
+by first joining \(1,7\), then adjoining \(0\) to that pair, then
+joining the triple to the main block. Make the replacement after
+the initial block \(256,25634,25346\) for \(i=40,41,43\), respectively.
+Keep subsequent attachments unchanged.
+\[
+\begin{array}{c|l|l}
+ i& j\text{ for }\mathrm A& j\text{ for }\mathrm C\\ \hline
+ 40&1,2,3,5,6,7&1,2\\
+ 41&2,3,4&2\\
+ 43&2,3,4&2
+\end{array}
+\]
+One can verify coverage by comparing each of 1,296 vectors directly
+to the sixteen given ones. The six pairs in \eqref{eq:Q} occur
+at \(\mathrm A,2\) for all three indices, at \(\mathrm A,3\)
+for 43, and at \(\mathrm C,2\) for 40 and 43.
+
+For nine further vectors \((1-t)W+t\widehat Z_j\) dominates the indicated
+combination of ordinary rows in suffix coordinates.
+\[
+\begin{array}{ccc|c|l}
+ i&h&j&t&\text{lower bound}\\\hline
+ 40&\mathrm A&1,5,6,7&1&f_{57},f_0,f_4,f_5\ \text{respectively}\\
+ 40&\mathrm C&1&1&f_{57}\\
+ 41&\mathrm A&4&1&f_{39}\\
+ 40&\mathrm A&3&1/4&f_{12}\\
+ 41&\mathrm A&3&(44-31r)/4&
+ \big((2-r)f_{47}+(4-r)f_{31}+2(1+r)f_{37}\big)/8\\
+ 43&\mathrm A&4&(24-13r)/102&
+ \big((24-13r)f_{30}+(27+13r)f_{49}\big)/51
+\end{array}
+\]
+For \((41,\mathrm C,2)\) the first entry \(W\) equals
+\(f_{41}+c\Delta_6\), and
+\[
+ 994W\ \ge\
+ (490-42r)H_{41}+(264+164r)f_{47}
+ +(16+25r)f_{37}+(224-147r)g_{41}^7 .
+\]
+All four coefficients are positive and sum to 994.
+If \(W<Q\), then \(f_{41}<Q\) and \(g_{41}^7\ge Q\)
+by \eqref{eq:Q}. The other three rows are also at least \(Q\),
+a contradiction. These exact checks are in \texttt{envelope.py}.
+This proves the first equality in \eqref{eq:oneprice}.
+
+If \(\Psi_h(p)<Q\), then \(W<Q\) and consequently \(\widehat Z_j\ge Q\)
+for every \(j\). By \eqref{eq:body},
+\[
+ H_{13}-R_jp\ge \gamma_j(Q-W)-\rho_j(\Psi_h(p)-W)
+       \ge(3+r)(Q-\Psi_h(p)).
+\]
+Taking the least of the eight left sides proves the estimate.
+Conversely the least budget allowing just \(R_jp\ge H_{13}\)
+equals
+\[
+    W+\frac{\max(0,H_{13}-R_jp^*)}{\rho_j}
+\]
+by \eqref{eq:body}. It equals \(\max(W,\widehat Z_j)\) when \(j=2,3\).
+All six retained pairs use these headings. Since the norm condition
+is the union of the eight projection conditions, this proves the
+remaining equality.
+\end{proof}

@@ -1,0 +1,118 @@
+\subsection{The fan at a free vertex}\label{sm:fan}
+\begin{lemma}
+At the extremum in the last proof the ninth vertex cannot carry
+any positive charge in the chosen triangulation.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. The triangulation meets the one slack
+rectangle, with total charge zero there. Its marked edges belong
+to $E$, as just proved.
+Let $C=(c_1,\ldots,c_k)$ be the consecutive neighbors of $z$
+in the triangulation, read in the positive boundary order after
+$z$. They include the two boundary neighbors. The pairs
+$c_i c_{i+1}$ belong to $E$. Pick one spoke $zp$ in the slack
+rectangle, say $p=c_s$ in this list. Let $L_j=B_{zj}$ for
+$j\in C$, and let $s_j$ be the heading for $p_j-p_z$.
+Then
+\begin{equation}\label{ba:radial}
+ L_j=N(p_j-p_z),\qquad L_p\le L_j,\qquad
+ H_{pj}\le B_{pj}\le L_j .
+\end{equation}
+Here $L_p$ is a nearest distance since the strict class of $z$
+is a singleton. In the rest of this argument $p$ in a subscript
+is the chosen label, while $p_i$ is a point. The final finite
+test uses four exclusions in the indicated order.
+
+\begin{enumerate}
+\item The headings on the spokes other than $zp$ must admit a
+nontrivial nonnegative balance by the free-label component of
+\eqref{ba:kkt}. In two dimensions this requires an opposite
+pair or a strictly positive triple. Indeed normalize coefficients
+to sum to one and take a solution of least support. Affine
+dependence would permit eliminating a member.
+
+\item At the label $p$, form a set of possible force
+contributions from old contacts. Exclude any pair between
+nonconsecutive members of $C$, since it would cross a spoke.
+For every remaining incident contact take its coefficient vector
+at $p$, so that its sign agrees with the row $A_{ij}$.
+
+Pair the force equation at $p$ with the unit vector $v_{\ell_p}$.
+The left side gives one, and the term $\theta g$ contributes at
+most $\theta<1$. The spoke $zp$ has no charge. Thus at least
+one available old vector must have positive pairing.
+
+\item For a spoke to $j\ne p$ test each $a=h_l$. Set
+\[
+ D=\min_{s=s_j,s_j+1} a\cdot v_s
+       -\max(0,a\cdot v_{s_p},a\cdot v_{s_p+1}).
+\]
+If $D\ge0$, then the unit spoke vectors are convex combinations
+of their two indicated rays. Using \eqref{ba:radial} gives
+\[
+                   a\cdot(p_j-p_p)\ge D L_j\ge D H_{pj}.
+\]
+Exclude the case if the opposite strict inequality holds
+throughout the chart neighborhood.
+
+\item For any opposite pair or positively balanced triple of
+spokes, now allowing the spoke to $p$, let $b_j>0$ be its
+balancing coefficients. The contact equations give
+\[
+     \sum_j b_j h_{s_j}\cdot(p_j-p_p)
+              =\sum_j b_j L_j\ge\sum_j b_j H_{pj}.
+\]
+Again exclude a case by a strict inequality in the other
+direction throughout the neighborhood.
+\end{enumerate}
+
+For completeness, enumerate $C$ for each of the eight locations
+of $z$ between consecutive marks. Between the two required
+neighbours choose any subset of the other six, in their given
+order, subject to the successive edges being in $E$. Start with
+eight choices for the first $s_j$. For each next spoke impose the
+three cyclic differences in $\{2,3,4\}$ for the intervening
+triangle, as in Section~\ref{sec:inv}. There are 76 lists $C$,
+801 choices including headings and 4,089 when a nearest spoke is
+specified. Testing the four conditions in order gives the following
+numbers of exclusions. The last column records the cases still
+to discuss.
+\[
+\begin{array}{c|rrrr|r}
+ &\text{balance}&\text{leaf}&\text{two rays}&
+          \text{dependence}&\text{left}\\\hline
+ L<Z&495&329&2883&371&11\\
+ L=Z&495&329&2872&382&11
+\end{array}
+\]
+The spatial exclusions use the closed neighborhoods as in
+Section~\ref{sm:finite}. In both rows the eleven
+remaining cases have the following common features, checked
+by \texttt{spurs.py}. In the table $e$ joins two
+nonconsecutive members of $C$ and so is unavailable in
+the triangulation. Only spokes different from $zp$ are
+listed.
+\[
+\begin{array}{ccccc}
+\toprule
+p&\text{cases}& e&\text{possible }s_j&
+   \text{marks for }s_j=3,\ s_j=7\\\midrule
+2&3&27&7,0,1,2,3&1\ \text{and}\ 5\\
+7&8&17&3,4,5,6,7&0\ \text{and a subset of }\{5,6\}\\
+\bottomrule
+\end{array}
+\]
+All charged spokes must balance at $z$. The indicated
+supports lie in a closed half-plane, so only the opposite
+headings 3 and 7 can have positive charge, with equal
+totals. Evaluate \eqref{su:strict} at the indicated $e$.
+All available old contacts give zero. In the first row
+the spoke contribution is a nonnegative multiple of
+$h_3\cdot((w_{27})_1-(w_{27})_5)=0$. In the second row
+it is a nonnegative combination of
+\[
+ h_3\cdot((w_{17})_0-(w_{17})_6)=0,\qquad
+ h_3\cdot((w_{17})_0-(w_{17})_5)=(5-4\sqrt2)/7<0 .
+\]
+These identities are entries of the inverse of $(A,\Delta)$. Both cases contradict \eqref{su:strict}.
+\end{proof}

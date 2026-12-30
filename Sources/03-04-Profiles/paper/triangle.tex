@@ -1,0 +1,95 @@
+\subsection{The entire triangle of possible chords}\label{tri:range}
+
+A projection of the position polytope gives an exact description in two
+dimensions. Here $\pi p=p_1-p_3$ and $a_2=(3-r)/7$. Define
+$U_e=a_2\pi D_e$ for three contacts. Directly,
+\[
+\begin{array}{c|rr}
+ e& (U_e)_x & (U_e)_y\\ \hline
+ 12 & (-6-5r)/14 &(24-15r)/14\\
+ 23 & (2-3r)/28 &(20+5r)/28\\
+ 56 & (8+9r)/14 &(-18-15r)/14
+\end{array}
+\qquad
+\mathcal U=\operatorname{conv}\{U_{12},U_{23},U_{56}\}.
+\]
+\begin{theorem}[Chord triangle]\label{tri:thm}
+Fix $H$, boundary order and budget $s<Q(x)$. A disk with $B|_A\ge H$
+and $S\le s$ exists if and only if some cyclic numbering, allowing
+reversal, has $W\le s$. This numbering is then unique.
+In the selected chart the exact range of the vector $\pi p$ is
+\begin{equation}\label{tri:formula}
+                \pi p^*+\frac{s-W}{a_2}\mathcal U .
+\end{equation}
+Every vector in this triangle occurs on a simple disk with just
+the eight marked labels and with minimum length exactly $s$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:priceW} and the disk lower bound we can suppose
+$L\le s<Q$. Choose $s<Z<Q$.
+Proposition~\ref{pe:transfer} gives $\Psi(p)\le S\le s$ and thus
+$W\le s$ in some chart. Lemma~\ref{pe:closed} gives uniqueness
+of the numbering. It also selects the physical frame when the
+development is given, since each support heading is strict.
+By \eqref{eq:body}, it suffices for necessity to show $a_2\pi R=\mathcal U$.
+
+Here is a short check. Number the simplex vertices $0,\ldots,14$
+starting with the columns $D_e$ in contact order, then the two
+vertices with positive and negative $\Delta$, respectively.
+For each of the three directed sides $(a,b)$ in positive order
+check $\det(b-a,a_2\pi v-a)\ge0$ on the fifteen vertices $v$
+and the 64 unit moves. The equality lists are
+\[
+\begin{array}{c|ccc}
+(a,b)&(U_{12},U_{56})&(U_{56},U_{23})&(U_{23},U_{12})\\\hline
+\text{indices}&1,7&2,5,7,10,14&1,2 .
+\end{array}
+\]
+No unit move has equality. The check is implemented in
+\texttt{resources.py}. All three vertices occur, proving the identity.
+
+Conversely take nonnegative $\lambda_e$ summing to one on these
+three contacts and put
+\[
+ p=p^*+(s-W)\sum_{e=12,23,56}\lambda_e D_e .
+\]
+Then $Ap\ge H_E$, $\Delta p=0$ and $f(p)=F(t_*)p=s$.
+The inequality $\Psi(p)\le s$ follows by taking $u=p$. Moreover
+$\Psi(p)\ge F(t_*)p$ by taking $\mu=0$ in \eqref{eq:dual}.
+The strict position tests apply. The lengths $(A\Pi)^{-1}Ap$
+are positive by interpolation between the centre and the
+three tested shifts of size $Z-W$. They give terminal positions
+$p$ because $\Delta p=0$. Their sum is $s$.
+The simple polygon construction above uses only these strict
+headings and lengths, $Ap\ge H_E$ and the separation of all
+noncontacts other than $13$. Thus it works unchanged, including
+the proof of the intrinsic $13$ inequality at height $Y_2$.
+If a shorter network existed, transfer with the same $Z$ would
+give $\Psi(p)<s$ in a chart, necessarily the same one. This is
+impossible. The argument includes $s=W$.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,line cap=round,line join=round]
+  \node[anchor=west,text=teal,font=\sffamily\bfseries\small] at (-.54,.90) {Disk at the extremal list};
+  \node[anchor=west,text=teal,font=\sffamily\bfseries\small] at (5.82,.90) {Motion of the deficient pair};
+  \input{figure-data}
+\end{tikzpicture}
+\caption{Left, the centre for the history $\mathrm A$ of row 40 at $Y$.
+The green tree lies in the disk. The dashed chord leaves it.
+Right, the triangle of possible changes in the chord vector,
+in units of $(s-W)/a_2$. At the limiting budget $Q$ these units
+are $44-31r$. The arrow ends at the only point on the indicated
+supporting line. Grey dots are the projections of the other
+simplex vertices.}\label{fig:positions}
+\end{figure}
+
+At $Y$, $Q-W=(194-137r)/7$. The whole interval $L\le s<Q$ has
+examples of equality in \eqref{eq:one}. Take the indicated history
+and the vertex $U_{23}$. Since $h_2\cdot U_{23}=1$, the $h_2$
+deficit is $(3+r)(Q-s)$. All other pairs meet their demands,
+so Theorem~\ref{th:pair} forces equality. At $s=Q$ the limiting
+positions give a plane tree of length $Q$ by continuity, with
+all pairwise demands met. The MST list must be exactly $Y$ by
+strict increase of $Q$.

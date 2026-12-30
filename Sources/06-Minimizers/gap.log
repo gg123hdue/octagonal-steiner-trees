@@ -1,0 +1,76 @@
+Order 8 signed words 31 frames 1206595
+ALL 1206595 53067 0 517540 535993 99995 0
+DONE 99995 graphs 299191 lines 295307 automatic 3884 pending
+branch 0 vertices 98 gap 41 nonsplit 1
+branch 1 vertices 65 gap 23 nonsplit 0
+branch 2 vertices 53 gap 22 nonsplit 0
+branch 3 vertices 250 gap 103 nonsplit 6
+branch 4 vertices 246 gap 103 nonsplit 5
+pending 2713 3884
+Eight zero-charge frames reduce to four words.
+Branch 0 retained rows Counter({('other', 0): 10, ('weak', -1): 4, ('star', -1): 1})
+Branch 1 retained rows Counter({('other', 0): 8, ('weak', -1): 4, ('star', -1): 1})
+Branch 2 retained rows Counter({('other', 0): 6, ('weak', -1): 4, ('star', -1): 1})
+Branch 3 retained rows Counter({('other', 0): 11, ('weak', -1): 4, ('star', -1): 1})
+Branch 4 retained rows Counter({('other', 0): 10, ('weak', -1): 4, ('star', -1): 1})
+Nonexceptional branch 0 Counter({'masks': 28, 'sequences': 28}) templates 14
+Heading ties 8
+distinct tags 10
+Compatible ordered pairs Counter({'tried': 130, 'compatible': 4})
+Nonexceptional branch 1 Counter({'sequences': 44, 'masks': 40}) templates 22
+Heading ties 4
+distinct tags 18
+Compatible ordered pairs Counter({'tried': 170, 'compatible': 2})
+Nonexceptional branch 2 Counter({'masks': 22, 'sequences': 22}) templates 14
+Heading ties 4
+distinct tags 12
+Compatible ordered pairs Counter({'tried': 114, 'compatible': 2})
+Nonexceptional branch 3 Counter({'sequences': 43, 'masks': 35}) templates 27
+Heading ties 12
+distinct tags 21
+Compatible ordered pairs Counter({'tried': 237, 'compatible': 6})
+Nonexceptional branch 4 Counter({'sequences': 61, 'masks': 47}) templates 39
+Heading ties 18
+distinct tags 30
+Compatible ordered pairs Counter({'tried': 345, 'compatible': 9})
+The printed 21 rows cover all 116 template occurrences.
+histories 18 profiles 15 CacheInfo(hits=36, misses=142, maxsize=None, currsize=142)
+histories 54 profiles 51 CacheInfo(hits=64, misses=263, maxsize=None, currsize=263)
+histories 9 profiles 9 CacheInfo(hits=21, misses=138, maxsize=None, currsize=138)
+histories 18 profiles 15 CacheInfo(hits=34, misses=172, maxsize=None, currsize=172)
+histories 54 profiles 51 CacheInfo(hits=46, misses=196, maxsize=None, currsize=196)
+Cell 40 vertex size 86 35
+Histories with strict comparison to single rows 162
+Cell 40 tag size 54 records 109
+Cell 41 vertex size 52 23
+Cell 41 tag size 54 records 53
+Cell 43 vertex size 508 234
+Cell 43 tag size 54 records 509
+Cell 40 assignments at L=Q Counter({'ABC': 30, 'A': 9, 'C': 9, 'AB': 6}) references at L<Q Counter({(2, 'A'): 39, (2, 'C'): 15})
+Cell 41 assignments at L=Q Counter({'ABC': 30, 'C': 9, 'A': 9, 'AB': 6}) references at L<Q Counter({(2, 'A'): 9})
+Cell 43 assignments at L=Q Counter({'ABC': 30, 'A': 9, 'C': 9, 'AB': 6}) references at L<Q Counter({(3, 'A'): 54, (2, 'A'): 45, (2, 'C'): 9})
+branch 0 records 249
+branch 1 records 465
+branch 2 records 592
+branch 3 records 1090
+branch 4 records 1721
+all records 1721
+Distinct closed records 1363 strict 1050
+All heading, sign and arm tests passed.
+Closed fan checks 76 801 4089 Counter({'two rays': 2883, 'no balance': 495, 'circuit': 371, 'nearest terminal': 329, 7: 8, 2: 3})
+Undirected isomorphisms 8 compatible 4
+All four exceptional contact graphs verified.
+branch 0 pieces 3 faces 312 price 1 292 max 5
+branch 1 pieces 2 faces 144 price 1 124 max 4
+branch 2 pieces 1 faces 72 price 1 68 max 4
+branch 3 pieces 2 faces 472 price 1 456 max 7
+branch 4 pieces 2 faces 464 price 1 444 max 12
+Largest multiplicity at prescribed order and demand Counter({1: 958, 2: 88, 3: 10}) Counter({1: 359, 2: 18})
+All faces 1056 [(1, 238), (2, 355), (3, 256), (4, 131), (5, 43), (6, 20), (7, 1), (8, 7), (10, 4), (12, 1)]
+Strict faces 377 [(1, 72), (2, 121), (3, 100), (4, 52), (5, 24), (6, 7), (7, 1)]
+i 40 max 5 strict 5 both counts 348 139
+i 41 max 4 strict 4 both counts 68 19
+i 43 max 12 strict 7 both counts 640 219
+Two possible high faces over fields omitting sqrt(2) [(43, 95, 4, (), [37], 13, [(0, 0, 0, 0, 0, 1, 0)]), (43, 95, 2, ('A3', 'C3'), [40], 12, [(-4r, 3+r, -5+4r, -8+5r, 1, 0, 0), (0, 0, 0, 0, 0, 1, 0)])]
+Sharp bounds 12, 7 and arithmetic bounds 4, 2.
+PASS. Rebuilt all 75 gap templates and the exceptional rules.

@@ -1,0 +1,529 @@
+\section{Equality in arbitrary cardinality}
+
+The main step in necessity is the following assertion.
+
+\begin{lemma}[Regular equality]\label{eq:regular}
+On a positive disk, let a regular uniform tree with \(m\ge3\)
+leaves at the marks attain \(\alpha M_N(X,A)\).
+Then \(m=6\). Its developed tree is a block tree of scale
+\(l\), all its marked bottlenecks equal \(l\), and the
+whole convex hull of the block lifts isometrically
+with this tree in it.
+\end{lemma}
+
+We prove this lemma by induction on \(m\). The induction
+concerns the assertion on disks, including the lift.
+There is no nontrivial two-mark equality since
+\(S_X(\{a,b\})=d_N(a,b)\ge b_N(a,b)\).
+
+\subsection{Splitting and regular limits}
+
+Write \(B=b_N\) on all labels. At any split of an equality
+minimum at a mark, both parts attain equality and
+\eqref{eq:split} holds, by \eqref{eq:all-disks} and
+\eqref{ds:split}. Marking any label in the tree distinct
+from all current marks would strictly increase the
+spanning sum with no extra cost, so this is impossible.
+
+Fix the signed type of the regular tree under study.
+This includes the labelled trivalent tree, global symmetry,
+junction signs and edge colors of \eqref{ord:directions}.
+The parameter \(\lambda\) may vary. Fix the order of the
+marks on the boundary. Normalize total length to one,
+put one specified mark at zero and use a Euclidean label
+radius bound of two. Allow every positive disk realizing
+this regular type and order with at most \(n_0\) labels,
+including regular competitors that are not shortest.
+We use the compact closures, separately for each number of
+labels, triangulation and marking. Here \(n_0\) can be the
+label count of the original witness.
+
+\paragraph{Extreme free labels.}
+The radius bound is harmless. A free label at an extreme
+point may be removed as in the fan argument of
+Section~\ref{ord:sec}, retaining the \emph{same} tree.
+Here are the details for this last point. After flips
+the chain facing the extreme vertex \(Q\) turns only
+right or straight, through less than \(\pi\) in total.
+Indeed the rays of successive neighbours from \(Q\)
+have increasing angles \(\theta_i\) in an interval of
+width less than \(\pi\). The \(i\)-th chain edge angle
+is in \((\theta_{i+1},\theta_i+\pi)\). Consecutive angles
+in these lifts differ by less than \(\pi\) and cannot
+increase. All chain vertices are on or to the right of
+every directed chain line. A portion of the tree in the
+fan, cut at the chain, lies in the convex hull of its
+cut points and any leaves there. Indeed each internal
+junction is strictly in the convex hull of its neighbours,
+so any linear maximum propagates to the endpoints.
+All these endpoints lie on the chain. The interior of
+each fan triangle is to the left of its own directed
+edge, as are its open radial sides except at the chain.
+Thus the tree misses the open fan.
+The remaining pieces meet only at labels, so the
+connected nonleaf part uses just one of them. Its junctions
+remain interior by their three directions and its open
+edges by straight continuation. Removal can only increase
+retained distances and bottlenecks. On equality diagrams
+the marked bottlenecks must be unchanged, since an
+entrywise strict increase anywhere strictly increases
+the sum of merger levels. Repeat until all labels lie in
+the convex hull of the marks. All radii are then at most
+one, because the tree connects all marks at total length
+one and \(N\) dominates Euclidean length.
+
+\paragraph{Limits.}
+Take coordinate limits of regular diagrams, allowing zero
+edges and collapsed faces. The paths on the tree converge
+after taking a subsequence. For example use the finite
+itineraries across the triangulation in
+Section~\ref{eq:reduce}, fixing the faces and taking limits
+of the crossing points. Each arm remains an isometric
+straight lift or collapses to a point, by the lower bound
+by developed displacement. We use the metric quotient of
+the limiting disk.
+
+At a limit with \(\alpha M_N(X,A)=1\), the tree is optimal
+by \eqref{eq:all-disks}. After contracting zero lengths it
+is injective in the quotient by the circuit argument of
+Section~\ref{ord:sec}. Coincident marks thus have a
+connected zero cluster. Identify them temporarily and
+split at every remaining internal mark. Every piece
+attains equality on its own marks in the ambient array.
+In a cluster containing a mark, replace the end of each
+outgoing positive arm by a leaf copy of that mark.
+This preserves the signed direction at the other end and
+the trivalent expansion away from the split. Each side of
+a genuine split contains another mark, so the number of
+marks in each piece strictly decreases.
+Reduce the collapsed faces as in Section~\ref{ord:sec}. The
+positive pieces and possible segments meet only at labels.
+A tree piece belongs to one of them, since every label on
+its interior has already been excluded or split.
+Retaining that disk piece leaves its bottlenecks unchanged
+by projecting unused excursions to their joint.
+
+No cluster of several free junctions can persist away
+from a label. Indeed each resulting piece inherits the
+signed directions on its uncontracted edges and the same
+\(\lambda\). The internal-collapse argument in the proof
+of Lemma~\ref{ord:select} applies verbatim to its positive
+arms. It uses only optimality of the limiting network and
+the inherited directions. A bare cross is excluded by the
+strict cross estimate above. A segment piece is impossible
+by strictness for two marks. Thus the resulting pieces
+are regular uniform equality trees. If there is no
+coincidence or split among marks, the original tree has
+all its edges positive.
+
+For \(m\le6\) these observations already exclude all
+coincidences and splits at an equality limit. Each
+resulting piece would have fewer than six marks and
+would contradict the induction hypothesis or two-mark
+strictness. Having just one distinct mark is impossible
+since the spanning cost is positive.
+
+\subsection{Keeping exactly the separations needed for a split}
+
+For \(m>6\) the new issue is that several smaller equality
+blocks could occur in a limit. We shall maximize the
+following quantity on the equality part of the compact
+closure. Define
+\begin{equation}\label{eq:guard}
+        D(B)=\min_{(p,z)\in\mathcal C} B(p,z).
+\end{equation}
+The set \(\mathcal C\) contains all distinct pairs of marks.
+It also contains a pair of a mark \(p\) and an unmarked
+label \(z\) if \emph{both} open boundary arcs from \(p\) to
+\(z\) contain a mark. All other pairs are omitted. This
+choice uses the abstract boundary positions before taking
+any metric quotient. In particular an edge of the boundary
+between a mark and a free label is never tested. This will
+allow us to remove one active equation.
+
+\begin{lemma}[The separating sector]\label{eq:sector}
+Assume the induction hypothesis below \(m\). At an
+equality limit with \(D(B)>0\) no split occurs.
+\end{lemma}
+\begin{proof}
+The marks are distinct. Suppose a zero cluster at a mark
+\(p\) contains a junction. In this cluster take a junction
+\(Q\) farthest in edge count from the original leaf \(p\).
+Both child arms have positive limiting lengths. In the
+split tree they belong to different pieces. Each piece
+is a lifted block by induction. The two arms have different
+colors of the same sign. The common parameter is pure
+because the block tree uses all three colors and all
+directions are compass rays.
+
+We first verify the \emph{actual} sector between these
+arms in the limiting disk. In the approaching regular
+diagrams choose a terminal \(a\) in the first child branch
+and \(b\) in the second, with these choices fixed.
+The path from \(a\) to \(b\) is a crosscut through \(Q\)
+(Figure~\ref{fig:split}).
+Its side away from \(p\) contains the minor sector of the
+two arms near \(Q\), since the third arm points toward
+the opposite side. The distance from \(Q\) to \(p\) tends
+to zero. Remove fixed short initial parts of the two
+positive child arms from this crosscut. The rest stays
+at a positive distance from \(Q\), by compactness and
+injectivity of the reduced limiting tree.
+
+Choose tips at a sufficiently small fixed distance on the
+two child arms, less than this separation, the retained
+initial lengths and \(D(B)/4\). The triangle to the tips
+lifts. Indeed expand the triangle by Lemma~\ref{eq:radial}.
+An obstruction would give a label \(z\) on an open base,
+at distance at most the chosen tip length from \(Q\).
+The straight radial segment to it cannot meet the crosscut
+again. Its developed ray is strictly between the child
+rays and it is too short to reach any other part of the
+crosscut. Thus \(z\) lies on the boundary arc from \(a\)
+to \(b\) away from \(p\). Both open arcs from \(p\) to
+\(z\) contain a mark, one containing \(a\), the other
+\(b\). The distance from \(p\) to \(z\) would be below
+\(D(B)/2\) eventually, contradicting continuity of the
+tested minimum. This also handles the possibility of
+unmarked labels coalescing with \(p\) in the other two
+boundary intervals.
+
+Passing to the limit gives the lifted minor sector.
+For precision, take a diagonal subsequence of images of
+a countable dense set of barycentric parameters in the
+small triangles. Intrinsic distances converge uniformly
+on corresponding faces. The limiting map extends by
+isometry, with the prescribed lifts on both sides.
+Choose the limiting patch smaller if necessary to avoid
+any other distinct label in the quotient. Its punctured
+sector lies in a single positive disk piece after metric
+reduction.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,line cap=round,line join=round,
+                    every node/.style={font=\small}]
+\draw[black!60] (0,0) circle (1.65);
+\draw[very thick,blue!60!black] (-1.65,0) arc (180:0:1.65);
+\fill[orange!25] (0,-.91)--(-.48,-.43)--(.48,-.43)--cycle;
+\draw[thick] (-1.65,0)--(-.69,-.22)--(0,-.91)--(.69,-.22)--(1.65,0);
+\draw[thick,densely dashed] (0,-.91)--(0,-1.65);
+\draw[orange!70!black,thick] (-.48,-.43)--(.48,-.43);
+\fill (-1.65,0) circle(1.7pt) node[left]{\(a\)};
+\fill (1.65,0) circle(1.7pt) node[right]{\(b\)};
+\fill (0,-1.65) circle(1.7pt) node[below]{\(p\)};
+\fill (0,-.91) circle(1.5pt) node[right,xshift=2pt,yshift=-2pt]{\(Q\)};
+\filldraw[fill=white,draw=blue!60!black] (0,1.65) circle(2pt) node[above]{\(z\)};
+\end{tikzpicture}
+\caption{The side of the crosscut away from \(p\), shown
+schematically on the abstract disk. Any obstructing label
+lies on the thick boundary arc. The two open boundary
+arcs from it to \(p\) contain \(a\) and \(b\), respectively.}
+\label{fig:split}
+\end{figure}
+
+It remains to compare two contacts in this sector.
+By a common symmetry take the three inward directions
+of the sign in question to be north, southwest and
+southeast. In the coordinates of \(P_6\) the inward arms
+are north at \(p_0\), southwest at \(p_1,p_3\), northeast
+at \(p_2,p_4\), and south at \(p_5\). The symmetries
+preserving this pair of signed triples are generated by
+central inversion and \(R(x,y)=(-x,y)\), as the
+\(90^\circ\) gap fixes the vertical axis. Central inversion
+only reverses the ordering on a translated block.
+
+If the two arms at the split are north and southwest,
+use a unit contact direction \(c\) or \(Rb\) from the
+north arm, according to the reflection choice, and \(c\)
+from the southwest arm. Here \(b,c\) are the two model
+vectors, with the letter \(b\) now denoting a vector.
+Reflection handles north and southeast. For southwest and
+southeast use \(-b\) and \(-Rb\). These are contacts to the
+preceding even indices. All chosen rays lie in the minor
+sector and the two normalized contact directions
+\(w,w'\) satisfy
+\[
+       N(w-w')\in
+       \left\{0,\ (1+q^2)/4,\ r/2\right\}\subset[0,1).
+\]
+These are the actual lifted rays in the sector. In each
+convex block hull the interval from the inward arm to
+the selected contact has width less than \(\pi\) and
+is on the specified side of the arm. The inward arm is
+interior to the hull locally. The lift on that side is
+therefore unique, even if the entire boundary fan winds
+more than once.
+
+Let the two contact labels be \(x,y\), with scales \(l,l'\).
+Their developed distance is at most
+\[
+               |l-l'|+\min(l,l')N(w-w')<\max(l,l').
+\]
+Neither contact segment can meet a label in its open part
+since its length equals its marked bottleneck. If the rays
+coincide, the shorter contact ends inside the longer one
+or the two endpoint labels coincide in the disk. Both are
+impossible. Otherwise apply Lemma~\ref{eq:radial} at
+the boundary apex in the lifted minor sector to get
+\(B(x,y)<\max(l,l')\), contradicting \eqref{eq:split}.
+\end{proof}
+
+\subsection{Returning to a unit disk}
+
+We will use the following elementary variation for one
+of the six-mark optimizations.
+
+\begin{lemma}\label{eq:intrinsic}
+At any positive diagram, the intrinsic \(N\)-distance
+between two fixed labels has a local affine lower support
+as a function of the label positions.
+\end{lemma}
+\begin{proof}
+Take an \(N\)-shortest path of least Euclidean length.
+It is straight away from labels, and at each intermediate
+label the actual angular interval on the available side
+has width at least \(\pi\). Otherwise a short chord
+reduces Euclidean length at no increase of \(N\)-length.
+A Euclidean shortest path has the same local property.
+Two distinct simple polygonal paths with this property
+and the same endpoints would give a simple bigon by
+taking a subarc of one off the other. The enclosed disk
+has no interior labels. Its intermediate angles are at
+least \(\pi\). Both end angles are positive, since zero
+angular separation would force a common initial subarc
+in the lifted fan. This contradicts the polygon angle sum,
+obtained by summing over a triangulation of the bigon. Thus the chosen path equals the
+unique Euclidean geodesic.
+
+Record its endpoints and every label where its developed
+direction changes. Under all sufficiently small motions
+the Euclidean geodesic still visits those labels in order.
+Otherwise take a subsequence with fixed face and label
+itineraries. Euclidean shortest paths need not revisit a
+face, and the interface points converge on a subsequence.
+The limit is the original geodesic by uniqueness and
+continuity of distance. A subpath with straight development
+cannot acquire a nonstraight interior turn in the limit.
+The labels in the original positive disk are distinct,
+so every recorded turn must occur at the same label.
+The new path also minimizes \(N\)-length, hence its length
+is bounded below by the sum of norms of displacements
+between the successive recorded labels. This bound is
+exact at the original diagram. Support the individual
+norms there.
+\end{proof}
+
+\paragraph{The auxiliary objective.}
+At \(m>6\) take \(D\) as in \eqref{eq:guard}.
+At \(m\le6\) we may independently take \(D\) to be any
+function from the following list.
+\begin{enumerate}
+\item zero or an arbitrary linear functional of the
+      developed marked positions,
+\item one fixed marked bottleneck \(B(a,b)\),
+\item one fixed intrinsic distance \(d_N(a,b)\) between
+      marks.
+\end{enumerate}
+For a comparison norm \(G\), let \(D_G\) use \(b_G\)
+wherever a bottleneck occurs. Always keep \(d_N\) in the
+last case.
+
+Over the equality part of the compact closures maximize
+\(D_N\). Call the result \(D_*\) and take the smallest
+label count \(n\) realizing it. There is a starting
+witness by the fan observation. For \(m>6\) this witness
+is positive, hence \(D_*>0\). No maximizer at \(n\)
+can have a coincidence or split among marks by the
+preceding arguments.
+
+Every such maximizer has a positive representation on
+all \(n\) labels and slack radius bounds. To see this,
+after metric reduction the regular tree lies in a single
+positive piece. Identifications or discarded pieces only
+decrease the label count. They preserve the marked
+positions and do not decrease retained distances or
+bottlenecks. In \eqref{eq:guard} the minimum does not
+decrease either. Indeed surviving free labels have
+the same neighbouring marks in either direction.
+In a zero-edge contraction retain the marked name when
+present. When cutting off an unused side at a joint,
+any mark on the discarded interval must coincide with
+that joint, since the tree lies on the retained side.
+It is the only such mark and is transferred to the joint.
+In the cyclic order this deletes just a free run, or
+replaces a discarded run containing that single mark by
+the marked joint. In the latter case the old joint may
+cease to be free, which drops tests and adds no new test
+between retained free labels and marks. Thus every
+retained tested pair was already tested with the same
+marked name. The same observation applies to removing an
+extreme free label. The resulting fixed-type tree still
+costs one, so \eqref{eq:all-disks} forces equality to
+persist. These reductions would contradict minimality of
+\(n\) whenever a label is lost. The fan observation now
+gives radii at most one.
+
+Fix this \(n\). On the \emph{whole} compact closure at
+this size, without imposing equality, maximize
+\[
+           \alpha M_{G_j}(X,A)+j^{-1/2}D_{G_j}
+\]
+and break ties by maximizing the sum of squared Euclidean
+label radii. All norm comparison errors are uniformly
+\(O(j^{-1})\) at bounded label count, since
+\(\kappa_j=4^{1/(2j)}\) and face itineraries have bounded
+size. On the entire closure \(\alpha M_N\le1\) by the
+limiting paths. Comparison with the maximizer at \(D_*\)
+first gives equality at every subsequential limit,
+then \(D_N=D_*\) there by subtracting one and dividing
+by \(j^{-1/2}\).
+
+For all sufficiently large \(j\) the selected configurations
+therefore admit positive regular representatives at full
+label count and with slack radius. Here are details about
+the use of the closure. Otherwise pass to a subsequence
+with fixed combinatorics and a limiting maximizer at \(D_*\).
+The labels there are distinct, the arms positive and
+the tree regular. The same separations exclude zero lengths
+and unintended contacts with labels in the finite
+configurations. A segment cannot return to its own endpoint
+by straightness. Any other contact with a label or any
+intersection of disjoint tree edges would persist in the
+limit by compactness. Incident rays stay distinct.
+If metric reduction discards unused pieces infinitely
+often, pass to a fixed retained triangulation on fewer
+labels. The retained tree is regular, since its junctions
+are interior by their directions and no straight open arm
+can touch the boundary. The limiting smaller diagrams
+still attain equality and at least \(D_*\), by the same
+monotonicity under deletion and uniform norm comparisons.
+This contradicts the choice of \(n\). Thus only flips
+preserving the metric, positions and boundary order
+are needed.
+
+
+Apply Lemma~\ref{eq:rank} with \(\epsilon=j^{-1/2}\).
+The local lower support for \(d_N\) is
+Lemma~\ref{eq:intrinsic}. The tested bottleneck pairs
+of \eqref{eq:guard} omit every boundary edge with
+an unmarked endpoint, and the one-pair test at six
+marks tests only a marked pair. Thus the saturation
+and deletion conclusions both apply. Testing \emph{all}
+label pairs in \eqref{eq:guard} would obstruct the
+deletion argument.
+
+Rescale to common active length one. The rescaling factors
+tend to \(\alpha(m-1)\) because the unscaled marked
+spanning sum tends to \(1/\alpha\). Pass to a subsequence
+with the same triangulation and pure frame.
+As in Section~\ref{eq:reduce}, the limiting disk is
+positive with unit sides and bottlenecks, and its tree
+is regular of cost \(\alpha(m-1)\). At \(m=3\) this
+contradicts the triangle calculation. At every larger
+size it satisfies the standing conditions by
+\eqref{eq:all-disks} and thus is the six-point model
+by Lemma~\ref{eq:unit}. We have proved that \(m=6\)
+and that each of the auxiliary objectives above attains
+its maximum, in the length-one normalization, on this
+fixed-type model.
+
+\subsection{Identifying the six-point block}
+
+\begin{proof}[Completion of Lemma~\ref{eq:regular}]
+For the fixed signed type, the normalized model is unique.
+The four junctions form a path. The leaf color opposite
+the \(90^\circ\) gap occurs twice, at the two extra end
+leaves. A repeated leaf color occurs four times and the
+remaining color occurs on no leaf. This distinguishes
+\(\lambda=0\) from \(\lambda=1\), since the color opposite
+that gap is respectively 1 or 0 in \eqref{ord:directions}.
+All arm lengths are fixed by the model, and reversing
+the path preserves them. Thus the prescribed signs, colors,
+labels and common frame determine the marked positions
+uniquely after translation.
+
+Maximizing both signs of each coordinate functional now
+forces the original normalized marked positions to be
+these same positions. They also force the original tree
+parameter and edge lengths by the simple-root and
+injectivity arguments of Lemma~\ref{ord:motion}.
+Put \(l=1/(5\alpha)\) in the normalization of length one.
+Maximizing individual marked bottlenecks shows each is
+at most \(l\), and their spanning sum is \(5l\).
+Hence all equal \(l\), since any smaller pair would
+be included at or before the first merger.
+
+The nine marked contacts in the unit limit are the
+nine edges of its triangulation. Indeed the model has
+exactly nine pairs at its smallest developed distance
+and the triangulation needs that many. Maximizing
+\(d_N(a,b)\) for each such pair therefore gives
+\(d_N(a,b)\le l\) on the original disk. Displacement gives
+the reverse bound. A shortest path for a contact has no
+intermediate label, since its bottleneck equals its length.
+Using the Euclidean tie breaker gives a straight lift.
+
+The contacts triangulate the parallelogram with corners
+\(0,b,2c,2c+b\), after the common similarity. Their
+lifts meet only at the corresponding endpoints, since
+their developments have this property. Each consecutive
+triple bounds a triangle on the disk. Its interior has
+no labels and it fills the projected triangle isometrically
+by the area argument preceding Lemma~\ref{eq:rank}.
+The interiors of different lifted triangles are disjoint
+by projection. Adjacent triangles are glued along the
+same lifted contact. Every segment in the parallelogram
+splits into finitely many segments in the four closed
+triangles, giving a lift of the same length. Displacement
+gives the reverse bound, including on the boundary.
+
+All nonleaf tree points project into the strict interior
+of the parallelogram. This follows from the maximum
+principle at junctions for each supporting line, and
+straightness of the edges. Thus the connected tree
+interior misses the lifted outer boundary. Each component
+outside the lifted parallelogram attaches to just one
+of its outer sides, since its chords between boundary
+labels separate the abstract disk. Its closure contains
+at most two of the six labels, whereas the closure of
+the tree interior contains all six. Consequently the
+tree itself lies in the lifted parallelogram. This proves
+the complete induction assertion.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{eq:assembly}]
+First take equality on a positive marked disk.
+Split at a mark whenever some minimum does so, applying
+\eqref{eq:split} on the same disk. The two parts attain
+the optimum for their respective marks by
+\eqref{eq:all-disks}. Each split increases the number
+of parts with the sum of their ranks fixed at \(m-1\).
+No minimum on a part meets a distinct free label by strict
+increase upon marking it. At termination the selection
+argument of Lemma~\ref{ord:select} gives a regular uniform
+minimum on each part. A bare cross was excluded strictly
+and a two-mark part is impossible.
+Lemma~\ref{eq:regular} gives a block on every part.
+Their incidence is a tree by construction and repeated
+use of \eqref{eq:split} gives exactly the maximum of the
+scales along incidence paths for the ambient bottlenecks.
+
+For a plane equality minimum split first at any internal
+terminal. The spanning costs on the two groups sum to at
+least the original spanning cost, and the lower inequality
+forces equality throughout. The union of the group MSTs
+is therefore a global MST. Its path maxima recover the
+plane bottleneck array. Continue until the remaining
+plane trees have terminals only as leaves, drawing each
+with straight edges. Lift each by Lemma~\ref{ord:lift}.
+The marked disk bottlenecks dominate the plane bottlenecks
+and the lifted tree costs no more. The disk lower bound
+forces equality throughout, including equality of the
+arrays by strict monotonicity. Project the disk blocks
+back to the original terminal positions. Their incidence
+and the recombination of the plane MSTs give the asserted
+path maxima. Every actual plane distance dominates its
+bottleneck, as required.
+\end{proof}

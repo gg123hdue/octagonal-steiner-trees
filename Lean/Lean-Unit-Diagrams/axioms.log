@@ -1,0 +1,2 @@
+'Disk.six_or_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.both_examples' depends on axioms: [propext, Classical.choice, Quot.sound]

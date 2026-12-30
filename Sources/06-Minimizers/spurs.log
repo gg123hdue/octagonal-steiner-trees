@@ -1,0 +1,9 @@
+Exposed 61 redundant Counter({'inside': 11, 'one-spur': 7})
+Spur rays by mark ['067', '012367', '01234567', '01237', '234', '01234567', '34567', '01234567']
+Cell 40 arm index 0 9 histories 196 different records
+Cell 40 arm index 1 54 histories 216 different records
+Cell 41 arm index 2 9 histories 127 different records
+Cell 43 arm index 3 9 histories 478 different records
+Cell 43 arm index 4 54 histories 631 different records
+Fan checks 76 801 4089 Counter({'two rays': 2883, 'no balance': 495, 'circuit': 371, 'nearest terminal': 329, 7: 8, 2: 3})
+PASS. Unit penalty and exact position body.

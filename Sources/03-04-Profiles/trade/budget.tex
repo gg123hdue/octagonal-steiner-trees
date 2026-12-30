@@ -1,0 +1,93 @@
+\section{A budget and a missing separation}\label{sec:bud}
+
+Suppose $L<Q$ and $L\le s<Q$. For a disk with $S\le s$ and
+some history with $H=H_h(x)\le B$, set
+\[
+  e(H,p)=\max_{a<b}(H_{ab}-N(p_a-p_b))_+,\qquad
+  e_{\rm rel}(H,p)=\max_{a<b}\frac{(H_{ab}-N(p_a-p_b))_+}{H_{ab}} .
+\]
+The entries $H_{ab}$ are positive since $L<Q$. Denote the
+two minima, over disks and histories, by $E_x(s)$ and $R_x(s)$.
+At $s=Q$ both are zero by the lift. Using the table of
+Section 1, call an entry affordable at $s$ if $W\le s$, and
+put
+\[
+   g_{n,j}(s)=\frac{Z_j-s}{a_j} .
+\]
+Here and below use the unique exceptional index $i$ giving $L$.
+
+\begin{theorem}[Budget formulas]\label{th:budget}
+For $L\le s<Q$, $E_x(s)$ is the least of the affordable
+$g_{n,j}(s)$ in the following rows.
+\[
+\begin{array}{c|l|l}
+i & \text{always available} & \text{available from }s=b\\ \hline
+40&\mathrm A1,\ \mathrm A2&\mathrm C1,\ \mathrm C2\quad (b=L+c\Delta_4)\\
+41&\mathrm A2,\ \mathrm A3& -\\
+43&\mathrm A2,\ \mathrm A3&\mathrm C2\quad (b=L+c\Delta_6)
+\end{array}
+\]
+For $R_x(s)$ use $g_{n,j}(s)/x_k$ instead, including
+$\mathrm C3$ from $s=b$ for $i=43$. In both formulas one
+can require a simple eight-label disk, $S=s$ and $B=H$
+entrywise. At a minimizing construction exactly one pair
+falls short of its prescribed separation.
+\end{theorem}
+\begin{proof}
+First take the minimum over all fifteen entries, of which
+only those of $i$ can be affordable. For the absolute problem
+use $y_l=(x_l-\delta)_+$, and for the relative one use
+$y_l=(1-\rho)x_l$, $0\le\rho\le1$. Theorem~\ref{th:two}
+gives feasibility just when an affordable entry has
+$g_{n,j}(s)\le\delta$ or $g_{n,j}(s)\le\rho x_k$, respectively.
+Indeed $0<g_{n,j}(s)<x_k$ for an affordable entry. Positivity
+follows from the selected-pair bound. For the strict upper
+inequality the corresponding support is positive on the chord
+at the centre, by the two sign tests in Section 2.
+
+In cell $40$ each plus case increases the corresponding absolute
+deficit by $(2-r)\Delta_7$, with weakly higher $W$. It can be
+omitted. In cell $43$, $\mathrm D$ increases both deficits from
+$\mathrm A$, costs at least as much at the centre and has a
+weakly smaller denominator. Case $\mathrm B2$ has the same $W,Z_2$
+as $\mathrm C2$ and no larger denominator. Case $\mathrm C3$
+has absolute deficit at least that of $\mathrm A3$. These
+comparisons prove the reductions except for the plus cases
+in the relative formula.
+
+In cell $40$ an affordable plus case gives the weighted average
+\[
+ \frac{x_6}{x_7}\frac{g_{n,1}(s)}{x_6}
+       +\frac{\Delta_7}{x_7}(2-r),\qquad n=\mathrm A,\mathrm C .
+\]
+The first value being averaged comes from an affordable
+entry without the plus. The best value without the plus is
+strictly less than $2-r$ by the chain estimate of
+Section~\ref{sec:limits}. That estimate uses only the explicit
+chain, independently of this theorem. Hence the two additional
+entries cannot lower the minimum.
+
+Use the placement $p=p^*+(s-W)D_{u_j}$ for a winning entry.
+Its cost and separation properties follow from Lemma~\ref{lem:input}.
+Only $13$ can have positive deficit. All contacts in
+$E\setminus\{12,23\}$ have length exactly their assigned
+demands. For each of $\mathrm A,\mathrm B,\mathrm C$ used in
+the table the remaining contacts connect both merging blocks at
+each merger. This is a seven-step check. For example in chain
+$40$ use $25,26,27,17,01,35,45$ in that order. In type
+$\mathrm C$ use $25,26,17,01,27,35,45$. In $41$ use
+$25,26,35,34,27,17,01$. For $43$ the first four edges can
+be $25,35,34,26$, followed by $27,17,01$ for $\mathrm A$,
+$17,27,01$ for $\mathrm B$ or $17,01,27$ for $\mathrm C$.
+Thus $B\le H$, which proves the last assertion since the reverse
+inequality is part of the construction.
+\end{proof}
+
+There is also a version without choosing a history in the
+definition of the objective. Impose that the ordered spanning
+lengths of $B$ dominate $x$, and replace $H$ by $B$ in both
+deficits. For $s<Q$ the two answers are unchanged. Indeed such
+a $B$ admits a history with $H\le B$, and both deficits are
+nondecreasing in the requirements. The reverse inequalities
+follow from the constructions with $B=H$. We make no additional
+assertion about $B=H$ for the plane lift at $s=Q$.

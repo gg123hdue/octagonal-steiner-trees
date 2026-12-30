@@ -1,0 +1,97 @@
+\section{Proof of the finite chart tests}\label{sm:finite}
+
+All the checks below are on coefficients and vertices in $\mathbb Q(r)$.
+The verifier \texttt{plane\_equal.py} uses only the 162 rank words
+remaining from Section~\ref{sec:gstar}. This is sufficient since
+$W\le Z<\BM$. In this section $b_i,z_i$ are the first and second
+arms of $H_i$ for $i=40,43$.
+
+\paragraph{List clipping.}
+Normalize $Z=1$, use increments $x_s-x_{s-1}$ and add an
+eighth coordinate $\eta\ge0$. Every single term is required
+to be at least $1+\eta$. For $L<Z$ impose $f_i+\eta\le1$.
+Every other base term, both $g_i$ terms and one selected
+arm of the last pair for $i$ are required to be at least one.
+For $i=41$ select $H_{41}$. These are necessary comparisons
+by $Z\le Q$ and Lemma~\ref{sm:split}, including the redundant
+pair. At least one arm of $H_i$ reaches one. For each
+history further impose $W\le1$. With the indicated choice
+of $i$ and arm these polytopes cover all inputs, with
+$\eta>0$ at each required input. Extra points in the
+polytopes do not affect sufficiency of the checks.
+\[
+\begin{array}{c|c|rr|r}
+ i &\text{arm} &\text{vertices}& \eta>0 &\text{histories}\\\hline
+ 40&b_{40}&139&41&18\\
+ 40&z_{40}&88&23&54\\
+ 41&H_{41}&77&24&9\\
+ 43&b_{43}&353&103&18\\
+ 43&z_{43}&349&103&54
+\end{array}
+\]
+The vertex counts are before the history cut. A history
+is counted if it admits a positive margin after the cut.
+The first list for each two-arm index is contained in its
+second list. 
+
+For $L=Z$, impose $f_i=1$, $0\le\eta\le1$ and require every
+other base term to be at least one, retaining the single
+term tests with margin. The resulting vertex counts for
+$i=40,41,43$ are $86,52,508$, of which $35,23,234$ have
+positive margin. Each history has $W\ge1$ here and its
+face $W=1$ is retained if it contains a positive margin.
+This gives 54 histories per index.
+
+\paragraph{Vertex enumeration.}
+For the first test start with the eight-simplex of
+nonnegative increments and $\eta$ bounded by $f_i+\eta\le1$.
+For the second start with the cone cut out by
+$0\le\eta\le f_i\le1$ over nonnegative increments. Its
+vertices are the origin and each of the seven axis points
+of $f_i=1$ at heights zero and one. Restrict to the face
+$f_i=1$ after clipping. Every cut retains the current
+vertices on its allowed side and adds the intersections
+of strictly crossing edges. In the full list of defining
+inequalities two vertices form an edge exactly when their
+common active rows are active at no third vertex. At least
+seven such rows are necessary in ambient dimension eight.
+These rules also apply when a cut restricts the dimension.
+
+\paragraph{Position checks.}
+Collect records $(H,\tau)$ at the vertices after each
+history cut, where $\tau=1-W$. Merge identical records,
+marking a record positive if it occurs with $\eta>0$.
+The $L<Z$ list has 2404 distinct records with 1041 positive,
+the other has 669 with 301 positive. For a linear inequality
+$ap+bH\ge c'$ on a closed neighborhood we test
+\[
+             ap^*+bH+\tau\min_{v\in R}av\ge c'
+\]
+at the records, testing for strictness on the positive
+ones. This expression is affine in the parameters for
+each history. A required input is a convex combination
+using at least one positive record. For a disjunction of
+projections we choose a single passing projection per
+base polytope. The arm tests use the centre and the three shifted points $p^*+\tau D_e$ for $e=12,23,56$ directly.
+
+For $L<Z$ the 36 rows of \texttt{gateforces3.json} give
+the strict bounds for the other 131 binary topologies.
+For $L=Z$ the 39 common rows in \texttt{level-forces.json}
+cover all except numbers 30 and 92. The file supplies
+two additional rows per cell. Numbering starts at zero
+and orders the trees by the root split of the leaf interval,
+then recursively by its left and right subtrees. The
+surviving tree is number 38. A force row applies exactly
+when every interval sum on its topology is in the dual
+unit ball, with the missing root entry supplied by balance.
+
+
+The spatial inequalities for the fans are tested on the same records.
+A two-ray test takes one of eight possible functionals. A balanced
+triple uses the absolute values of the three cyclic determinants of
+the other two vectors, when all signed determinants agree in sign
+and none is zero. We require a single strictly excluding test
+throughout the relevant union of closed position sets. This gives
+the counts in Section~\ref{sm:fan}.
+
+Numbering uniqueness and part 4 of Lemma~\ref{pe:closed} follow directly from Proposition~\ref{prop:oneprice}, since $Z\le Q$ and $Z<\BM$. This completes the lemma. \hfill$\square$

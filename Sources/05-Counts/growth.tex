@@ -1,0 +1,97 @@
+\section{Growth rates in the single-scale case}
+\label{sec:gluing}
+
+Recall the three maxima of Theorem~\ref{cnt:main}. Set
+\(U_0=V_0=1\). The counts are bounded integers by
+Theorem~\ref{ct:main}.
+
+\begin{lemma}[Joining by one block]\label{ct:bridge}
+Two arbitrary unit-separated sets can be joined by a unit
+copy of \(P_6\). More precisely, translate the sets so that
+the first meets \(P_6\) only at \(p_0\) and the second only
+at \(p_5\), with the full union still unit-separated.
+\end{lemma}
+
+\begin{proof}
+Write a point as
+\[
+            X(b-c)+Yc .
+\]
+Here \(Y\) denotes a linear functional that takes value one
+on both \(b,c\). In the previous orthogonal coordinates
+\((x,z)\) it equals \(x+z/(2\tau)\), so its dual norm
+is at most \(1+1/(2\tau)<2\).
+Let \(K\) be the unit ball. At a height \(Y=y\), write
+\([l(y),h(y)]\) for the section of \(K\) in the \(X\)
+coordinate. At zero the interval is \([-1,1]\).
+At \(-1\) it is \([-1,0]\), with endpoints \(-b,-c\).
+Indeed these two boundary points cannot lie on a common face,
+as their distance is one.
+
+The function \(l\) is convex and \(h\) is concave. Whenever
+\(y\le0\) and the section at \(y-1\) is defined, comparison
+of increments on intervals of length one gives
+\[
+            l(y)-l(y-1)\le0,\qquad h(y)-h(y-1)\ge1.
+\]
+Thus the sections at \(y\) of both \(b+K\) and \(c+K\)
+lie in the section of \(K\). In particular a point of
+either translated open ball at height at most zero belongs
+to the open ball of \(K\). To see the strict assertion,
+its height is interior to the height range of \(K\) and
+its horizontal coordinate lies strictly between the endpoints.
+
+Translate a site maximizing \(Y\) in the first set to \(p_0=0\).
+Every other site is outside the open ball of \(K\), hence
+is at distance at least one from \(b,c\). The other three
+sites of the block have height at least two, which suffices by
+the dual norm bound. Use central inversion for the second
+set, translating a site minimizing \(Y\) to \(p_5=b+2c\).
+The two sets are separated by a height gap of three.
+\end{proof}
+
+\begin{theorem}\label{ct:growth}
+The following limits exist and satisfy
+\[
+\begin{aligned}
+ \lambda_V&=\lim_{s\to\infty} V_s^{1/(5s+1)}
+     =\sup_{s\ge1} V_s^{1/(5s)},\\
+ \lambda_U&=\lim_{s\to\infty} U_s^{1/(5s+1)}
+     =\sup_{s\ge0} U_s^{1/(5s+5)} .
+\end{aligned}
+\]
+These limits satisfy the bounds in Theorem~\ref{cnt:main}.
+\end{theorem}
+\begin{proof}
+In the unit case all admissible decompositions use only
+unit blocks. Joining two extremizers as above preserves
+all independent choices from the two sets. The incidence
+trees attach at distinct ends of the new block. This gives
+\(U_{s+t+1}\ge U_sU_t\), including when one or both
+sets are singletons.
+
+For lattice sets we can identify one site directly.
+Choose a linear functional taking distinct values within
+each set. Translate the maximizer on the first to the
+minimizer on the second, using a lattice vector. The
+intersection is precisely this site and all distinct sites
+of the union remain unit-separated. Therefore
+\(V_{s+t}\ge V_sV_t\). These constructions also ensure
+existence of the two classes in every size.
+
+Apply superadditivity to \(\log V_s\) and to \(\log U_{s-1}\).
+For either sequence \(a_s\), fixing \(k\) and writing
+\(s=dk+j\) with \(0\le j<k\) gives \(a_s\ge d a_k\),
+since all the terms are nonnegative. Taking lower limits
+in \(s\) and then the supremum in \(k\) proves the limit
+formulas. The left bound uses Corollary~\ref{grid:rate} and the existence
+of the full limit for the lattice class. For the right bound,
+\(\binom{4s+1}{s}\le 3^s(4/3)^{4s+1}\) by the binomial
+theorem, so Theorem~\ref{ct:main} gives the result.
+\end{proof}
+
+The joining lemma only asserts unit separation.
+For a family with several scales, preserving the path
+maximum between an old site and a new site can demand
+a larger distance. The argument therefore leaves existence of an unrestricted
+limit open. The bounds of Theorem~\ref{cnt:main} are proved.

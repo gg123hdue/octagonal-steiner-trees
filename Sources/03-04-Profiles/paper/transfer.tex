@@ -1,0 +1,175 @@
+\section{Controlling the developed marks}\label{sec:transfer}
+
+Fix $H$ on eight marks with list $x$, and a cyclic order. In each chart put
+\[
+ \Psi(p)=\min_{Au\ge H_E}
+           \left(f(u)+\sum_{i=0}^7 N(p_i-u_i)\right) .
+\]
+Here $u$ is a placement and its zeroth coordinate is free even if
+$p_0=0$. Feasibility follows from the full row rank of $A$, and
+$f(u)\ge W$ on the feasible set. Compactness of sublevels gives a
+minimizer. This convex function is translation invariant and
+1-Lipschitz in each mark. Linear programming duality gives
+\begin{equation}\label{eq:dual}
+ \Psi(p)=\max\{\mu\cdot H_E+g\cdot p:
+        \mu\ge0,\quad t'\in I,\quad
+        g=F(t')-A^{\mathsf T}\mu,\quad N^*(g_i)\le 1\}.
+\end{equation}
+Indeed the two multipliers for the maximum defining $f$ sum to
+one and give $F(t')$. The displacement penalties provide dual
+unit balls and the remaining equation cancels all coefficients of
+$u$. The dual maximum is attained.
+
+\paragraph{The position polytope.}
+For anchored positions put $R_0'=\{v:Av\ge0,\ f(v)\le1\}$.
+This set is a simplex with fifteen vertices. To see this use the
+thirteen quantities $(Av)_i$ and the two slacks $1-F_-v,1-F_+v$.
+They are nonnegative and their weighted sum with weights
+$\omega,1-y,y$ equals one, where
+$y=(t_*-(1-q))/(2q-(1-q))\in(0,1)$.
+Conversely these slacks recover $v$ by the invertible matrix
+$(A,\Delta)$. The vertices are the $D_u$ and two others with
+$Av=0$ and either $\Delta v=1/(1-y)$ or $\Delta v=-1/y$.
+Let $R$ be the convex hull of this simplex and the 64 single
+mark displacements by one vector $v_j$, reanchored by translation.
+For every $b\ge0$,
+\begin{equation}\label{eq:body}
+           \{\Psi\le W+b\}=p^*+bR
+\end{equation}
+modulo translations. The part of the budget spent on $f(u)-W$
+permits precisely the corresponding multiple of $R_0'$ relative
+to $p^*$. The rest permits the corresponding multiple of the hull
+of the 64 moves. Indeed each displacement decomposes into norm
+rays with the same total cost, and conversely one can assign the
+rays to individual marks and translate $u$ back. This proves both
+inclusions.
+
+\input{envelope}
+\subsection{Transferring geometric data}
+Take a scalar $Z$ with
+\begin{equation}\label{eq:cap}
+              L\le Z\le Q,\qquad Z<\BM .
+\end{equation}
+There is a unique exceptional $i$ with $f_i\le Z$. Indeed two such
+rows would force an ordinary row at most $Z$ by the pair comparisons.
+We shall use the following finite assertions. They are verified in
+Proposition~\ref{prop:oneprice} and Section~\ref{sm:finite} without assuming any plane lower bound.
+
+\begin{lemma}[Finite chart tests]\label{pe:closed}
+For fixed inputs as in \eqref{eq:cap} there is at most one
+cyclic numbering, allowing reversal, with $W\le Z$. In each
+physical chart with such a numbering the closed set
+$\Psi\le Z$ has the following properties.
+\begin{enumerate}
+\item All original contacts $E$ have their indicated strict headings.
+      All pairs outside $E\cup\{13\}$ have developed distances strictly
+      greater than their demands. The thirteen lengths
+      $(A\Pi)^{-1}Ap$ are strictly positive at the centre and also at $p=p^*+(Z-W)D_e$ for $e=12,23,56$.
+\item For every ordered binary topology other than \eqref{pe:tree}
+      a leaf force gives a lower bound strictly larger than $Z$ on the set.
+      The pure uniform leaf words for \eqref{pe:tree}, except
+      $\ell=\texttt{36447002}$ and its half-turn, are excluded by
+      strict signs of their endpoint force differences. Also $F(t_*)p>0$.
+\item The strict spatial tests in the fan argument of
+      Section~\ref{sm:fan} hold for the alternatives indicated there.
+\item When $W<Z$, all $p$ with $\Psi(p)\le Z$ satisfy
+\begin{equation}\label{eq:miss}
+       H_{13}-N(p_1-p_3)\ge(3+r)(Z-\Psi(p)).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+Here and throughout the numbering test is for the given history
+in a fixed cyclic order. When $H$ admits several refinements
+one may choose the same refinement for all comparisons.
+A pure tree of the surviving topology is determined up to its
+arm lengths by the first rotation and the cyclic choice in the
+triple of outgoing directions. The signs alternate and the incoming
+direction orders the two children. Thus all 24 candidates are
+obtained by cyclically permuting the three colours simultaneously
+with their negatives and rotating through a multiple of $\pi/4$.
+Each pure tree would annihilate its own endpoint difference
+by force cancellation. The half-turn of $\ell$ would give
+$F(t_*)p<0$. This explains the word test.
+
+\begin{proposition}[Transfer to a chart]\label{pe:transfer}
+Suppose $Z$ satisfies \eqref{eq:cap}, $B|_A\ge H$ and $S\le Z$.
+Then some chart satisfies $\Psi(p)\le S$.
+\end{proposition}
+\begin{proof}
+By the zero-entry result, $x_1>0$ since otherwise
+$\BM=Q=L$ by the ordinary tail rows. The split bound is
+$T_8\ge\BM>Z$ by Proposition~\ref{sm:lower} and Lemma~\ref{sm:split}.
+If the assertion fails, choose $\epsilon>0$ with
+$S+\epsilon\le\Psi(p)$ in every chart. Choose it sufficiently
+small that $Z+\epsilon<\BM$ and $W\le Z+\epsilon$ implies
+$W\le Z$ in every numbering. This is possible by finiteness.
+All strict tests from parts 1--3 of Lemma~\ref{pe:closed} persist
+on the enlarged sets $\Psi\le Z+\epsilon$, with the strict
+topology lower bounds still greater than $Z$. Indeed the finitely
+many inequalities at this fixed input have strict slack on compact
+sets, which expand as in \eqref{eq:body}. No enlargement of the finite arm tests is needed. At most one chart can have
+$\Psi\le Z+\epsilon$, since even one prescribed strict heading
+precludes a second rotation for the same numbering.
+
+Apply Lemma~\ref{lem:selection} with cap $z=Z$ and the chosen
+extra inequalities. At most one binds, and \eqref{eq:dual}
+gives the required minorant. If none binds, Proposition~\ref{sm:lower}
+gives a chart with $Ap=H_E$ and $S=f(p)$, contradicting the
+extra inequality by taking $u=p$.
+
+Use the chart of the binding inequality. The regular minimum has
+topology \eqref{pe:tree}, so $f(p)\le S$ and some old contact
+$u$ is deficient, $A_up<H_u$. Its pair cannot be active and
+tight, since such a distance is straight and has the prescribed
+strict heading. A tight pair among marks is in $E$ or is $13$.
+By \eqref{eq:rank} there are eight or nine labels.
+
+\paragraph{Accounting for the chord.}
+The strict headings on $12$ and $23$ give
+$X_1,X_3<X_2$ and $Y_1>Y_2>Y_3$, where $p_i=(X_i,Y_i)$.
+Thus triangle $123$ has strictly negative orientation.
+With eight labels a straight active chord $13$ would cut
+off the three-vertex side $123$, impossible in a positive
+disk. Equivalently the oriented area on that side is a sum
+of positive face areas after cutting the crossed triangles.
+This excludes $13$ and gives at most twelve tight rows,
+forcing purity in the rank count.
+
+With nine labels the minimum is pure by the rank count
+alone. The strict sign tests then select the word before
+we apply the multiplier equation below. There is one slack rectangle and the augmented active
+rank is 15. Indeed the first Kruskal edge at the free label
+$z$ is retained in the forest. Its rectangle is slack and has
+$z$ as a singleton side since this edge has minimum length
+among edges incident to $z$. By Theorem~\ref{unc:thm}, uncross the equilibrium charges and
+complete their support to an active triangulation, allowing
+zero charges and preserving the rectangle totals. All marked
+edges of this triangulation are tight, since the single slack
+rectangle has the free label $z$ on a singleton side. If
+$13$ occurs, $z$ must be between 1 and 3 on the side containing
+2, by the same orientation argument. The opposite side is a
+seven-vertex polygon with marks $3,4,5,6,7,0,1$. Its
+triangulation needs eleven edges. Removing the five old
+contacts incident to 2 leaves only eight, and $13$ gives at
+most nine. This is impossible. Thus the triangulation carrying
+the charges uses no chord $13$ either.
+
+In both cases the frame is pure and the sign tests give the
+word $\ell$. Equations \eqref{ba:kkt} and \eqref{eq:dual} give
+\[
+ F(t)=\theta(F(t')-A^{\mathsf T}\mu)
+                  +\sum_{ij}\nu_{ij}\alpha_{ij},
+ \qquad 0\le\theta<1,\qquad \mu,\nu\ge0 .
+\]
+For any old contact $e$ evaluate on $w_e=\omega_eD_e$,
+extended by zero at the unmarked label if present. Since
+$Aw_e=\mathbf e_e$ and $\Delta w_e=0$, we obtain
+\begin{equation}\label{su:strict}
+          \sum_{ij}\nu_{ij}\alpha_{ij}(w_e)
+                         =(1-\theta)\omega_e+\theta\mu_e>0 .
+\end{equation}
+If all positive charges are on old contacts this is impossible
+at the deficient contact $u$. Thus there must be a ninth vertex
+and a positive charge incident to it. The next lemma rules that
+out, finishing the proof.
+\end{proof}

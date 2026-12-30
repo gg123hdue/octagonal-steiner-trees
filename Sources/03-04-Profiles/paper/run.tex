@@ -1,0 +1,40 @@
+\section{Reproducing the finite part}
+
+The computations can be repeated from an extracted archive with
+Python 3.11 or later, its standard library and a GNU-compatible
+C++17 compiler with signed 128-bit integers and undefined-behaviour
+traps. Run \texttt{python -B -S verify.py} with assertions enabled.
+The script verifies the manifest and runs the following checks
+in the indicated dependency order, using an extracted writable copy.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Reader & What is tested\\\midrule
+\texttt{split.py} & row agreement, splits, leading zeros and peak substitution\\
+\texttt{source/check\_upper.py} & 146 charts, corrections and the three dual bases\\
+\texttt{source/check\_switch.py} & the five remaining charts\\
+\texttt{source/check\_marked.py} & eight boundary labels in all 151 charts\\
+\texttt{support\_check.py} & equilibrium inventory, rank filters and comparisons\\
+\texttt{deficit.py} & runs \texttt{plane\_equal.py} for history, position and fan tests\\
+\texttt{envelope.py} & global comparison of paired terms and uniqueness of numbering\\
+\texttt{price\_tables.py} & coefficients and witnesses for convex covers\\
+\texttt{resources.py} & chord projection, illustration and printed tables\\
+\texttt{shapes.py}, \texttt{choices.py} & inverse problem in the two-list paper\\
+\texttt{independent.py} & arithmetic and histories from the geometric inputs\\
+\texttt{examples.py} & evaluator and constructions\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined check includes additional computations for the companion paper on two lists and for an equality classification. Only the computations specified in this paper
+are used here. No linear programming optimizer or stored branch
+search is needed to replay the proof. The linear programming
+duality used in the mathematical argument is the usual theorem
+for finite-dimensional polyhedral systems. Sparse witnesses
+are tested by substitution with exact signs. The finite claims
+are computer-assisted. The geometric reductions and the adequacy
+of the enumerations require mathematical review.
+The separate \texttt{Lean-Eight-Integral} archive treats the sharp
+algebraic bound and the first integer corrections to an earlier
+candidate formula. Its hypotheses include the required comparisons
+between expressions. The geometric reductions lie outside that proof.
+OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript.

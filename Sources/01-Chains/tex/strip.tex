@@ -1,0 +1,386 @@
+\section{Strips of arbitrary length}\label{ss:strip}
+The four- and six-point examples start a single family. Its two rows
+extend indefinitely, so we will prove a lower bound that also allows
+missing terminals. Throughout this section put \(B=(2+r)/4\), and set
+\begin{equation}\label{eq:rails}
+ \begin{aligned}
+ b&=(1/2-rt,\,1-q/2+(2-r)t),&
+ c&=(-1/2-t,\,1-q/2-qt),\\
+ L_j&=jc,& R_j&=b+jc\qquad (j\in\Z).
+ \end{aligned}
+\end{equation}
+For \(k\ge2\) write \(D_k=(2+r)k+r-2,\ t_k=1/D_k\).
+At \(t=t_k\) take \(P_{2k}=\{L_j,R_j:0\le j<k\}\).
+For \(0\le t\le t_2<q/2\), the three vectors \(b,c,b-c\) have unit norm.
+Other nonzero differences within a row have length at least 2. Across the
+rows \(b+ic\) has vertical component greater than 1 for \(i\ge1\)
+and horizontal component greater than 1 for \(i\le-2\).
+Thus \(M(P_{2k})=2k-1\).
+
+\begin{theorem}[Strip formula]\label{th:strip}
+For every integer \(k\ge2\),
+\begin{equation}\label{eq:stripprice}
+ S(P_{2k})=\frac{(3+2r)k^2-(3+r)k+r}{D_k}
+         =B(2k-1)+B-1+2qt_k .
+\end{equation}
+The ratio is \(\eta\) at \(k=2\), attains its unique minimum
+\(\alpha\) at \(k=3\), and then increases strictly to \(B\).
+For fixed \(0<t\le q/4\), every finite set \(A\) of at least two sites
+of \eqref{eq:rails} satisfies
+\begin{equation}\label{eq:railbound}
+ S(A)\ge\gamma(t)(|A|-1),\qquad
+ \gamma(t)=\frac{1+u-(1+r)t+2rt^2}{D(t)},\quad D(t)=2+(2-3r)t .
+\end{equation}
+Equality holds precisely for \(t=t_k,\ k\ge3\), and \(A=P_{2k}+jc\) with
+\(j\in\Z\). At \(t=0\) the same lower bound holds with equality exactly on odd
+blocks of consecutive sites in the order \(\ldots,L_0,R_0,L_1,R_1,\ldots\).
+\end{theorem}
+
+\step{The upper construction}
+Put \(v=1-u+2t,\ z=u-t\) at \(t=t_k\).
+Start at \(L_0\) and alternate \(k\) north steps of length \(v\)
+with \(k-1\) northwest steps of length \(z\), ending at \(R_{k-1}\).
+At the two ends of northwest step \(j\), starting at \(j=0\), add
+arms northeast to \(R_j\) and southwest to \(L_{j+1}\), respectively.
+Indeed its starting point is \((-juz,(j+1)v+juz)\).
+The arm lengths by substitution are \((1+r)(k-1-j)t,(1+r)(j+1)t\).
+The total \(S_{\rm trial}=kv+(k-1)z+k(k-1)(1+r)t\) equals \eqref{eq:stripprice}.
+On rotating by \(225^\circ\) and doubling, the diagonal component,
+horizontal bridge and vertical increment are \(a=rv,\ e=2z,\ d=2(1+r)t\).
+In these coordinates
+\[
+ ra+(k-1)d=e+ra-qd=qe+kd=2,\qquad
+ 2S_{\rm trial}=kra+(k-1)e+k(k-1)d .
+\]
+For \(k=3\) translation by \(A\) now gives \eqref{se:coords}.
+\begin{center}\StripFigure\end{center}
+
+For \(k=2\) the lower bound is \cref{th:four}.
+For \(k\ge3\), \(t_k\le t_3=q/4\) and
+\(D(t_k)=(2+r)t_k(2k-1)\), so \eqref{eq:railbound}
+gives the required matching bound. Write \(B_k\) for the trial ratio. Direct expansion gives
+\[
+ \frac{(4k^2-1)D_kD_{k+1}}{2}(B_{k+1}-B_k)
+  =\frac{2+r}{2}(k-3)^2+(5+u)(k-3)+2-r .
+\]
+It remains to prove \eqref{eq:railbound} and characterize equality.
+
+\subsection{Directions, including zero internal edges}\label{ss:stripselect}
+Fix \(t>0\) in the range of \eqref{eq:railbound}.
+We have \(0<\gamma(t)\le B<1\), since
+\(D(t)(\gamma(t)-B)=(B-1+2qt)(2+r)t\).
+Induct on \(|A|\). A single row or a pair of sites gives strict
+inequality by the span or separation. A minimizing tree splitting at
+an internal terminal gives the bound by addition, as the two sets overlap
+in just that terminal. Equality in a split is impossible by induction,
+since two complete blocks of paired sites intersect in even cardinality.
+Assume then \(S(A)\le\gamma(t)(|A|-1)\) and no minimizer splits.
+Every edge of a minimizing binary tree has length at most \(\gamma(t)\)
+by deleting it and applying induction on both sides, with zero cost
+for singletons.
+
+We give the plane selection argument, as the trunk order will matter. For related smooth
+approximation and support arguments see \cite{Wan,Swanepoel}. Approximate
+\(N\) by \(F_m(x)=(\sum_{j=0}^3 |d_j\cdot x|^{2m})^{1/(2m)}\),
+where \(d_j\) are the dual vertices in \cref{ss:four}. This smooth,
+strictly convex norm lies between \(N\) and \(4^{1/(2m)}N\). The tree minima
+obey the same comparisons. With a fixed finite number of terminals, binary
+resolutions give compactness of placements of bounded cost and only finitely
+many topologies. For large \(m\) no shortest tree splits at a terminal,
+since a subsequential limit of such splits would give the excluded split
+in \(N\). Use straight edges, contract zero edges and suppress free
+degree-two vertices. The tree is embedded. Any additional intersection creates a
+cycle after subdivision, and a shared segment wastes length.
+
+For two \(F_m\)-unit rays \(v_i,v_j\) at a junction write
+\(f_i=\nabla F_m(v_i)\), and similarly for \(j\). Moving their common
+end by \(\epsilon y\) and connecting it back gives
+\((f_i+f_j)\cdot y\le F_m(y)\). Thus \(f_i\cdot v_j<0\), since equality
+would force \(f_i+f_j=f_j\) by differentiability at \(v_j\).
+Three rays cannot lie in a closed half-plane. The middle support would
+be negative on the two extremes, impossible if they are opposite or if
+their cone contains the middle ray. Among four rays some three would lie
+in a closed half-plane by adding consecutive angular gaps. Every free vertex is therefore trivalent. Its three supports sum to zero
+by variations. The hull of all vertices has no free vertex on its boundary,
+so it is the terminal hull, with all free vertices in its interior.
+
+An assigned support determines the other two up to interchange.
+In the dual ball the chord parallel to that support must have width one
+in its units, the two chord endpoints being a second support and
+the negative of the third. The width is even and concave in transverse height, equals
+two at the centre and vanishes at the extreme height by strict convexity
+of the dual ball. There is exactly one such chord on either side and
+central symmetry interchanges them. The corresponding rays are unique
+by strict convexity of \(F_m\). Hence one triple of rays and its negative
+propagate through the tree, alternating at adjacent junctions.
+
+Take a convergent subsequence fixing topology and cyclic orders. Keep the
+directions of vanishing edges. With indices modulo six the possible
+\(N\)-unit directions in counterclockwise order, and a choice of forces,
+are, up to a common symmetry,
+\begin{equation}\label{eq:sixrays}
+\begin{array}{c|ccc}
+ h&0&1&2\\\hline
+ U_h&(1,0)&(u\lambda,1-(1-u)\lambda)&(-u,u)\\
+ F_h&(1,q^2)&(q,1)&(r-2,2q)
+\end{array}
+\quad
+\begin{gathered}
+ 0\le\lambda\le1,\\
+ U_{h+3}=-U_h,\quad F_{h+3}=-F_h .
+\end{gathered}
+\end{equation}
+Every other entry forms a junction triple. Indeed the limiting smooth
+supports lie on the boundary of the dual octagon and balance. If one is
+a vertex, map it to \((-q,-1)\). The chord argument still works, since the
+extreme width is at most the side length \(2q<1\). The two other supports
+are \(F_0,F_2\), as their sum is \(F_1\). This gives the displayed rays.
+If no support is a vertex, all three rays are compass directions.
+The angles between the supports exceed \(90^\circ\) by balance and
+their Euclidean lengths in \([1,\sqrt{1+q^2}]\). Consecutive gaps are
+less than \(180^\circ\). Each normal deviates by less than \(22.5^\circ\),
+so the ray gaps are \(90,135,135\) or \(90,90,180\) degrees.
+The latter would give rays east, west, north up to symmetry, with
+vertical force sum at least \(1-2q>0\). The former gives \(\lambda=0\)
+and permits the displayed choice of supports. Reflection about the line
+at \(67.5^\circ\) exchanges \(U_0,U_2\) and replaces \(\lambda\) by
+\(1-\lambda\). A half-turn just shifts indices by three.
+It suffices to rotate the display through \(p\pi/4,\ p=0,1,2,3\).
+
+
+\subsection{A finite graph of necessary transitions}\label{ss:stripstates}
+We detail a finite check for the two-row bound. It retains all embedded
+smooth possibilities in the limit, including zero lengths. Use central
+inversion about \(b/2\), if needed, so there are at least two left sites.
+Take the path from the lowest to the highest left site as the trunk.
+In each smooth tree, a branch off the trunk has all its leaves on one row.
+The branches on a given side occur in increasing order of site index.
+Indeed the open trunk separates the two boundary arcs of the convex
+hull, and disjoint branches ending on the same arc preserve their order.
+These combinatorial data pass to the limit.
+
+Use side \(s=0,1\) for left and right, respectively, and \(\epsilon_s=2s-1\).
+Label a direction \(j\) with side 1 when \((c_y,-c_x)\cdot U_j>0\), and
+0 for a negative sign. All leaf arms must have the label of their side.
+For a zero sign keep the sign of the smooth direction before passage to
+the limit, with opposite signs for antipodes. The normal is at an angle
+strictly between 0 and \(45^\circ\). Only the moving pair of directions can
+cross a sign boundary, so it suffices to take the two endpoint masks.
+The three consecutive forces on one side have the form \(f,f+g,g\)
+for independent \(f,g\). The leaf forces on a branch sum to the single
+force on its stem by balance. Thus it is either a singleton or a cherry
+with the two extreme directions. For stem direction \(j\) on side \(s\)
+the cherry directions in increasing site order are
+\(j-\epsilon_s,j+\epsilon_s\) by the cyclic order. The sites are adjacent
+since the path between them costs at most \(2B<2\).
+
+\step{State and extension}
+A group means one such branch or an endpoint of the trunk.
+Track the prefix force \(F_h\), the most recent group with outward
+direction \(j\), side \(s\), cherry bit \(a\), an initial bit, and
+the latest right index minus latest left index (or absent before the first
+right group). Retain also the last two moves, if present.
+Start at a single left leaf with \(j=h\). At the next junction the
+incoming ray, pointing back, is \(h\). A group on side \(z\) requires
+\(l=h+2\epsilon_z\), by cyclic order, and the new prefix index is
+\(h+\epsilon_z\). Allow cherry bit \(a'=0,1\) subject to the side labels
+of stem and leaves. Alternatively, after a branch and a right visit,
+finish with a single left leaf \(l=h+3\), continuing the last trunk edge
+with no new junction.
+
+Let \(P,P'\) be the highest sites of successive groups, and \(d\) their
+index increment. Test all
+\[
+             V=P'-P=(z-s)b+dc,\qquad -5\le d\le5.
+\]
+Indeed there are at most five edges between them, hence
+\(|d|\le5B+1<6\). Require the lowest new index to exceed the last on
+that row, updating the index difference. A move records
+\((h,j,s,a,\mathrm{initial},l,z,a',d,\mathrm{final})\).
+Translation of the sites together by \(c\) leaves these tests unchanged.
+
+\step{Local length tests}
+Set \(\tau=(1+q\lambda,1,r-q\lambda)\) and
+\(\omega=(1-w\lambda,(1+q\lambda)(1-w\lambda),u(1+q\lambda))\),
+indexed periodically from 0. Define
+\[
+ \phi_i(\lambda;v)=\det(\tau_i U_i,v),\qquad
+ E_j=U_j/\omega_j,\qquad
+ \phi_i(\lambda;E_j)=\sigma_{j-i},\quad \sigma=(0,1,1,0,-1,-1).
+\]
+The last identity follows by substitution. Write an edge as \(W E_j\)
+where \(0\le W\le B\omega_j\). For \(j\equiv1\bmod3\) relax the upper
+bound to \(B(1+qw/4)\), using the maximum at \(\lambda=1/2\).
+All bounds are now affine in \(\lambda\) and at most 1.
+For a cherry with lower and higher directions \(i_-,i_+\), solve
+\(c=W_+ E_{i_+}-W_- E_{i_-}\) by the two projections \(\phi_{i_\pm}\).
+Let \(J\) denote the higher arm vector \(W_+E_{i_+}\), zero for a singleton.
+Use \(J'\) for the next group. With old and new transformed stems \(X,Y\)
+and trunk variable \(Z\), the move requires
+\begin{equation}\label{eq:step}
+       V+J-J'+X E_j=Z E_{h+3}+Y E_l .
+\end{equation}
+At the start \(X=0\). In a final move \(Y=0\), the left side must
+project to zero under \(\phi_h\), and \(\phi_{h+1}\) gives \(Z\).
+Otherwise \(\phi_l,\phi_{h+3}\) give \(Z,Y\), respectively, up to signs.
+
+Test each move and also the window consisting of it and up to two
+preceding moves. Substitute \(Y\) as the next \(X\). Each length and
+each constraint slack is \(mX_0+f(\lambda,t)\), with \(m=0,\pm1\),
+\(X_0\) the initial unknown stem in the window, and \(f\) affine in each
+variable separately. Impose the stated bounds on stems, trunk and new
+cherry arms, and both signs of the final zero condition. Eliminate
+\(0\le X_0\le1\) by comparing all lower and upper bounds.
+For any resulting necessary slack \(f\ge0\), reject the window if
+\[
+ \max_{\lambda=0,1}f(\lambda,0)\le0,\qquad
+ \max_{\lambda=0,1}f(\lambda,q/4)<0 .
+\]
+Interpolation would then make it negative throughout \(0<t\le q/4\).
+This deliberately weak test can retain unrealizable walks.
+Generate states from the three starts by adjoining every surviving move
+until closure, identifying equal states. All final moves go to one sink.
+
+
+\subsection{Forces and the equality walks}\label{ss:stripcert}
+For \(D=D(t)\) modify the forces of \eqref{eq:sixrays} as follows,
+rotating forces and directions together.
+\[
+ G_i= D F_i+
+ \begin{cases}
+   0 & p=0,1,\\
+   -[q-4(2-r)t]\,\phi_i(1;\cdot)&p=2,\\
+   [5r-7+(14r-18)t]\,\phi_i(0;\cdot)&p=3.
+ \end{cases}
+\]
+They still balance since
+\(\tau_i U_i+\tau_{i+2}U_{i+2}=\tau_{i+1}U_{i+1}\).
+Both bracketed factors are positive and
+\(\phi_i(0;U_i)\le0\le\phi_i(1;U_i)\). Thus \(G_i(U_i)\le D\),
+which suffices on this fixed set of rays.
+
+Charge a move, including a final one,
+\begin{equation}\label{eq:arc}
+ C(t)=-G_h(V)-a'G_{l-\epsilon_z}(c)-(1+a')D\gamma(t).
+\end{equation}
+Before finishing, the accumulated charge is the sum of leaf forces \(G\)
+evaluated at the sites visited, less \(G_h(P)\) for the current prefix
+and \(D\gamma\) times the number of leaves after the first. This holds
+initially with zero charge and follows at each move by balance, since the
+lower member of a new cherry is \(P'-c\). At the sink the prefix force
+is zero. Summing by edges, as in \cref{sl:split}, now bounds the total
+charge above by \(D(S(A)-\gamma(|A|-1))\).
+
+\step{Finite certificate}
+For every arc, \(C\) is quadratic or lower in \(t\).
+Use its three coefficients \(C(0),C(q/4),2C(q/8)-(C(0)+C(q/4))/2\)
+in the nonnegative basis \((1-x)^2,x^2,2x(1-x)\), with \(x=4t/q\).
+For each graph and each coefficient \(C_i\), a potential \(\pi\) is zero
+on the three starts, is nonnegative at the sink if reachable, and satisfies
+\[
+      \pi(v')\le \pi(v)+C_i(v,v') \qquad\text{on every arc}.
+\]
+The complete finite calculation is given by \texttt{strips.py} and
+\texttt{strips.json}. The state counts exclude the sink and the arc counts include final moves.
+\[
+\begin{array}{c|ccccc}
+ p & 0&1&1&2&3\\
+ \text{side mask}&110001&100011&110001&100011&000111\\\hline
+ \text{states}&37&14&25&39&37\\
+ \text{arcs}&62&18&37&62&62
+\end{array}
+\]
+The potentials
+can be recovered by initializing non-start values to infinity and repeatedly
+taking the smaller of each destination and source plus charge, through
+one pass per vertex. Checking the inequalities suffices. Telescoping shows
+that every complete walk has nonnegative charge, proving the lower bound.
+
+\step{Equality}
+For equality, each coefficient with positive basis weight must give
+a tight walk from a start to a zero-valued sink. Keep the tight arcs
+reachable from a start and leading to the sink. This leaves only \(p=2,3\)
+and no cherries. Some edge in the moving pair must have positive length.
+Otherwise after contracting zero edges a free vertex of degree at least
+three would use only two lines at \(45^\circ\). Two coincident rays or rays
+at \(45^\circ\) permit shortening, since the norm-distance between their
+unit tips is at most \(2q<1\). There is such a vertex since a terminal split
+has been excluded. Thus \(G_i(U_i)=D\) on a moving direction, forcing
+\(\lambda=1\) for \(p=2\) and 0 for \(p=3\).
+
+Using compass names for the limiting leaf rays, the union of tight
+moves gives the following possibilities. Start at \(L_0\) by translation.
+Read in order, choosing either entry at the head and at the tail.
+\[
+\begin{array}{c|ll}
+ \text{head} & L_0(\mathrm S) & L_0(\mathrm{SW}),\ R_{-1}(\mathrm{SE})\\
+ \text{first rightward arm} &\multicolumn{2}{l}{R_0(\mathrm{NE})}\\
+ \text{repeat for } i=1,\ldots,j &\multicolumn{2}{l}{L_i(\mathrm{SW}),\ R_i(\mathrm{NE})}\\
+ \text{tail} & L_{j+1}(\mathrm{NW}) & R_{j+1}(\mathrm N),\ L_{j+1}(\mathrm{SW})
+\end{array}
+\]
+Here \(j\ge0\). The check takes the union of ordered pairs of consecutive
+rays with the new side, index increment, and initial and final flags.
+These are precisely the eight moves read from the display.
+
+After a branch \(l\) on side \(z\), the next trunk ray is \(l-\epsilon_z+3\).
+Write \(U=x+y,\ W=y-x,\ H=U(b-c)=1+(2-r)t\), and let \(a\) be 1
+for the longer head, 0 otherwise. The junction at \(R_0\)'s northeast
+arm has \(U=v+aH\), with \(v=W(b)=1-u+2t\).
+Indeed a south arm fixes \(x=0\), whereas the extra head junction has
+\(W=0,\ U=H\) and is followed by a north step. Each repeated pair
+moves northwest at constant \(U\), then north by \(W(R_i)-W(L_i)=v\).
+The last northeast arm therefore starts at \(U=(j+1)v+aH\). The
+remaining northwest step preserves \(U\). A short tail ends at
+\(L_{j+1}\), while a long tail reaches the junction with \(x=x(R_{j+1})\)
+and \(W=W(L_{j+1})\). Subtracting \((j+1)U(c)\) gives
+\[
+ (j+1)(2+r)t+aH=
+ \begin{cases}
+ 0&\text{short tail},\\
+ 1-2rt&\text{long tail}.
+ \end{cases}
+\]
+Thus only the short head and long tail occur, with \(t=t_{j+2}\).
+These are exactly the complete blocks in \cref{th:strip}. Central
+inversion preserves them up to translation. This completes the induction
+and the proof for \(t>0\). \qedherebox
+
+\subsection{The endpoint and odd blocks}\label{ss:stripzero}
+At \(t=0\), taking the limit in \eqref{eq:railbound} for fixed indices
+gives the bound with constant \(B\). Indeed, moving each site costs at
+most its displacement by adding a link to the old site. A consecutive
+triple attains equality. For \(L_0,R_0,L_1\) put the junction at
+\((0,1-u)\), for a total of \(1-u+2u=2B\). Translation and central
+inversion cover all consecutive triples. Joining successive triples at
+shared endpoints gives equality on every odd block of at least three sites.
+
+Conversely, induct on cardinality. A split in a shortest tree forces
+equality on two smaller subsets meeting at a single site. By induction
+these are odd blocks, so their union is an odd block. In the absence of
+any such split use \cref{ss:stripselect,ss:stripstates} at \(t=0\), with
+edge lengths at most \(B\) by deletion. Now each leaf edge has strictly
+positive length, since its collapse would make a split at the terminal.
+Internal zero edges remain allowed.
+
+Use the same graph construction at the endpoint, with strict positivity
+required only for leaf lengths. When comparing
+bounds on \(X_0\), the comparison is strict if either bound is strict.
+Reject a slack when its maximum over \(\lambda=0,1\) is negative, or zero
+for a strict inequality. Use \(G_i=2F_i\) on every frame, and just the
+constant charge \eqref{eq:arc} at \(t=0\). In the same column order as
+before the resulting graphs and certified sink potentials are
+\[
+\begin{array}{c|ccccc}
+ p & 0&1&1&2&3\\
+ \text{side mask}&110001&100011&110001&100011&000111\\\hline
+ \text{states}&35&4&12&26&27\\
+ \text{arcs}&62&1&14&30&38\\
+ \pi(\text{sink})&(10-7r)/2&\text{unreachable}&(10-7r)/2&0&0 .
+\end{array}
+\]
+In the last two columns the tight moves from starts to sink have no
+cherries. They are exactly an initial move left to right with index
+increment 0 and a final move right to left with increment 1.
+Thus the only unsplit cases are consecutive triples, as required.
+\qedherebox

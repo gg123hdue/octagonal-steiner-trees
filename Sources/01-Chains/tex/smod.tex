@@ -1,0 +1,102 @@
+\section{Sharp bounds on shape changes}\label{ss:growth}
+Assume \(\varepsilon\le q/2\). Let \(H\) now denote also the ordered contact edge set
+\[
+                    AB,\ AC,\ BC,\ BD,\ CD,\ CE,\ DE,\ DF,\ EF.
+\]
+For an edge oriented from earlier to later letter its length is locally a linear function of the displacement. Use \((q,-1)\) on \(AB,CD,EF\), \((1,-q)\) on \(AC,BD,CE,DF\), and \((q,1)\) on \(BC,DE\). Denote the resulting map to the nine lengths by \(L\), acting on relative coordinates. These linear expressions are valid on the whole ball. Indeed for each contact displacement \((x,y)\) at the centre,
+\[
+              \min\{|x|,|y|,u\,||x|-|y||\}\ge q/2.
+\]
+This bounds the distance to each sector wall from below. The move of a pair difference costs at most \(\varepsilon\). Each noncontact length still exceeds every contact length. Thus \(M\) is the lightest spanning tree cost in \(H\).
+
+\step{Coordinates for shape}
+Given \(Y=X-P\), put \(z=Lb(Y)\) and \(k=K\cdot Y\). The nine charges
+\begin{equation}\label{se:prices}
+      p=\tfrac14(2,2,1+r,1,2,1,1+r,2,2)
+\end{equation}
+satisfy \(pL=g\) in relative coordinates and \(\sum p_i=5\alpha\). Direct multiplication with the nine columns \(R\) gives \(\det(LR)=448-320r\ne0\). Since \(KR=0\) and \(K\ne0\), the ten rows \(L,K\) are independent. Hence \((z,k)\) determine \(Y\) up to translation. Adding a multiple of \(P\) shifts \(z\) by a constant and leaves \(k\) unchanged. Denote the induced quotient norm by \(D(z,k)=d_P(X)\). In this notation \cref{st:gap,sl:basis} give the exact formula
+\begin{equation}\label{se:def}
+            \Delta:=S(X)-\alpha M(X)
+           =p\cdot z-\alpha\min_{T\text{ spanning }H}\sum_{e\in T}z_e+m|k|.
+\end{equation}
+It is enough to compare two positively homogeneous functions of nine variables after the constant shift. All directions can be tested arbitrarily close to \(P\).
+
+\subsection{A decomposition using Kruskal's algorithm}
+Write \(\rrg(F)\) for six minus the number of components of the spanning subgraph with edge set \(F\). For \(\varnothing\ne F\subsetneq H\) define
+\[
+                        A(F)=\alpha\rrg(F)-\sum_{e\in F}p_e .
+\]
+For \(z\) with distinct levels \(t_1<\cdots<t_l\) put \(F_j=\{e:z_e\le t_j\}\). Then
+\[
+ z=t_l\mathbf1-\sum_{j<l}(t_{j+1}-t_j)\mathbf1_{F_j},\qquad
+ \Delta=m|k|+\sum_{j<l}(t_{j+1}-t_j)A(F_j).
+\]
+In fact a greedy spanning tree contains \(\rrg(F_j)\) edges of \(F_j\) simultaneously for every \(j\). Thus the lower bound reduces by the triangle inequality to the transverse vector \((0,1)\) and the negative indicators \((-\mathbf1_F,0)\).
+
+There is a short reduction of the \(510\) sets \(F\). Complete each connected component to its induced subgraph in \(H\), temporarily adding missing edges. Its rank stays the same. To recover the original negative indicator add one positive singleton for each missing edge. This adds \(p_e\) to the charge for each such edge, exactly as needed. Ranks and charges are additive across connected components. Within an induced component a skipped letter between consecutive present letters forces the unique edge across the gap to be a bridge, since contact indices differ by at most two. Split at all those bridges, accounting for them as separate negative singletons. The remaining blocks are induced by intervals of consecutive letters. Ranks add at each step. An interval of six gives a constant vector of quotient norm and charge zero.
+
+\step{Short list of checks}
+Put \(\xi=(3-r)/20\), \(D_0=(39r-2)/28\) and \(\kappa=\xi/D_0=(115r-72)/2170\).
+The following table gives upper bounds \(U\) on \(D\) for all required generators except the two end triangles. Single edges use their negative indicator, with the same bound for the opposite vector. Other letter strings denote all edges induced on those letters, taken negatively. Apply the half-turn to omit repetitions.
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Generator&Anchor&Scale&\(U\)&Charge\\\midrule
+\((0,1)\)&\(C\)&0&\(3u-1\)&\(m\)\\
+\(AB\)&\(D\)&0&\(3u\)&\(\alpha-1/2\)\\
+\(AC\)&\(D\)&0&\(7/2-r\)&\(\alpha-1/2\)\\
+\(BC\)&\(F\)&0&\((9r-5)/4\)&\(\alpha-(1+r)/4\)\\
+\(BD\)&\(E\)&0&\((3+r)/2\)&\(\alpha-1/4\)\\
+\(CD\)&\(A\)&0&\(7u-2\)&\(\alpha-1/2\)\\
+\(BCD\)&\(A\)&0&\(1+5r/4\)&\((8-r)/20\)\\
+\(ABCD\)&\(F\)&\(-1/4\)&\(7/2-3r/4\)&\((2+r)/20\)\\
+\(BCDE\)&\(B\)&\(-1/2\)&2&\(4\xi\)\\
+\(ABCDE\)&\(A\)&\(-1/2\)&1&\(2\xi\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check \(U\) by ten linear equations, solve \(Lb(Y)=z,\ K\cdot Y=k\), setting \(Y_F=0\). For scale \(s\) and anchor \(i\) in the row, sum the six norms of \(Y_j-Y_i-s(P_j-P_i)\). This gives \(U\). The charge exceeds \(\kappa U\) in each row. The same strict comparison holds for the positive singletons, with charge \(p_e\ge1/4\) and \(U<3\).
+
+\subsection{The two sharp directions}
+Consider \((z,k)=(-\mathbf1_{\{AB,AC,BC\}},0)\), of charge \(\xi\). Here is a primal and dual certificate for \(D=D_0\). In the following display \(b=b(P)\), and \(C_i\) denotes a terminal column of \eqref{se:column}. Set
+\[
+\begin{aligned}
+ J&=(0,10,20,21,29,30,35,40,47),\qquad s=(4r-9)/28,\\
+ 56\,a&=(8+12r,\,4+20r,\,2+10r,\,4-r,\,14-7r,\\
+       &\hspace{72pt}14r-14,\,20-12r,\,8r-4,\,20r-24).
+\end{aligned}
+\]
+All nine coefficients are positive. For \(v=sb+\sum_{j=1}^9 a_j C_{J_j}\), substitution gives \(Lv=z,\ Kv=0,\ \sum_j c_{J_j}a_j=D_0\). This proves the upper estimate by moving one terminal for each column and absorbing a translation. For the reverse bound use the covector with \(\tau=(8r-11)/7\)
+whose first five pairs are
+\[
+ (1,\tau),\quad(\tau,1),\quad(-1,-q),\quad(-q,-1),\quad
+ \left(\frac{-3-r}{7},\frac{-3+6r}{7}\right).
+\]
+Again the sixth pair makes their sum zero. Its maximum dual norm is 1, it annihilates \(b\), and it evaluates to \(c_i\) on each listed column. This gives the matching lower bound. Moreover these nine columns together with \(b\) are independent, as one can check by elimination. Thus this supporting covector on the quotient is unique. The half-turn gives the other end triangle \(DEF\), with a different unique supporting covector.
+
+\begin{proof}[Proof of the lower estimate in \cref{st:shape}]
+Apply the triangle inequality for \(D\) to the preceding decomposition. Every nonconstant generator has charge at least \(\kappa\) times its quotient norm. The comparison is strict except for the two end triangles. A mixture with positive coefficients on both triangles would require a common supporting covector for equality in the triangle inequality. The two distinct unique covectors rule this out. Therefore, apart from the zero class, equality holds precisely when \(k=0\) and all nine contact lengths are the same except that the three on one end triangle are reduced by a common positive amount. These directions exist by the rank calculation, and small multiples stay in the prescribed ball.
+\end{proof}
+
+\subsection{The steepest directions}
+\begin{proof}[Proof of the upper estimate in \cref{st:shape}]
+Equation \eqref{se:def} expresses \(\Delta\) as the maximum of the linear forms
+\[
+                 g_\pm-\alpha\sum_{e\in T}L_e,\qquad T\text{ spanning }H .
+\]
+Each annihilates translations and \(P\). Its dual norm on the quotient is the maximum of the six individual dual norms. To bound the entry at a vertex, enumerate all nonempty subsets of its incident edges, again using symmetry.
+\[
+\begin{array}{c|ccc}
+& A&B&C\\\hline
+\text{Subsets}&3&7&15\\
++\ \text{maximum}&(2+r)/5&1/2+3r/5&(19-2r)/10\\
+-\ \text{maximum}&(2+r)/5&(27-9r)/10&(18r-11)/10\\
+\text{Maximizing edges}&AB,AC&BD&BC,CD,CE
+\end{array}
+\]
+The entries are obtained by subtracting the incident gradients with their signs at the indicated letter. The overall maximum occurs only for the plus form at \(C\) with \(BC,CD,CE\), or at \(D\) by symmetry. The only exposed unit move at \(C\) is southeast. Adding \(AB\) and either \(DF\) or \(EF\) gives a spanning tree. Such a tree cannot maximize at \(D\) as well, since the two required sets contain a cycle. It follows that, modulo scaling and translation, equality off the zero class holds exactly for a positive move of \(C\) southeast or \(D\) northwest. Indeed, in a least-sum representative of an equality class all nonzero moves must attain the maximum of a common form. Conversely each of the two moves attains that bound already before taking the quotient.
+\end{proof}
+
+\step{Scope of the estimate}
+The proof controls ten independent relative coordinates, nine after allowing a common change of scale. In particular the lower bound is not restricted to deformations preserving collinearity or central symmetry. The threshold \(q/2\) keeps the contact formulas linear. We make no maximality claim for that threshold. The constants in \eqref{se:growth} and the radius in \cref{st:gap} are sharp for their respective metrics.

@@ -1,0 +1,138 @@
+\section{Sharp limits on unavoidable loss}\label{sec:limits}
+The following bounds hold uniformly in the choice of budget.
+Write $M=\sum x_l$ and keep $L<Q$.
+
+\begin{theorem}\label{th:loss}
+For every $L\le s<Q$,
+\[
+ \frac{E_x(s)}{L}<\frac{720r-1012}{113},\qquad
+ \frac{E_x(s)}{M}<\frac{76-51r}{82},\qquad
+ R_x(s)<\frac{211-113r}{246}.
+\]
+All three constants are sharp suprema, even for strictly
+increasing lists and even if a budget $s(x)\in[L(x),Q(x))$
+is prescribed for each list. In particular, in the worst
+limit about $20.81\%$ of a required separation can be lost
+for all trees costing strictly less than $Q$.
+\end{theorem}
+
+\paragraph{The chain estimate.}
+For the appropriate chain $\mathrm A$, use $s=L$. Write
+\[
+ g_i=\min_j\left\{(G_{i,j}-f_i)/a_j\right\}
+\]
+over the two headings in the budget table. Its chord has
+required length $x_6$. By the explicit centre construction
+and the sector checks, $E_x(s)\le g_i$ and $R_x(s)\le g_i/x_6$
+for $s\ge L$. This uses no reduction of the list of candidate
+histories in Theorem~\ref{th:budget}. We give short matrix
+proofs of the following three strict upper bounds in each cell.
+\[
+\begin{array}{c|ccc}
+i &g_i/L &g_i/M &g_i/x_6\\\hline
+40&(720r-1012)/113&(76-51r)/82&(16-10r)/9\\
+41&(1051r-1460)/1687&(623r-838)/3218&(119r-158)/146\\
+43&(10124-6293r)/25153&(3087-1741r)/14978&(211-113r)/246
+\end{array}
+\]
+The last column has every entry below $2-r$, as needed in
+Section~\ref{sec:bud}.
+
+Use eight coordinates $(\Delta_1,\ldots,\Delta_7,z)$ and let
+$z=g_i$. A number $l$ in a row list denotes $f_l-f_i$.
+Write $J_j=(G_{i,j}-f_i)/a_j-z$. The following $7$ by $8$
+matrices $M_i$ have seven nonnegative outputs, with strictly
+positive output on every numbered row since $f_i$ is the
+unique base minimum.
+\[
+\begin{array}{c|l}
+40&\Delta_5,\Delta_7,48,67,84,J_1,J_2\\
+41&\Delta_4,\Delta_7,37,47,51,73,J_2\\
+43&\Delta_3,\Delta_7,49,50,73,J_2,J_3
+\end{array}
+\]
+Take any entry $\beta$ in the bounds table and the corresponding
+form $D=f_i,M$ or $x_6$. Put $v=\beta D-z$ and delete the
+first column of $M_i$ and $v$, denoting the remainders by primes.
+The following small calculation suffices for each entry.
+\[
+    b=v'(M'_i)^{-1},\qquad bM_i=v,\qquad b\ge0.
+\]
+The indicated inverses exist. All entries of $b$ are
+strictly positive, except in the last column of the bounds
+table. For that column the zeros in rows $40,41$ are precisely
+the two increment positions, and in row $43$ just the position
+of $\Delta_7$. These are direct identities in $\mathbb Q(r)$.
+They can be verified from [I, Appendix A] by the seven-row
+inversions in \texttt{deficit.py}. At least one strictly positive
+row receives positive weight. This proves every strict bound.
+Taking column maxima gives the three estimates of Theorem~\ref{th:loss}.
+
+\paragraph{Sharpness.}
+For each index $i$ let $X_i$ be the following normalized list.
+\[
+\begin{array}{c|l}
+40 & (1,A_0,3+r,2+2r,2+2r,A_1,A_1)\\
+41 & (1,(-4+7r)/2,A_0,A_0,-3+5r,(-4+9r)/2,(-4+9r)/2)\\
+43 & (1,A_2,A_2,(25+21r)/4,(33+23r)/4,A_3,A_3)
+\end{array}
+\]
+Here $A_0=(2+3r)/2,\ A_1=(18+9r)/4,\ A_2=(39+35r)/8$
+and $A_3=(33+27r)/4$. Direct evaluation gives $L=Q=f_i$
+on each of these lists and
+\[
+ g_{40}(X_{40})=3-r,\qquad g_{41}(X_{41})=(19-13r)/2,\qquad
+ g_{43}(X_{43})=(7+16r)/8 .
+\]
+These are values of the chain expressions, not values of
+the minimum deficits at the boundary. Every matrix $M_i$
+annihilates the indicated increments extended by this $z$.
+
+For $i=40,43$ approach $X_i$ on the segment from the
+corresponding example in Proposition~\ref{th:jump}.
+Except at $X_i$ the lists are strictly increasing. The
+comparisons $f_i<f_l$ for $l\ne i$ and $f_i<G_{i,2},G_{i,3}$
+are strict at the example and weak at $X_i$, hence strict
+on the rest of the segment. Also $b>f_i$ at both ends.
+It follows from the formula in [I] that $L<Q$ along the
+approach. Now $0\le s-L<Q-L\to0$ while $b-L$ stays positive.
+Thus in both budget formulas only the chain terms are
+affordable near $X_i$. They have limiting minimum
+$g_i(X_i)$ for the absolute problem and $g_i(X_i)/(X_i)_6$
+for the relative one. Substitution gives the first two
+sharp bounds from $40$ and the last from $43$.
+This proves Theorem~\ref{th:loss}. \hfill$\square$
+
+\begin{corollary}[Limiting shapes]
+Along lists with $L<Q$, either of the first two ratios in
+Theorem~\ref{th:loss} tends to its supremum precisely when
+$x/x_1\to X_{40}$. The last ratio tends to its supremum
+precisely when the first six entries of $x/x_1$ tend to the
+first six entries of $X_{43}$. For the latter criterion
+no limiting ratio for $x_7$ is required.
+\end{corollary}
+\begin{proof}
+Necessity follows from the strict comparisons of column
+maxima. Eventually $i=40$ in the first two cases and
+$i=43$ in the last. Normalize by the respective denominator
+$L,M$ or $x_6$. In the first two cases the weighted sum
+$bM_i$ of nonnegative slacks tends to zero and each weight is
+positive. The invertible seven-column matrix gives convergence
+of the last seven coordinates to the corresponding multiples
+of $\Delta_1$. The normalization fixes the multiple and it
+has positive first entry. This gives the asserted shape.
+In the last case the six rows with positive weight in $M_{43}$
+have zero coefficient on $\Delta_7$. Deleting its column and
+the row $\Delta_7$ leaves the same invertibility argument
+on the remaining coordinates.
+
+Conversely the limiting lists have strict comparison against
+both other exceptional rows, by substitution. Differences
+of exceptional rows do not depend on the seventh entry.
+For the relative criterion use
+$0<Q-L\le f_{49}-f_{43}$ after normalization by $x_1$.
+This difference is also independent of $x_7$ and vanishes
+at $X_{43}$. Thus in every case the normalized budget excess
+tends to zero and $b-L$ stays bounded away from zero.
+The same chain calculation proves sufficiency.
+\end{proof}

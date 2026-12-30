@@ -1,0 +1,122 @@
+\section{A finite graph for all decompositions}\label{str:graph}
+
+We give the full reduction for the upper bounds. Counting
+successful paths with the same word is the ambiguity problem
+for finite automata \cite{WS}. Here the size parameter is the
+number of sites emitted by the word. The accompanying
+verifier \texttt{strips.py} uses only integral operations
+and the Python standard library. All counting states, transitions
+and inductive checks are generated from \eqref{eq:str:block}.
+
+\paragraph{Columns.}
+After a lattice translation, the permitted terminal heights can
+be put in \([-1,w-1]\) for either \(y\) or \(z\), taking \(w\)
+even in the latter case. In the horizontal case a centre in
+the column \(a\) has \(0\le h\le w-2\), \(h\equiv a\bmod 2\).
+For the diagonal case it has even \(d\) in \(0\le d\le w-2\),
+with the positive sign forbidden at both extremes.
+These conditions are necessary and sufficient for the entire
+block to lie in the strip. A column lists the occupied centre
+heights and one sign per occupied height. Two signs at the
+same centre are impossible in one tree. Two centres in the
+same column at heights two apart require equal signs,
+as otherwise two sites are shared.
+
+\paragraph{States.}
+Read columns from left to right. A state comprises the four
+previous centre columns, the connectivity partition of the
+blocks in these columns through \emph{all} blocks already read,
+and the parity of the incoming column in the horizontal case.
+The start state uses four empty columns. The first column
+must be nonempty, and both initial parities are tried when needed.
+In the diagonal case keep the \(z\)-heights, so no first-column
+parity is needed.
+
+Insert the blocks of a new column one by one in increasing
+height. For each new block find all its shared sites with
+earlier blocks, which are necessarily at horizontal distance
+at most four between centres. For each distinct shared site
+choose one old block containing it. All blocks containing
+that site have already been joined. Reject if the same
+component is found twice at distinct sites, otherwise join
+all the indicated components to the new block. This is
+exactly the test for retaining a forest in the incidence
+graph, including when three or more blocks meet at one site.
+We also reject immediately if two blocks share two sites.
+
+Forget the oldest column. If some component then has no
+retained block, it can never acquire another contact.
+Reject unless it is the only component and there is no
+retained block at all, in which case pass to the terminal
+state. Each transition outputs the set of terminal heights
+two columns to the left of the incoming centre column.
+This set is now final because the horizontal offsets are
+between \(-2\) and \(2\). In the diagonal case one may
+calculate relative to the incoming column at zero by replacing
+each previous centre \((x,d)\), \(-4\le x\le0\), by
+\((x,d-x)\) before applying \eqref{eq:str:block}.
+The emitted mask then uses bit \(z+3\), since \(x=-2\)
+there. In the horizontal case bit \(y+1\) is used.
+The cost of the transition is the number of set bits.
+
+Only states from which the terminal state can be reached
+are retained. A successful path has exactly four final
+empty input columns. All output columns are nonempty
+because every block meets all five columns in its horizontal
+range and the union is connected. Each output word specifies
+a site set up to the horizontal choice of origin. In the
+horizontal case the first emitted height determines the
+initial parity. In the diagonal case any shift of \(x\) at
+fixed \(z\) is a lattice translation. Thus successful paths
+with the same word are in bijection with decompositions of
+that site set. The sum of the costs is precisely the site
+count \(m\). Distinct paths are retained with multiplicity.
+
+\paragraph{Splitting a vector of path counts.}
+Write \(i\sim j\) if a common word can lead from both states
+to the terminal state. Compute the relation by reverse search
+from the pair of terminal states, each time matching two
+incoming letters. This relation is symmetric. It need not
+be transitive.
+
+Given a prefix, take its vector of path counts and split
+the support into the connected components for \(\sim\).
+For any continuation at most one component contributes
+successful paths. Furthermore the successors of different
+components under a common next letter are disjoint and
+unrelated by \(\sim\), since any witness to the contrary
+could be prefixed by that letter. Each component can
+therefore be propagated independently.
+
+Start at the singleton initial support. From a support \(S\)
+and a letter, collect all states reached, then split into
+connected components as just described. For each resulting
+component \(T\) add a transition \(S\to T\) of the cost of
+that letter. Its matrix has entry \(M_{ji}\) equal to the
+number of edges with this letter from \(i\in S\) to \(j\in T\).
+The new vector is \(Mv\). In particular the maximal accepting
+count of a specified cost is the largest terminal coordinate
+obtainable by any such sequence of matrix operations on
+the initial vector \((1)\). No maximization has been made
+inside a sum.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case&Columns&States&Edges&Supports&Maps\\\midrule
+\(H_2\)&3&10&12&10&12\\
+\(H_3\)&5&22&32&22&32\\
+\(H_4\)&9&58&106&70&138\\
+\(H_5\)&13&194&400&272&660\\
+\(H_6\)&23&552&1376&1026&3856\\
+\(H_7\)&33&1626&4684&8198&46444\\
+\(D_8\)&21&580&1460&580&1460\\
+\(D_{10}\)&50&6512&24387&7192&27755\\
+\(D_{12}\)&120&63423&348168&81834&559567\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The first column count includes the empty input.
+States and edges refer to the trimmed graph. The last two
+columns give the graph of supports and nonnegative matrices.

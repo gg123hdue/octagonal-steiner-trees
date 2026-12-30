@@ -1,0 +1,122 @@
+\section{An extremum at fixed demand}\label{sec:max}
+Use the positive representative of Lemma~\ref{lem:selection}. When
+$m=4$ require $z<P_4(x)$. We may select a regular uniform minimum
+by Section~\ref{sec:regular}. Assume at most one of the additional
+inequalities $S+\epsilon\le\psi_j(p)$ is tight. When one is tight
+assume it has an affine minorant $\gamma+g\cdot p$ giving equality
+there. We will verify both assumptions in the application. Put $e=1$
+in that case, and $e=0$ otherwise. In the latter case set $g=0$.
+The cost cap $S\le z$ is not counted as an additional inequality.
+
+\paragraph{A forest on all labels.}
+Extend $H$ to an ultrametric $\widehat H\le B$ on all labels
+as follows. Build a label minimum spanning tree in Kruskal
+order. In a separate forest keep a selected tree edge unless
+it would join two components both already containing marks.
+After each step, every Kruskal component with marks is
+partitioned by forest components each containing one mark.
+A component without marks is still connected in the forest.
+At the end map each label to its unique component mark and
+pull back $H$. At every completed level, two labels in a
+common Kruskal component either had marks in that component
+or remained together in a mark-free component. Thus their
+assigned marks are in a common class by that level, proving
+$\widehat H\le B$. The $n-m$ retained forest edges are in
+distinct active rectangles. Two tree edges at the same
+level cannot join the same two strict classes. Each retained
+edge has $\widehat H=0$.
+
+Call an active row tight if $d(i,j)=\widehat H_{ij}$.
+If one active row in a rectangle is slack, all are slack.
+Indeed all entries of $\widehat H$ within either of the two
+strict classes are below the level, and one strict cross
+entry suffices by the ultrametric inequality. With $a$
+slack rectangles, the rank of the ordinary tight rows is
+at most $2n-3-a$. Project the augmented span onto those $a$
+coordinates. Its image contains every coordinate vector and
+the tight rows lie in the kernel. In particular $a\ge n-m$.
+
+
+\paragraph{Counting constraints.}
+Take a motion as in Lemma~\ref{ord:motion}. Set the variation of each
+tight distance row to zero. If $e=1$, equate the variations of the
+tree cost and the affine minorant. Along both signs of a sufficiently
+small such motion the tight distance requirements still hold, using the chosen linear supports. Indeed for a tight pair the moved distance bounds $N(p_i(t)-p_j(t))$ from above, and this norm is at least $h_{ij}\cdot(p_i(t)-p_j(t))=\widehat H_{ij}$. No continued visibility of this pair is needed. All other
+pairwise distances exceed $\widehat H$ strictly at time zero and
+remain feasible by continuity. Indeed if $d(i,j)=\widehat H_{ij}$,
+then $d(i,j)\ge B_{ij}\ge\widehat H_{ij}$ forces activity. Since
+$\widehat H$ is ultrametric these distance bounds suffice. The
+varied tree cost bounds the new minimum from above, so all extra
+inequalities hold too. If that affine cost has nonzero slope, one
+sign lowers $S$ and respects the cap $z$. Otherwise both signs
+respect the cap, and strict convexity of the tie criterion excludes
+a nonzero velocity. We have proved
+\begin{equation}\label{eq:rank}
+  2n-3+\mathbf1_{\rm mixed}\le\operatorname{rank}(\text{tight rows})+e
+      \le 2n-3-a+e,\qquad a\ge n-m.
+\end{equation}
+In particular $n\le m+e$. If $e=0$ we have $n=m$, every active
+edge is tight, the frame is pure, and both ordinary and augmented
+ranks are $2m-3$.
+
+\paragraph{Equilibrium in a pure frame.}
+Apply one symmetry to put the positive directions at $0,3,6$.
+Let $\ell_i$ index the arm pointing towards leaf $i$. Vary positions
+of leaves, junctions and free labels independently in the development.
+Use one epigraph variable for each straight arm and impose its eight
+lower supporting inequalities. Minimize the sum $l$ of these variables
+subject also to the lower supports of the tight distance rows and, if
+$e=1$, to $l+\epsilon\le\gamma+g\cdot p$. This linear program has a
+local minimum at the present realization. Nearby segments still lift
+by the chart argument of Lemma~\ref{ord:motion}, and any decrease
+preserves the cost cap. Thus this is a global minimum of the program.
+
+Let $s$ be the multiplier of the last condition, zero if absent.
+The epigraph multipliers on each arm sum to $1+s$. Divide all
+multipliers by $1+s$ and put $\theta=s/(1+s)<1$.
+The resulting convex combination on each arm uses only norming
+directions by complementarity. These forces balance at each free
+junction. In the positive triple they must be
+\begin{equation}\label{eq:forces}
+ F_0(t)=(1,t-q),\quad F_3(t)=(-t,r-t),\quad F_6(t)=(t-1,-1),
+ \qquad t\in I=[1-q,2q],
+\end{equation}
+by solving the balance equations on the three dual sides.
+Put $F_{j+4}=-F_j$ for $j=0,3,6$. Each force determines $t$,
+so a common $t$ propagates. Write $F(t)$ for the row on all labels
+with entries $F_{\ell_i}(t)$ at the marks and zero at free labels.
+The same zero extension is used for $g$. Stationarity gives
+\begin{equation}\label{ba:kkt}
+     F(t)=\theta g+\sum_{ij}\nu_{ij}\alpha_{ij},
+ \qquad \nu_{ij}\ge0\quad\text{on tight rows}.
+\end{equation}
+The anchor equation follows by summation, since the minorant
+also has zero total gradient by translation invariance.
+
+When the augmented rank is full, Theorem~\ref{unc:thm} represents
+the last sum on an active triangulation, preserving zero charge in
+every slack rectangle. A triangle cut out by the active arcs has
+positive orientation. Subdivide the region along its sides in the
+original disk and sum the signed face areas. The determinant of
+the three developed corners gives twice the sum of the positive
+areas. The three lengths form an ultrametric triple by activity,
+hence two of them tie for largest.
+
+\paragraph{The square system for $e=0$.}
+Projection from the augmented span to the ordinary span is an isomorphism here since both dimensions are $2m-3$. Thus the triangulation spans the ordinary rows as well, and all edges in it satisfy $d(i,j)=H_{ij}$.
+The map from the $2m-3$ arm lengths to the $2m-3$ projections
+in the triangulation is nonsingular. Otherwise its kernel would
+give a nonzero motion annihilating all tight rows, excluded by
+the proof of \eqref{eq:rank}. Call the matrix $M$ and denote
+the triangulation charges by $\mu_{ij}$. The equations are
+\begin{equation}\label{unc:eq}
+  F_{\ell_i}(t)=\sum_{j>i}\mu_{ij}h_{ij}
+             -\sum_{j<i}\mu_{ji}h_{ji},\qquad
+  M^{\mathsf T}\mu=\mathbf1 .
+\end{equation}
+Here $h_{ij}$ denotes the chosen support for the ordered pair,
+with two indices, as opposed to the numbered functionals $h_j$.
+The second identity follows from the first by pairing with
+placements at arbitrary arm lengths and cancelling at the
+junctions. Thus $\mu$ is unique, $t$ is then determined, and
+$S=\sum_{ij}\mu_{ij}H_{ij}$.

@@ -1,0 +1,38 @@
+Arithmetic and force identities passed.
+Chord 2 truncated vertices 31 sharp (3+2r, 2, 7) stretched (4+5r, 2, 1)
+Chord 3 truncated vertices 64 sharp ((26+24r)/7, 1, 7) stretched ((26+24r)/7, 1, 7)
+Cell 40 sample (21, 41, 52, 53, 58, 72, 73) L (316+225r)/2 Q (2662+1257r)/14 single min (874+279r)/4 solutions ['A2']
+Cell 43 sample (67, 148, 149, 207, 239, 240, 241) L (7703+5473r)/14 Q (7719+5463r)/14 single min (2918+1057r)/4 solutions ['B2', 'C2']
+Cell 40 sample (21, 41, 52, (134-21r)/2, 58, 72, 73) L 141+124r Q (1212+709r)/7 single min (1168+69r)/4 solutions ['A2', 'B2', 'C2']
+Cell 43 sample (6, 13, 14, 18, (906+581r)/82, (977+531r)/82, 22) L (56496+40115r)/1148 Q (8376+5515r)/164 single min (4330+8377r)/164 solutions ['A2', 'A3', 'B2', 'C2']
+Cell 43 sample (6, 13, 14, 18, 21, 21, 22) L (699+481r)/14 Q (699+481r)/14 single min 66+23r solutions ['A2', 'C2']
+Undirected isomorphisms 8 compatible 4
+Histories with strict comparison to single rows 162
+base 0 139 strict 41
+hist 18 orbits 288 total records 422
+base 1 88 strict 23
+hist 54 orbits 864 total records 802
+base 2 77 strict 24
+hist 9 orbits 144 total records 1031
+base 3 353 strict 103
+hist 18 orbits 288 total records 1873
+base 4 349 strict 103
+hist 54 orbits 864 total records 2979
+Cell 40 vertex size 86 35
+Cell 40 tag size 54 records 109
+Cell 41 vertex size 52 23
+Cell 41 tag size 54 records 53
+Cell 43 vertex size 508 234
+Cell 43 tag size 54 records 509
+Cell 40 assignments at L=Q Counter({'ABC': 30, 'A': 9, 'C': 9, 'AB': 6}) references at L<Q Counter({(2, 'A'): 39, (2, 'C'): 15})
+Cell 41 assignments at L=Q Counter({'ABC': 30, 'C': 9, 'A': 9, 'AB': 6}) references at L<Q Counter({(2, 'A'): 9})
+Cell 43 assignments at L=Q Counter({'ABC': 30, 'A': 9, 'C': 9, 'AB': 6}) references at L<Q Counter({(3, 'A'): 54, (2, 'A'): 45, (2, 'C'): 9})
+Distinct closed records 2404 strict 1041
+All heading, sign and arm tests passed.
+Common strict topology rows 36 remaining []
+Closed fan checks 76 801 4089 Counter({'two rays': 2883, 'no balance': 495, 'circuit': 371, 'nearest terminal': 329, 7: 8, 2: 3})
+Distinct closed records 669 strict 301
+All heading, sign and arm tests passed.
+Common strict topology rows 39 remaining [30, 92]
+Closed fan checks 76 801 4089 Counter({'two rays': 2872, 'no balance': 495, 'circuit': 382, 'nearest terminal': 329, 7: 8, 2: 3})
+PASS. Equality below the single rows.

@@ -1,0 +1,160 @@
+\section{Lower bounds}\label{str:lower}
+
+\subsection{The horizontal strips}
+
+In triples \((a,h,e)\) write \(+\) and \(-\) for \(1\) and
+\(-1\) in \eqref{eq:str:block}. The following small families
+give the indicated numbers of distinct decompositions of
+the same sites within each family.
+\[
+\renewcommand\arraystretch{1.2}
+\begin{array}{ccl}
+ \text{blocks}&\text{choices}&\text{family}\\ \hline
+ 2&1&T_2=\{(0,0,-),(0,2,-)\}\\
+ 7&3&T_7=T_2\cup\{(4,4,+),(8,0,+),(4,0,e),(6,2,f),(8,4,-)\}\\
+ 9&5&T_9=T_2\cup\{(4,4,+),(8,0,+),(4,0,e),(6,2,f),(8,4,g),\\
+ &&\hspace{52mm}(12,2,-),(12,4,-)\}.
+\end{array}
+\]
+In the last two rows \(f=+\) requires \(e=g=-\), with \(g\)
+fixed at \(-\) in the middle row. A small check of coverage
+and incidence can be made as follows. For a site column record
+the sum of \(2^{y+1}\) over its distinct sites. Starting at
+\(x=-2\), the column lists for \(T_2,T_7,T_9\) are
+\[
+\begin{aligned}
+ &(20,10,21,10,5),\\
+ &(20,10,21,10,21,34,85,42,85,42,85,34,20),\\
+ &(20,10,21,10,21,34,85,42,85,42,85,34,84,40,84,40,20).
+\end{aligned}
+\]
+Substitution in \eqref{eq:str:block} gives these lists for
+all \(1+3+5\) choices. Each union has \(5s+1\) sites.
+To check connectedness, start with the first block and
+adjoin every block meeting the union until no further block
+can be adjoined. The resulting block counts are respectively
+\(2\), \(7,7,7\), and \(9,9,9,9,9\). Hence incidence is a tree.
+
+Suppose the last centre column of a family is \(X\)
+and its two rightmost terminals have heights \(h-1,h+1\)
+where \(h=0\) or \(2\). One may extend the family by three
+blocks and double its count. Place \((X+4,h,\pm)\) and a new
+pair at \(X+8\), at heights \(0,2\), both with sign \(+\)
+if \(h=0\) and both with sign \(-\) otherwise.
+The left tips of the pair have heights \(h-1,h+1\).
+Thus both signs of the intermediate block give exactly the
+same union. This block joins the old and new trees at one
+site each, with no other intersections between the three
+parts. The new pair again gives an eligible right end.
+The construction starts from \(T_2\) in a \(y\)-range of
+length four and from \(T_7\) or \(T_9\) in length six.
+
+For \(19\) blocks put two copies of \(T_9\) with first
+centres at \(0\) and \(20\). Insert \((16,2,\pm)\)
+between them. The same end-column test gives \(2\cdot5^2=50\)
+choices. To realize the terms starting at three and four blocks,
+first perform the desired doublings from \(T_2\), then append
+one or two single blocks with centre height zero. Increase the
+first coordinate by four each time. Choose the first sign so
+that the left tip hits the old rightmost pair at one of
+the heights \(-1,1\), and alternate thereafter. Each added block
+shares just one site with the preceding union. These constructions
+realize every entry of \(P_I,P_J\). Finally a single row of centres of
+height zero, spacing four and alternating signs gives
+one decomposition at every size, in range two.
+
+\subsection{The diagonal strip}
+
+Here use the triples \((a,d,e)\) in \eqref{eq:str:shear}.
+For \(s\le4\) take \(s\) negative blocks with \(a=0\)
+and \(d=0,2,\ldots,2s-2\). For odd \(s=2t+3\), \(t\ge1\),
+take \(t+3\) fixed blocks and \(t\) variable blocks as given below.
+\[
+\begin{array}{rll}
+ C&=(-2t,0,+),&
+ R_1=(4,2,-),\quad R_2=(4,4,-),\\
+ A_k&=(-4k,-4,-),&1\le k\le\lceil t/2\rceil,\\
+ B_k&=(-4k,4,-),&0\le k<\lfloor t/2\rfloor,\\
+ V_i&=(-2i,0,e_i),&0\le i<t .
+\end{array}
+\]
+All sites are in \(-5\le z\le5\). The fixed blocks have
+just two shared sites, one between \(R_1,R_2\) and one between
+\(C\) and the last \(A\) for odd \(t\), or the last \(B\)
+for even \(t\). The four common sites of each \(V_i\)
+fill disjoint pairs on rows \(-1,1\), with total horizontal
+intervals \([-2t+1,0]\) and \([-2t+2,1]\), respectively.
+None meets a fixed block. Both tips of each negative \(V_i\)
+are already present, using these intervals, \(C\) and \(R_1\).
+For the positive choices the upper triple of \(A_k\) covers
+the left tips of \(V_{2k-2},V_{2k-1}\), and the lower
+triple of \(B_k\) covers the right tips of \(V_{2k+1},V_{2k+2}\).
+An index \(t\) refers to the corresponding tip of \(C\).
+The remaining right tip of \(V_0\) is on \(R_2\).
+Thus the same \(6(t+3)-2+4t=10t+16\) terminals occur
+for every choice.
+
+Choose words without two consecutive minus signs.
+Each neighbouring pair of positive blocks meets the same
+\(A\) or \(B\) block. A negative block meets its neighbours
+directly. Each fixed block assigned to a full pair meets a
+positive member, and the last fixed block assigned to one
+variable and \(C\) meets \(C\). If that variable is negative
+it meets \(C\) directly. If it is positive it meets the same
+last fixed block as \(C\). Finally \(V_0\) meets either
+\(R_1\) or \(R_2\). This proves connectedness and hence
+tree incidence. There are \(F_{t+2}\) such words.
+For \(s=2t+4\) append \((8,4,-)\), whose left tip at
+\((6,3)\) is its only shared site. The count persists.
+This proves the lower bound for \(D_{10}\).
+
+\subsection{A seventh diagonal row}
+
+For \(D_{12}\) it remains to consider \(s=2t+6\), \(t\ge1\).
+In sheared coordinates take the blocks listed below.
+\[
+\begin{array}{rl}
+ L=(-4,-2,+),& M=(-2,-2,-),\quad U=(4,6,-),\\
+ A_j=(4j,-4,-), &0\le j<\lceil t/2\rceil,\\
+ B_j=(4j,4,-), &1\le j\le\lfloor t/2\rfloor,\\
+ (R_1,R_2)=&
+ \begin{cases}
+ ((2t+2,4,-),(2t+2,0,+)) &t\text{ odd},\\
+ ((2t+4,4,-),(2t+4,2,-)) &t\text{ even},
+ \end{cases}\\
+ X=(0,2,e),& V_i=(2i,0,e_i),\quad 1\le i\le t .
+\end{array}
+\]
+The \(t+5\) fixed blocks lie in \(-5\le z\le7\).
+Their three intersections are \(L\) with \(M\),
+\(U\) with \(B_1\) (with \(R_1\) if \(t=1\)), and
+\(R_2\) with the last \(A\) for odd \(t\), or with \(R_1\)
+for even \(t\). All are single contacts.
+The four common sites per variable block are disjoint
+from one another and from the fixed blocks.
+The two left tips of \(X\), over the two choices of \(e\),
+fall on \(L,M\). Its two possible right tips fall on
+the linked pair \(U,B_1\), using \(R_1\) for \(B_1\)
+when \(t=1\). In either case it joins these two pairs.
+
+For \(V_1,\ldots,V_t\) the minus tips are again covered by
+the common rows, using \(M\) on the left and \(R_2\) on
+the right. Each pair \(V_i,V_{i+1}\) with odd \(i\)
+has both possible positive left tips covered by \(A_{(i-1)/2}\).
+An even \(i\) uses \(B_{i/2+1}\) for the two positive right
+tips, with \(R_1\) in place of the last such \(B\) when
+\(t\) is odd. The first right positive tip hits \(B_1\)
+or its replacement. At the far end the last positive left
+tip for odd \(t\) hits the last \(A\), while the last positive
+right tip for even \(t\) hits \(R_1\).
+Thus the union has \(6(t+5)-3+4(t+1)=10t+31\) fixed sites.
+
+For any \(e\), take a word \((e_1,\ldots,e_t)\) with no two
+consecutive minus signs. The block \(V_1\) joins the component
+of \(X\) by its negative left or positive right tip.
+All neighbouring variables are connected as before, and
+every fixed block lies on this component. In particular
+\(R_2\) for odd \(t\) meets \(V_t\) either directly or
+through the last \(A\), and the two right blocks for even
+\(t\) meet \(V_t\) as a pair.
+This gives \(2F_{t+2}\) decompositions, as required.

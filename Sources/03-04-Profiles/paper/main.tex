@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,tikz,fancyhdr,xcolor,microtype}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=24mm,headheight=19pt,headsep=13pt]{geometry}
+\definecolor{deep}{HTML}{182D43}
+\definecolor{navy}{HTML}{182D43}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{quiet}{HTML}{465A6B}
+\definecolor{copper}{HTML}{A94322}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={},
+pdftitle={A sharp disk-to-plane inequality for eight terminals in the regular octagonal norm}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\BM}{M_{\mathrm{lin}}}
+\newcommand{\ds}{\mathcal D}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{.9pt}
+\setlength\emergencystretch{1em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{teal}EIGHT-TERMINAL STEINER PROFILES}
+\rhead{\sffamily\footnotesize\color{quiet}OCTAGONAL GEOMETRY}
+\cfoot{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{quiet}\leaders\hrule height \headrulewidth\hfill}}
+\raggedbottom
+\input{byline}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{deep}\LARGE\bfseries A sharp disk-to-plane inequality for eight terminals\\[2pt]in the regular octagonal norm\par}
+\vspace{6pt}
+{\color{quiet}\large Ordered spanning-tree lengths and the role of a single pair\par}
+\bylineBlock
+\end{center}
+\begin{abstract}
+We prescribe the ordered list of minimum spanning tree edge lengths and minimize the length of a network allowing free junctions.
+Replacing the plane by a marked polygonal disk gives a relaxation. In the regular octagonal norm it is exact through seven terminals. For eight terminals we compute both functions on their entire domains. The disk minimum is the lower envelope of 98 linear forms. The plane minimum uses 96 linear forms and six maxima of pairs. For positive lists, eight boundary vertices suffice to lift a realizing plane tree to a disk of the same minimum cost. The largest relative excess of the plane minimum over the disk minimum is about $0.015991\%$, attained on a unique ray.
+A quantitative obstruction explains the discrepancy. Below the plane value some pair of developed marks misses its required separation by at least $3+\sqrt2$ times the saving in network length, with the constant sharp. We prove this by optimizing a function of the developed marks on disks, using coherent uncrossing at the polyhedral norm itself. The possible chord vectors in the selected frame form an explicit triangle. We also prove that the two eight-terminal formulas need exactly 98 and 102 convex terms, respectively. The computer-assisted part enumerates equilibrium systems and checks linear inequalities over $\mathbb Q(\sqrt2)$.
+\end{abstract}
+
+\input{opening}
+\input{prices}
+\input{disks}
+\input{trees}
+\input{uncross}
+\input{extremum}
+\input{inventory}
+\input{exception}
+\input{transfer}
+\input{fans}
+\input{records}
+\input{conclusion}
+\input{eight-label-lift}
+\input{triangle}
+\input{peak}
+\input{covers}
+\input{run}
+\input{references}
+\input{coefficients}
+\end{document}

@@ -1,0 +1,73 @@
+
+\section{Minimum numbers of convex terms}\label{sec:cover}
+The formulas have a minimality property independent of the choice
+of the coefficient field. A convex term is any real convex function
+on the full input cone. For example a maximum of two affine functions
+is one convex term.
+
+\begin{theorem}\label{th:convex}
+The least numbers of convex sets covering the epigraph exactly,
+equivalently in these cases the least numbers of convex terms
+in a pointwise minimum, are
+\[
+ \begin{array}{c|rrrrrrrr}
+   &P_2&P_3&P_4&P_5&P_6&P_7&L&Q\\\hline
+   \#&1&1&2&6&14&28&98&102 .
+ \end{array}
+\]
+These lower bounds hold even on strictly increasing positive inputs.
+A minimum of maxima of affine functions giving $Q$ needs at least
+108 affine occurrences, including at least 107 distinct functions.
+The displayed formula achieves both bounds.
+\end{theorem}
+\begin{proof}
+Write the formula as $V=\min_i V_i$, with each $V_i$ a maximum
+of one or two affine functions. For each $i$ take an interior point
+$x_i$ where $V_i$ alone attains $V$, and where all its own
+affine functions agree. We give the precise tests below.
+
+If $j\ne i$ then $V_i(x_j)>V(x_j)$. Thus some affine function
+in $V_i$ passes through $(x_i,V(x_i))$ and lies strictly above
+$(x_j,V(x_j))$. Near the former point the graph of $V$ agrees
+with that of $V_i$. Consequently the segment between these
+two points leaves the epigraph immediately. No convex subset
+of the epigraph can cover both. The given terms supply the
+matching convex covers.
+
+At a two-arm point the two gradients are distinct. An affine
+majorant touching the graph there would have to dominate
+both affine functions in a neighborhood, with equality at
+an interior point. This is impossible. Thus six of the
+covering terms for $Q$ must each use at least two affine
+occurrences, even if extra terms are allowed. Finally each
+displayed affine function occurs alone on an open set, by
+strictness and a small move to either side of the equality
+hyperplane. Any finite minimum of finite maxima of affine
+functions must contain that same function, since finitely
+many proper affine subspaces cannot cover the open set.
+The only repeated row in \eqref{eq:Q} is $f_{43}$.
+
+\paragraph{Witnesses.}
+The file \texttt{strict.json} gives integer points for every row
+through order seven and for the 98 base rows. For a nonexceptional
+base row the same point works for $Q$, since every other term in
+\eqref{eq:Q} dominates a different base row. For $H_{41}$ take
+$(685,1923,1972,1973,2452,2587,2588)$.
+For the two-arm terms let $v$ be the difference of their arms.
+The following lists give $x_k-x_1$ for $2\le k\le7$.
+Solve $v x=0$ for $x_1$, which is possible since $\sum_k v_k\ne0$.
+\[
+\begin{array}{c|r@{\ }r@{\ }r@{\ }r@{\ }r@{\ }r}
+\max(f_{40},g_{40}^7)&157&273&277&280&510&511\\
+\max(f_{41},g_{41}^7)&551&587&593&839&906&907\\
+\max(f_{43},g_{43}^7)&294&295&328&496&536&537\\
+\max(f_{43},g_{43}^0)&289&290&323&493&534&535\\
+H_{40}&174&301&302&304&577&578\\
+H_{43}&709&989&1248&1523&1528&1529
+\end{array}
+\]
+Check strict positivity of all increments and strict comparison
+with every other term, by substitution. The independent table
+reader \texttt{price\_tables.py} performs these checks with
+the same six lists from \texttt{folds.json}.
+\end{proof}

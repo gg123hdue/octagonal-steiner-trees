@@ -1,0 +1,37 @@
+% Original diagrams. All coordinates in the first and last panels come from (1.1).
+\tikzset{term/.style={circle,fill=ink,inner sep=1.65pt},
+    jun/.style={rectangle,rotate=45,fill=orange,inner sep=1.8pt},
+    contact/.style={line width=.85pt,color=teal},
+    branch/.style={line width=1.22pt,color=orange,line cap=round,line join=round},
+    tlabel/.style={font=\small,inner sep=1.7pt,text=ink},
+    note/.style={font=\footnotesize\sffamily,inner sep=1pt,text=grey}}
+\newcommand{\CellNodes}{%
+ \pgfmathsetmacro{\uu}{sqrt(2)/2}\pgfmathsetmacro{\hh}{.5+\uu}
+ \coordinate (A) at (-\uu,\uu);
+ \coordinate (B) at (0,-1);
+ \coordinate (C) at (\hh,.5);
+ \coordinate (D) at ({\hh+\uu},-\hh);
+ \coordinate (E) at ({2*\hh+\uu},{1-\uu});
+ \coordinate (F) at ({2*\hh+2*\uu},{-2*\uu});
+ \coordinate (O) at (0,0);
+ \coordinate (U) at (\hh,0);
+ \coordinate (V) at ({\hh+\uu},-\uu);
+ \coordinate (W) at ({2*\hh+\uu},-\uu);}
+\newcommand{\CellHull}{\fill[paper] (A)--(B)--(F)--(E)--cycle;}
+\newcommand{\CellTree}{\draw[branch] (A)--(O)--(U)--(V)--(W)--(F)
+  (B)--(O) (C)--(U) (D)--(V) (E)--(W);}
+\newcommand{\CellMarks}{\foreach \a in {A,B,C,D,E,F}{\node[term] at (\a){};}
+\foreach \a in {A,C,E}{\node[tlabel,above=1.2pt] at (\a){\(\a\)};}
+\foreach \a in {B,D,F}{\node[tlabel,below=1.2pt] at (\a){\(\a\)};}}
+\newcommand{\CellJunctions}{\foreach \a in {O,U,V,W}{\node[jun] at (\a){};}
+  \foreach \a in {O,W}{\node[tlabel,anchor=south west] at (\a){\(\a\)};}
+  \node[tlabel,anchor=north east] at (U){\(U\)};
+  \node[tlabel,anchor=south west] at (V){\(V\)};}
+\newcommand{\CellFigures}{%
+ \begin{tikzpicture}[scale=1.39]\CellNodes\CellHull
+ \draw[contact] (A)--(B)--(D)--(F)--(E)--(C)--cycle (B)--(C)--(D)--(E);\CellMarks
+ \end{tikzpicture}\hspace{.45cm}
+ \begin{tikzpicture}[scale=1.39]\CellNodes
+ \CellTree\CellMarks\CellJunctions
+ \end{tikzpicture}}
+

@@ -1,0 +1,142 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand\ds{\displaystyle}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\hypersetup{pdftitle={Counting shortest networks at equality in the regular octagonal plane}}
+\input{byline}
+\begin{document}
+\title{Counting shortest networks at equality\\in the regular octagonal plane}
+\author{\bylineText}\date{\vspace{-1.1em}}
+\maketitle
+\begin{abstract}
+How many distinct shortest networks can occur on a fixed set
+attaining the Steiner ratio of the regular octagonal plane?
+Under the classification in the companion paper, we reduce
+the count to labelled matchings on straight paths. This gives
+at most \(2^s\binom{4s+1}{s}\) networks on \(5s+1\) sites,
+with arbitrary scales. At one scale the maximum has an
+exponential growth rate, also when restricted to the model
+lattice. We construct rectangular arrays on that lattice
+whose exact multiplicities count spanning trees subject to
+local conditions. A transfer matrix gives a lower bound of
+\(92^{1/65}>1.072\) per site for both growth rates.
+We also determine the exact maximum at every size in
+two families of bounded strips. The finite parts use
+inductive inequalities over integers.
+\end{abstract}
+
+\section{The counting problem}\label{sn:networks}
+Consider the plane with the norm
+\[
+ N(v)=\max(|v_1|,|v_2|)+q\min(|v_1|,|v_2|),\qquad
+ r=\sqrt2,\quad q=r-1,\quad u=r/2.
+\]
+For a finite set \(P\) of at least two terminals, write
+\(M(P)\) for the length of a minimum spanning tree, abbreviated
+MST. Let \(S(P)\) be the minimum one-dimensional Hausdorff
+measure in \(N\) of a compact connected set containing \(P\).
+Networks are counted as subsets of the plane. Changing a
+parametrization or subdividing an arc leaves the same network.
+We study multiplicity on the locus \(S(P)=\alpha M(P)\),
+where \(\alpha=(7+r)/10\).
+
+Du, Gao, Graham, Liu and Wan \cite{Du} study geometric
+properties of minimum Steiner trees and the dependence of
+the Steiner ratio on the norm. Our question concerns the
+number of optimal networks on a fixed extremal input.
+Teplitskaya \cite[Question~2.12]{Teplitskaya}
+asks how many full Steiner topologies can simultaneously be
+shortest on one Euclidean input. Our multiplicity problem
+uses a polygonal norm, the equality restriction and geometric
+images, including networks with internal terminals.
+The Euclidean question remains separate. The companion
+manuscript \cite[Theorem~14]{Ratio} gives the upper bound
+\(\binom{8m}{(m-1)/5}\) on \(m\) terminals at equality,
+and examples on \(15k+11\) sites with exactly \(2^k\)
+networks. We sharpen the upper bound by a geometric restriction
+on possible blocks and increase the lower growth bound by
+coupling the choices across a rectangular array.
+
+\paragraph{Structural input.}
+The only results invoked about optimality are
+Theorems~1, 2 and 14 of \cite{Ratio}. We state their needed
+content explicitly. Define
+\[
+ b=(r/4,(2+r)/4),\qquad c=(-(1+r)/4,3/4),\qquad
+ p_{2j}=jc,\quad p_{2j+1}=jc+b\quad(0\le j\le2).
+\]
+The contacts in \(P_6=\{p_0,\ldots,p_5\}\) are the pairs
+at unit distance, precisely the pairs at index difference
+one or two. A \emph{block} of scale \(l>0\) is a translate
+of \(lP_6\) under a symmetry of the octagon. A family of
+blocks with union \(P\) is an \emph{admissible decomposition}
+if its bipartite incidence graph of blocks and terminals
+is a tree and each pairwise terminal distance dominates
+the largest scale on the incidence path between the pair.
+
+\begin{quote}
+\emph{Structural hypothesis.}
+One has \(S(P)\ge\alpha M(P)\).
+Equality holds precisely for sets admitting such a decomposition.
+At equality the shortest networks are in bijection with
+the admissible decompositions.
+\end{quote}
+
+In particular \(m=5s+1\) for \(s\) blocks, by counting
+incidences. Every counting statement below can equivalently
+be read as a statement about admissible decompositions.
+That interpretation is independent of the structural hypothesis.
+
+\paragraph{Main bounds.}
+Let \(G_s\) denote the largest number of shortest networks
+among equality sets on \(5s+1\) sites. For \(U_s\) require
+that all MST edges have unit length, and for \(V_s\)
+add the restriction to the lattice
+\(\Lambda=\mathbb Z b+\mathbb Z c\).
+
+\begin{theorem}\label{cnt:main}
+For every \(s\ge1\),
+\[
+   V_s\le U_s\le G_s\le 2^s\binom{4s+1}{s}.
+\]
+The first two maxima have growth rates per terminal, and
+\[
+ \begin{aligned}
+ 1.072 < 92^{1/65}
+ &\le \lim_{s\to\infty} V_s^{1/(5s+1)}
+ \le \lim_{s\to\infty} U_s^{1/(5s+1)}\\
+ &\le \liminf_{s\to\infty} G_s^{1/(5s+1)}
+ \le \limsup_{s\to\infty} G_s^{1/(5s+1)}
+ \le (512/27)^{1/5}.
+ \end{aligned}
+\]
+\end{theorem}
+
+Theorem~\ref{ct:main} proves the upper bound.
+Theorem~\ref{grid:exact} converts all decompositions of
+a family of site sets to a constrained spanning tree problem,
+and Theorem~\ref{ct:growth} completes the growth argument.
+Theorem~\ref{str:main} gives the exact maxima under two
+different restrictions on the range of a lattice coordinate.
+The largest finite check for Theorem~\ref{cnt:main} is
+independent of the strip calculation.
+
+\input{recognition}
+\input{coordinates}
+\input{rectangles}
+\input{growth}
+\input{profiles}
+\input{constructions}
+\input{transitions}
+\input{induction}
+\input{references}
+\end{document}

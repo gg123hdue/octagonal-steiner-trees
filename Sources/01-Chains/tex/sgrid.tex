@@ -1,0 +1,42 @@
+\section{A different sextuple with a three-dimensional face}\label{ss:grid}
+For contrast take an integer set \(Q\) in the same norm, again with real junctions.
+\[
+ A=(0,1),\ B=(-2,0),\ C=(0,-1),\ D=(2,0),\ E=(2,-2),\ F=(4,-1).
+\]
+\begin{center}\SixBoundary\end{center}
+\noindent{\small\color{grey}Two optimal placements. The four orange marks on the left are free junctions. On the right a terminal becomes internal and the leftmost two junctions coincide.}\par
+
+\begin{proposition}\label{sp:integer}
+Five binary topologies attain length \(7+2r\). The second distinct topology length is \(9+r\) with multiplicity four. Exactly one of the five minimizing topologies admits more than one placement. Its placement polytope is a triangular bipyramid.
+\end{proposition}
+\begin{proof}
+The primal and dual data for \(Q\) in \texttt{six\_witness.json} give the following three-by-three table for the middle split \(ABC\), using \cref{sl:split} and \eqref{se:nullity}. Write \(s_0=7+2r,\ s_1=9+r\). A subscript is the dimension.
+\[
+\begin{array}{c|ccc}
+   &DE&DF&EF\\\hline
+ AB&(s_0)_0&(s_0)_0&(s_0)_3\\
+ AC&(s_1)_2&(s_1)_2&(s_0)_0\\
+ BC&(s_1)_2&(s_1)_2&(s_0)_0
+\end{array}
+\]
+Every other topology costs at least \(5+4r>s_1\). 
+
+To see the whole three-dimensional face, write \(s=q^2\). On \(\X\) take forces
+\[
+             (q,1),\ (-1,-s),\ (-q,-1),\
+                     (q,1),\ (-q,-1),\ (1,s).
+\]
+They give \(s_0\). The internal edges from left to right carry \((1-q,s-1),(1,s),(1-q,s-1)\). These expose southeast, east and southeast, respectively. The \(B,F\) arms must be horizontal. Thus the four junctions are
+\[
+           (p-t,0),\qquad(p,-t),\qquad(2-z,-t),\qquad(3-t-z,-1).
+\]
+The remaining four arms attain their supports precisely under the conditions
+\[
+               0\le t\le1,\qquad 0\le p,z\le\min(t,1-t).
+\]
+Indeed \(A,C\) require \(0\le t-p\le1,\ 0\le p\le1-t\), and \(D,E\) require \(0\le z\le t,\ 0\le1-t-z\le1\). All horizontal lengths then have the correct signs. In coordinates \((t,p,z)\) there are five vertices,
+\[
+ (0,0,0),\ (1,0,0),\ (1/2,1/2,1/2),\ (1/2,1/2,0),\ (1/2,0,1/2).
+\]
+Splitting along \(p=z\) gives two tetrahedra with a common triangular base. At each of \(t=0,1\) an internal edge and a leaf arm vanish. Resolving the collapsed four-valent cross differently gives the other four optimal topologies.
+\end{proof}

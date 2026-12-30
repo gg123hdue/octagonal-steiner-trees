@@ -1,0 +1,381 @@
+\section{A disk with prescribed boundary order and hierarchy}\label{ord:sec}
+A disk is an abstract triangulated polygon with every vertex on
+its boundary. Its vertices, called labels, are placed at points
+\(p_i\) of the oriented plane. The development is affine on each
+face, with nonnegative signed areas in the given orientation.
+Different parts may overlap in the development. On a
+\emph{positive} disk every face has positive area. A segment and
+a point are allowed as limiting types. A subset of the labels
+carries the distinct names in \(A\), where \(|A|=m\).
+For any norm \(G\), charge a step in one closed face the
+\(G\)-norm of its developed displacement. Take the infimum over
+finite paths of steps to define \(d_G\), identifying points at
+distance zero. Write \(S_X(A)\) for the least intrinsic \(N\)-length
+of a finite tree through the marks on disk \(X\). All networks
+below have free Steiner points. For labels define
+\[
+ b_G(i,j)=
+ \min_{i=i_0,\ldots,i_s=j}\max_{1\le l\le s}d_G(i_{l-1},i_l),
+ \qquad b_G(i,i)=0.
+\]
+The chains may use \emph{all} labels. Restrictions of this matrix
+will always be taken after computing it.
+
+Call a nonnegative symmetric matrix \(B\) with zero diagonal
+an ultrametric if \(B_{ij}\le\max(B_{ik},B_{kj})\). We allow
+off-diagonal zeros. Let \(\Lambda(B)\) be the increasing list,
+with multiplicities, of the weights of a minimum spanning tree.
+At threshold \(s\ge0\) the number of entries strictly greater than
+\(s\) equals the number of \(B\le s\) classes less one. This
+follows by merging components in increasing edge order and proves
+monotonicity of \(\Lambda\) under entrywise domination.
+The matrix \(b_G\) is the greatest ultrametric below the
+distance matrix, by concatenating chains and applying the
+ultrametric inequality along each chain.
+
+Fix a cyclic order \(\sigma\) on \(A\). A history \(h\) begins
+with singletons and merges two current blocks at each rank
+\(1,\ldots,m-1\). Let \(h(i,j)\) be the rank at which \(i,j\)
+first belong to one block. For a nonnegative nondecreasing
+list \(x\) of length \(m-1\), define
+\[
+ H_h(x)_{ij}=x_{h(i,j)}\quad(i\ne j),\qquad H_h(x)_{ii}=0 .
+\]
+This is an ultrametric with list \(x\), including ties. Conversely
+\(B=H_h(\Lambda(B))\) for any history of Kruskal mergers of
+\(B\), since the partitions agree at all thresholds. The same
+holds for the bottleneck matrix of an ordinary distance matrix
+when the mergers use the original distances. Consequently
+\(\Lambda(B)\ge x\) is equivalent to \(B\ge H_h(x)\) for some
+history.
+
+Let \(D_m(x)\) be the infimum of \(S_X(A)\) over all marked disks
+with \(\Lambda(b_N|_A)\ge x\). For any nonempty set
+\(\mathcal H\) of histories let \(K_{\sigma,\mathcal H}(x)\)
+be the infimum restricted to cyclic order \(\sigma\) and
+\(b_N|_A\ge H_h(x)\) for some \(h\in\mathcal H\).
+Both functions are nondecreasing, homogeneous, finite by scaling
+a convex polygon, and at least \(x_{m-1}\). For $m\ge3$ write
+\[
+ T_m(x)=\min_{I\sqcup J=\{1,\ldots,m-1\}}
+ \bigl(D_{|I|+1}(x_I)+D_{|J|+1}(x_J)\bigr),
+\]
+where both parts are nonempty and sublists retain their order.
+
+\subsection{Attainment, cutting and the boundary order}
+
+On a fixed combinatorial disk a path can skip from its first
+entry into a face to its last exit from that face at no extra
+cost. Thus finitely many face itineraries with compact sets of
+crossing parameters suffice for shortest paths. This applies to
+degenerate faces as well. The metric quotient is compact and
+distinct points in a positive disk have positive distance.
+Moving each label by at most \(\epsilon\) in the norm used moves
+all corresponding barycentric points by at most \(\epsilon\).
+On a path of at most \(f\) steps this changes cost by at most
+\(2f\epsilon\), where \(f\) is the number of faces. Comparison
+in both directions gives uniform continuity of distances.
+Bottlenecks are continuous by finiteness. Pruning unmarked
+leaves and suppressing free degree-two vertices leaves at most
+\(m-2\) free vertices for \(m\ge2\). Compact minimization on
+finitely many trees, allowing zero edges, proves attainment and
+continuity of \(S_X(A)\). The plane version uses the ball about
+a terminal given by any finite competitor length. For any
+minimum, drawing shortest paths and contracting zero lengths
+gives an embedded reduced tree in the metric quotient. Indeed
+identifying two different points on a positive tree path makes
+a circuit, from which a positive open subedge avoiding all
+terminals and junctions can be removed while retaining
+connectivity. Subdivide first at the points being identified.
+Hereafter a minimum is always taken in this reduced sense,
+after suppressing unneeded subdivisions and contracting zero
+lengths, unless a contraction is being studied.
+
+Two disks may be joined metrically at any one label of each.
+Use directed sides \(pa\) and \(p'b\) of the two oriented
+boundaries. Translate \(p'\) to \(p\). Glue in the abstract
+quadrilateral with boundary \(a,p,b,p'\) and oriented triangles
+\((a,p,p')\) and \((p,b,p')\). The two old sides are traversed
+in reverse by the new faces, as is the common diagonal on
+passing from one new face to the other.
+The new faces collapse onto the two old edges and only the joint is
+identified between the pieces. The same construction works
+with segments. Excursions through the opposite disk can be
+erased and chains projected onto the joint. Thus both distances
+and bottlenecks on each piece are unchanged, even for a sequence
+of such joins. In particular, joining at marks and keeping one
+copy of the joint marked gives the sorted union of the two lists
+by threshold partitions. This proves \(D_m\le T_m\). Choose two marks minimizing the restricted
+bottleneck \(b_N|_A\), computed using all labels. Unmark one
+endpoint but keep the label. Below the minimum the number
+of marked classes drops by one, and from that level onward
+it is unchanged. Thus exactly the first list entry disappears.
+For example on a straight boundary side one may mark the
+positions $0,1,10,12$ and put unmarked labels at $10.5,11,11.5$,
+with a far apex and a fan triangulation. The list is
+$(0.5,1,9)$. Removing the mark at $0$, a member of a closest
+pair for direct distance, would delete the second entry.
+With the join by a zero segment, $D_2(0)=0$, and the split
+taking the first rank by itself, the bottleneck rule proves
+\begin{equation}\label{ord:zero}
+        D_m(0,y)=D_{m-1}(y)=T_m(0,y)\qquad (m\ge3).
+\end{equation}
+
+\subsection{Lifting an actual plane embedding}
+
+\begin{lemma}[Lift and order]\label{ord:lift}
+A straight plane tree on distinct terminal leaves that meets
+no terminal at any other point lifts to a positive disk.
+The disk network costs no more, and its marked bottlenecks
+dominate the plane bottlenecks entrywise. For an embedded
+tree the leaf order on the boundary is the rotation order
+of the plane tree.
+\end{lemma}
+\begin{proof}
+Enclose the drawing in a triangle with corners farther than
+twice the \(N\)-diameter of the terminals from every terminal.
+Triangulate its interior using just the terminals as additional
+vertices, inserting them successively and splitting both faces
+if an insertion falls on an edge. The open tree away from its
+leaves encounters no triangulation vertex. Start at a nonleaf
+point with a face containing it, taking both incident faces if
+necessary. Follow the abstract tree away from that point.
+When crossing an edge take its already attached opposite face,
+or attach the needed triangle along the boundary edge using a
+fresh copy of its third vertex. Each such attachment keeps a
+triangulated polygon with all vertices on its boundary. Use
+the same two faces at a junction on an edge, and follow an
+edge itself on intervals lying along it. There is no consistency
+condition around cycles since the abstract tree has unique
+paths from its root. Only finitely many segment and face
+incidences occur. Mark each leaf at its endpoint copy.
+
+Send terminal copies to the underlying terminals and all
+outer-corner copies to one fixed terminal. This map on labels
+is nonexpanding from the intrinsic metric to the plane terminal
+metric by the developed displacement bound and the choice of
+corners. Applying the map to every chain proves the bottleneck
+comparison. The lifted drawing gives the length bound.
+
+For an embedded tree its lift is injective since development
+recovers the drawing. If a nonleaf tree point still touches a
+boundary edge, attach the opposite triangle as above. Each
+such attachment creates no new nonleaf contacts, since the
+new boundary sides meet the old disk only at label vertices
+and no nonleaf point is at a label. This finitely extended
+lift meets the boundary only at leaves. The length bound
+and comparison still hold. Local oriented charts preserve
+the rotations at all junctions. For any three leaves take
+their unique branch point and a small circle there. The three
+disjoint arcs to the leaves outside that circle preserve
+cyclic order between the two boundaries of the annulus,
+both read counterclockwise. Indeed cutting along one arc gives
+a disk in which a reversal of the remaining two would force
+alternating ends. The order on all triples gives the asserted
+cyclic order.
+\end{proof}
+
+This comparison is attained even with internal terminals. Choose a straight
+reduced plane minimum. Cut at each internal terminal, lift each remaining
+tree separately, then join at copies of the cut terminals as above.
+Only one copy at each joint is marked. The maps on labels agree at
+the joints and are jointly nonexpanding, by the triangle inequality
+in the plane. Equivalently a chain passing through a joint may first
+be split there. Consequently a disk of cost at most $S(P)$ satisfies
+$B|_A\ge B(P)$, with $B=b_N$ on the disk and $B(P)$ the plane
+bottlenecks. In particular $D_m\le\mathcal F_m^\uparrow$.
+
+\subsection{Selecting an extremum}\label{sec:choose}
+Fix $x_1>0$, cyclic order, history $h$ and $H=H_h(x)$ for $m\ge3$.
+Write $p$ also for the marked developments. Allow finitely many
+auxiliary conditions, possibly none. They have the form
+\begin{equation}\label{ord:viol}
+ B|_A\ge H,\qquad S=S_X(A)\le z<T_m(x),\qquad
+ S+\epsilon\le\psi_j(p)\quad\text{for all }j ,
+\end{equation}
+where $z,\epsilon$ are fixed, $\epsilon>0$, and each $\psi_j$ is
+continuous, invariant by translation and 1-Lipschitz in each
+individual developed mark for $N$. Thus for an operation that
+moves one mark with displacement norm at most the saving in
+tree cost, every extra inequality persists. To use this observation
+repeatedly we may track the length of the retained tree, which
+always bounds the minimum from above.
+
+\begin{lemma}\label{lem:selection}
+If \eqref{ord:viol} is feasible, take the least possible number $n$
+of labels. At this number minimize $S$ and break ties by maximizing
+the sum of squared Euclidean label distances from a fixed mark.
+The extrema exist and admit a positive representation. At this
+extremum no minimizing tree encounters any label except at its leaves.
+\end{lemma}
+\begin{proof}
+First we show how to compare the parts of a tree at a separating label.
+\paragraph{A split at a mark.}
+Suppose a minimizing tree splits at a mark \(p\) into two
+parts, each having at least one other mark. Include \(p\) in
+each group. The sorted union of their two restricted lists
+dominates the original list entrywise. At threshold \(s\),
+at least the class of \(p\) meets both groups, so the sum of
+the two class counts less two is at least the original count
+less one. The same domination holds if we restrict paths or
+intermediate labels to the separate pieces. Assign ranks of
+the sorted union back to their two groups, breaking ties
+arbitrarily. By monotonicity the sum of the smaller disk prices at
+the two restricted lists is at least $T_m(x)$ and at most $S$,
+contrary to \eqref{ord:viol}. These estimates also hold in a finite
+wedge of pieces, by the metric join construction.
+The argument applies at a separating marked joint of pieces,
+since a tree joining both sides must pass through the joint
+and its two portions pay for the two groups.
+
+\paragraph{A split at a free label.}
+At an unmarked separating label \(z\), choose a mark \(p\)
+minimizing \(B(z,p)\). For every other mark \(a\),
+\begin{equation}\label{ord:replace}
+       B(p,a)\le\max(B(p,z),B(z,a))=B(z,a).
+\end{equation}
+Group branches, keeping the branch of \(p\) with at least one
+other mark if possible, and leaving a nonempty opposite group.
+Keep those marks on the \(p\)-side. On the other side adjoin
+\(z\) with the name of \(p\). By \eqref{ord:replace} the list
+there dominates the restriction with \(p\) adjoined. Thus the
+same split contradiction applies. This covers three or more
+nonempty branches. The only remaining case has two branches,
+with \(p\) the sole mark of one. We may discard that branch and
+give \(z\) the name of \(p\) by \eqref{ord:replace}, preserving
+the requirements for the \emph{same} history. Its displacement
+has norm at most the removed length, as required for the extra inequalities.
+
+For a minimizing tree on a positive disk this last substitution
+preserves the cyclic order. Otherwise the two boundary intervals
+between \(p\) and \(z\) would each contain another mark.
+The path between two such marks in the other branch avoids
+the tree path \(pz\), contradicting alternation of their
+endpoints on a disk. This planar separation fact also holds
+when paths touch the boundary elsewhere. Disjoint compact
+paths have disjoint neighbourhoods, in which they can be
+approximated by simple arcs interior except at the specified
+ends, and a proper simple arc separates the two boundary
+intervals.
+
+\paragraph{Reduction of collapsed faces.}
+We verify that among instances of \eqref{ord:viol} with a
+minimum number \(n\) of labels there is a positive representation
+without changing the order.
+At each cut assign the names by their \emph{abstract labels}.
+Only a name on the actual cut vertex, or on an endpoint of
+a zero diagonal being contracted, counts as a name at the
+joint. Any other labelled mark belongs to its own side even
+if its intrinsic distance to the joint is zero. This convention
+avoids moving a name across other names on a retained boundary.
+In a wedge the networks on the two sides may be obtained by
+collapsing the opposite side to the joint. The sum of their
+lengths does not increase, since each step belongs to just one
+side, and every connecting path between sides meets the joint.
+If the joint must represent a discarded singleton, the replacement
+inequality still holds at zero distance. Strict decrease of
+the label count suffices here.
+ A zero boundary edge identifies its
+two consecutive ends and collapses its incident face by matching
+its other sides pointwise. Retaining the marked name, if present,
+decreases \(n\). A zero diagonal separates two smaller polygons
+whose endpoints of that diagonal are identified to the joint on
+each side. The quotient is their wedge, allowing a side to be
+just a segment. The names away from the joint on each side form
+one boundary interval. If only one side has marks away from the
+joint, keep it and transfer a possible marked name at the joint
+to its representative there. Otherwise apply the split estimates.
+If a singleton branch is discarded, replacing its mark at the
+joint preserves the cyclic order by the interval property. All
+retentions here strictly decrease \(n\), even if the discarded
+tree portion has zero cost.
+
+In the absence of zero edges, take a longest edge \(AC\) among
+all sides of flat faces. Its third vertex \(B'\) lies strictly
+between \(A,C\) in the development. If \(AC\) is a boundary
+edge, the pieces along \(AB'\) and \(B'C\) meet only at \(B'\)
+in the quotient, with the same interval property. If \(AC\)
+is internal, flip it to the other diagonal \(B'D'\).
+A positive opposite face is thereby subdivided without a change
+of metric. For a flat opposite face both \(B',D'\) lie strictly
+inside the interval \([0,l]\) of the old diagonal, by maximality
+of its length. At their respective coordinates \(b,d\), the
+two new intervals are \([0,\max(b,d)]\) and
+\([\min(b,d),l]\) glued along their intersection. This gives
+the original interval with its outer side parametrizations.
+The sum of the perimeters of flat triangles decreases strictly,
+by \(2(l-|b-d|)\) in the two-flat case. For fixed positions and
+order there are finitely many triangulations. The process
+therefore terminates, returning to zero-edge reduction when
+needed. These arguments preserve the development on retained
+labels and all intrinsic costs in every norm.
+
+\paragraph{Removing a fan.}
+We also need a bound on the positions of the free labels.
+Suppose a free label \(Q\) develops to an extreme point of the
+convex hull of all labels on a positive disk. Order its fan
+neighbours \(a_0,\ldots,a_k\) counterclockwise around \(Q\).
+The developed rays lie in a common open half-plane since the
+neighbours have images distinct from \(Q\). Each consecutive
+turn is strictly between \(0\) and \(\pi\), so their lifted
+angles increase in an interval of width less than \(\pi\).
+If three consecutive neighbours make a strict left turn, the
+quadrilateral they form with \(Q\) is convex, and one can flip
+the middle spoke preserving all distances. Repetition leaves
+a chain \(g=a_0\cdots a_k\) turning only right or straight.
+
+The fan retracts onto \(g\) without increasing \(N\)-length.
+To see this, write \(d_i=p_{a_{i+1}}-p_{a_i}\), choose supporting
+dual unit vectors \(\phi_i\) at \(d_i\), constant on straight
+runs, and let \(L_i\) be the chain length to \(a_i\). On the
+fan consider
+\[
+    H_i(P)=L_i+\phi_i\cdot(\operatorname{dev}(P)-p_{a_i}).
+\]
+These functions are \(1\)-Lipschitz. On the spoke \(Qa_i\),
+\(H_{i-1}\ge H_i\). They agree at \(a_i\), and at a right
+turn \(p_Q-p_{a_i}=\alpha d_{i-1}-\beta d_i\) for \(\alpha,\beta>0\), since
+\(Q\) lies to the left of both directed edges. Evaluation at
+\(Q\) gives the assertion by the support inequalities. The radial order
+makes the intermediate spokes nested separators. A path
+in the fan from \(a_0\) to \(a_k\) hits the intervening spokes
+in order, with repeated hits at \(Q\) allowed. At such points
+\(P_i\) with the two given endpoints \(P_0,P_k\), its length
+is at least
+\[
+      \sum_{i=0}^{k-1}(H_i(P_{i+1})-H_i(P_i))
+      =L_k+\sum_{i=1}^{k-1}(H_{i-1}-H_i)(P_i)\ge L_k.
+\]
+Thus \(g\) is shortest in the fan. Send \(P\) to arc parameter
+\(\min(d_N^{\rm fan}(a_0,P),L_k)\) on \(g\). The map fixes
+the chain and is nonexpanding on each step. Extend it by the
+identity off the fan. The remaining space has no larger
+network cost, and inclusion cannot decrease any retained
+bottleneck when paths and label chains are restricted to it.
+
+For precision the remaining space can be a \emph{chain of
+pieces}. Each side \(a_i a_{i+1}\) retains its subpolygon or
+a single segment. Their outer boundary arcs concatenate from
+\(a_0\) to \(a_k\) in the original boundary order with \(Q\)
+deleted. Cut this chain at a joint, discarding any side with no
+marks off the joint. If both sides have such marks, apply the
+split estimates, realizing either subchain as a wedge solely
+for its smaller-price estimate. The only surviving operation
+discards a singleton side and gives its name to the joint.
+The concatenation property preserves the order and persists
+on the shorter chain. At each cut, collapse the opposite side to the joint to get two connected competitors of total cost at most the retained network bound. Auxiliary joins serve only to compare smaller prices and introduce no labels in the final retained piece. Repeat until one piece remains. It uses
+at most \(n-1\) of the original labels and still satisfies
+\eqref{ord:viol}. This contradicts minimality. In particular
+all label images of a minimum-label instance are in the
+convex hull of the marked images.
+
+Anchor the chosen mark at zero. All marked images have Euclidean
+radius at most $z$, hence the same holds for all labels.
+Take the compact union of the feasible sets on all combinatorial
+disks at this label count with radii at most $2z$ and nonnegative areas.
+The preceding arguments and continuity give the asserted extrema,
+with a positive representative and slack radius constraints. In that
+representative an encounter with a label inside a minimum would
+give either a split or the removal of a positive branch with transfer
+of its sole mark, contradicting minimality of $S$.
+\end{proof}

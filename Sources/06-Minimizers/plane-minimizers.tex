@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,fancyhdr,xcolor,microtype}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=24mm,headheight=23pt,headsep=15pt]{geometry}
+\definecolor{navy}{HTML}{172F45}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{quiet}{HTML}{455C70}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={},
+pdftitle={Multiplicity and flexibility of octagonal Steiner minima with prescribed spanning lengths}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{teal}PLANE MINIMIZERS}
+\rhead{\sffamily\footnotesize\color{quiet}OCTAGONAL STEINER PRICES}
+\cfoot{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{quiet}\leaders\hrule height \headrulewidth\hfill}}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\newcommand{\BM}{M_{\mathrm{lin}}}
+\newcommand{\ds}{\mathcal D}
+
+\newcommand{\restart}[3]{
+  \clearpage
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}
+  \renewcommand{\theHsection}{#1.\arabic{section}}
+  \renewcommand{\theHsubsection}{#1.\arabic{section}.\arabic{subsection}}
+  \renewcommand{\theHequation}{#1.\arabic{equation}}
+  \renewcommand{\theHtheorem}{#1.\arabic{theorem}}
+  \lhead{\sffamily\footnotesize\color{teal}PART #1 \enspace #3}
+  \pdfbookmark[0]{Part #1. #2}{part#1}
+  \noindent{\color{teal}\sffamily\small PART #1}\par
+  \vspace{4pt}
+  \noindent{\color{navy}\LARGE\bfseries #2\par}
+}
+\input{byline}
+\begin{document}
+\input{pm-intro}
+\restart{I}{Minima at the disk price}{THE DISK PRICE}
+\input{pm-equal}
+\restart{II}{Minima at a strict price gap}{THE STRICT GAP}
+\input{pm-gap}
+\restart{III}{Splitting and flexibility}{SPLITTING AND FLEXIBILITY}
+\input{pm-split}
+\input{pm-deformation}
+\input{pm-record}

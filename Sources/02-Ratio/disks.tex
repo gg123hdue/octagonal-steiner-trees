@@ -1,0 +1,317 @@
+\section{Marked disks and comparisons}\label{ord:sec}
+
+A disk is an abstract triangulated polygon with every vertex on
+its boundary. Its vertices, called labels, are placed at points
+\(p_i\) of the oriented plane. The development is affine on each
+face, with nonnegative signed areas in the given orientation.
+Different parts may overlap in the development. On a
+\emph{positive} disk every face has positive area. A segment and
+a point are allowed as limiting types. A subset of the labels
+carries distinct marks. We denote their set by \(A\), its
+size by \(m\) and the number of all labels by \(n\).
+Call an unmarked label free.
+For any norm \(G\), charge a step in one closed face the
+\(G\)-norm of its developed displacement. Take the infimum over
+finite paths of steps to define \(d_G\), identifying points at
+distance zero. Write \(S_X(A)\) for the least intrinsic \(N\)-length
+of a finite tree through the marks on disk \(X\). All networks
+below have free Steiner points. For labels define
+\[
+ b_G(i,j)=
+ \min_{i=i_0,\ldots,i_s=j}\max_{1\le l\le s}d_G(i_{l-1},i_l),
+ \qquad b_G(i,i)=0.
+\]
+The chains may use \emph{all} labels. Restrictions of this matrix
+will always be taken after computing it.
+
+Call a nonnegative symmetric matrix \(B\) with zero diagonal
+an ultrametric if \(B_{ij}\le\max(B_{ik},B_{kj})\). We allow
+off-diagonal zeros. Let \(\Lambda(B)\) be the increasing list,
+with multiplicities, of the weights of a minimum spanning tree.
+At threshold \(s\ge0\) the number of entries strictly greater than
+\(s\) equals the number of \(B\le s\) classes less one. This
+follows by merging components in increasing edge order and proves
+monotonicity of \(\Lambda\) under entrywise domination.
+The matrix \(b_G\) is the greatest ultrametric below the
+distance matrix, by concatenating chains and applying the
+ultrametric inequality along each chain.
+
+
+For \(B=b_G\) and \(A\ne\varnothing\) define
+\[
+ M_G(X,A)=\sum\Lambda(B|_A)
+   =\int_0^\infty(k_A(t)-1)\,dt ,
+ \qquad
+ k_A(t)=\#\{\text{classes of }B|_A\le t\}.
+\]
+Take zero for the empty marking. When all labels are marked,
+\(M_G\) equals their ordinary intrinsic MST length,
+since threshold connectivity is unchanged in passing
+from \(d_G\) to \(b_G\). A strict increase in one entry
+of a marked ultrametric with none decreasing strictly
+increases the sum, by proper refinement over a nonempty
+interval of thresholds. Marking a new label distinct
+in the metric quotient from all the marks also strictly
+increases this sum when at least one mark was present.
+Unmarking a duplicate at distance zero leaves it unchanged.
+
+If \(A=A_1\cup A_2\), \(A_1\cap A_2=\{p\}\), then
+\(k_A\le k_{A_1}+k_{A_2}-1\). Thus
+\begin{equation}\label{ds:split}
+         M_G(X,A)\le M_G(X,A_1)+M_G(X,A_2).
+\end{equation}
+At equality the partitions combine simply by identifying
+the two classes of \(p\). Any further identification
+would persist on a right interval. Equivalently
+\begin{equation}\label{eq:split}
+ B(a,b)=\max\{B(a,p),B(p,b)\}
+             \qquad(a\in A_1,\ b\in A_2).
+\end{equation}
+
+\subsection{Compactness, cutting and deletion}
+In the abstract disk the development is a local oriented
+Euclidean chart at every interior point of a positive
+diagram. This follows face by face, since the two faces
+of each diagonal lie on opposite sides locally, and there
+are no interior vertices. A nonvertex boundary point has
+a half-plane chart. A vertex has a fan of Euclidean
+sectors in lifted angular coordinates, possibly of total
+width exceeding \(2\pi\).
+
+On a fixed combinatorial disk a path can skip from its first
+entry into a face to its last exit from that face at no extra
+cost. Thus finitely many face itineraries with compact sets of
+crossing parameters suffice for shortest paths. This applies to
+degenerate faces as well. The metric quotient is compact and
+distinct points in a positive disk have positive distance.
+Moving each label by at most \(\epsilon\) in the norm used moves
+all corresponding barycentric points by at most \(\epsilon\).
+On a path of at most \(f\) steps this changes cost by at most
+\(2f\epsilon\), where \(f\) is the number of faces. Comparison
+in both directions gives uniform continuity of distances.
+Bottlenecks are continuous by finiteness. Pruning unmarked
+leaves and suppressing free degree-two vertices leaves at most
+\(m-2\) free vertices for \(m\ge2\). Compact minimization on
+finitely many trees, allowing zero edges, proves attainment and
+continuity of \(S_X(A)\). The plane version uses the ball about
+a terminal given by any finite competitor length. For any
+minimum, drawing shortest paths and contracting zero lengths
+gives an embedded reduced tree in the metric quotient. Indeed
+identifying two different points on a positive tree path makes
+a circuit, from which a positive open subedge avoiding all
+terminals and junctions can be removed while retaining
+connectivity. Subdivide first at the points being identified.
+Hereafter a minimum is always taken in this reduced sense,
+after suppressing unneeded subdivisions and contracting zero
+lengths, unless a contraction is being studied.
+
+
+\paragraph{Cutting at a label.}
+A space consisting of two pieces joined at a single label
+has the original distances and bottlenecks on either
+piece. Retract every excursion to the joint, including
+intermediate labels in a bottleneck chain. More generally
+deletion of unused faces or labels cannot decrease retained
+distances or bottlenecks. If both pieces carry marks
+away from the joint, give the joint a mark if necessary.
+The sum of the two resulting comparison costs dominates
+the original one by \eqref{ds:split}. The portions of a
+network needed to connect the groups to the joint have
+total cost at most the original one, since every passage
+from one piece to the other goes through the joint.
+These assertions iterate on a tree of pieces. If a mark
+is itself identified with the joint in the quotient it
+can be represented there.
+
+\paragraph{Reduction of collapsed faces.}
+A zero boundary edge identifies its two consecutive ends
+and collapses its incident face by matching the other two
+sides pointwise. A zero diagonal separates two smaller
+polygons. Identify the ends of the zero side in each.
+The resulting pieces, possibly segments, meet just at
+this joint. The labels away from the cut on either side
+form one boundary interval. Keep the marked name at an
+identification if present, identifying any duplicates
+for the cost estimate.
+
+In the absence of zero edges, take a longest edge \(AC\) among
+all sides of flat faces. Its third vertex \(B'\) lies strictly
+between \(A,C\) in the development. If \(AC\) is a boundary
+edge, the pieces along \(AB'\) and \(B'C\) meet only at \(B'\)
+in the quotient, with the same interval property. If \(AC\)
+is internal, flip it to the other diagonal \(B'D'\).
+A positive opposite face is thereby subdivided without a change
+of metric. For a flat opposite face both \(B',D'\) lie strictly
+inside the interval \([0,l]\) of the old diagonal, by maximality
+of its length. At their respective coordinates \(b,d\), the
+two new intervals are \([0,\max(b,d)]\) and
+\([\min(b,d),l]\) glued along their intersection. This gives
+the original interval with its outer side parametrizations.
+The sum of the perimeters of flat triangles decreases strictly,
+by \(2(l-|b-d|)\) in the two-flat case. For fixed positions and
+order there are finitely many triangulations. The process
+therefore terminates, returning to zero-edge reduction when
+needed. These arguments preserve the development on retained
+labels and all intrinsic costs in every norm.
+
+\paragraph{Removing a fan.}
+We also need a bound on the positions of the free labels.
+Suppose a free label \(Q\) develops to an extreme point of the
+convex hull of all labels on a positive disk. Order its fan
+neighbours \(a_0,\ldots,a_k\) counterclockwise around \(Q\).
+The developed rays lie in a common open half-plane since the
+neighbours have images distinct from \(Q\). Each consecutive
+turn is strictly between \(0\) and \(\pi\), so their lifted
+angles increase in an interval of width less than \(\pi\).
+If three consecutive neighbours make a strict left turn, the
+quadrilateral they form with \(Q\) is convex, and one can flip
+the middle spoke preserving all distances. Repetition leaves
+a chain \(g=a_0\cdots a_k\) turning only right or straight.
+
+The fan retracts onto \(g\) without increasing \(N\)-length.
+To see this, write \(d_i=p_{a_{i+1}}-p_{a_i}\), choose supporting
+dual unit vectors \(\phi_i\) at \(d_i\), constant on straight
+runs, and let \(L_i\) be the chain length to \(a_i\). On the
+fan consider
+\[
+    H_i(P)=L_i+\phi_i\cdot(\operatorname{dev}(P)-p_{a_i}).
+\]
+These functions are \(1\)-Lipschitz. On the spoke \(Qa_i\),
+\(H_{i-1}\ge H_i\). They agree at \(a_i\), and at a right
+turn \(p_Q-p_{a_i}=v d_{i-1}-w d_i\) for \(v,w>0\), since
+\(Q\) lies to the left of both directed edges. Evaluation at
+\(Q\) gives the assertion by the support inequalities. The radial order
+makes the intermediate spokes nested separators. A path
+in the fan from \(a_0\) to \(a_k\) hits the intervening spokes
+in order, with repeated hits at \(Q\) allowed. At such points
+\(P_i\) with the two given endpoints \(P_0,P_k\), its length
+is at least
+\[
+      \sum_{i=0}^{k-1}(H_i(P_{i+1})-H_i(P_i))
+      =L_k+\sum_{i=1}^{k-1}(H_{i-1}-H_i)(P_i)\ge L_k.
+\]
+Thus \(g\) is shortest in the fan. Send \(P\) to arc parameter
+\(\min(d_N^{\rm fan}(a_0,P),L_k)\) on \(g\). The map fixes
+the chain and is nonexpanding on each step. Extend it by the
+identity off the fan. The remaining space has no larger
+network cost, and inclusion cannot decrease any retained
+bottleneck when paths and label chains are restricted to it.
+
+
+The retained space is a chain of subpolygons or segments
+along the chain edges. They meet at labels, and the
+outer boundary arcs concatenate in the old order with
+\(Q\) deleted. The cuts above give smaller single pieces
+whenever needed. In particular every retained piece uses
+fewer labels. All geometric reductions of a collapsed
+disk give a tree of positive polygons and segments glued
+at labels, retaining the development and all intrinsic
+costs in the quotient. This follows by induction, since
+every cut or contraction reduces the number of labels
+on each piece, with the flat-face perimeter argument
+between reductions.
+
+\subsection{Lifting an actual plane embedding}
+
+\begin{lemma}[Lift]\label{ord:lift}
+A straight plane tree on distinct terminal leaves that meets
+no terminal at any other point lifts to a positive disk.
+The disk network costs no more, and its marked bottlenecks
+dominate the plane bottlenecks entrywise.
+\end{lemma}
+\begin{proof}
+Enclose the drawing in a triangle with corners farther than
+twice the \(N\)-diameter of the terminals from every terminal.
+Triangulate its interior using just the terminals as additional
+vertices, inserting them successively and splitting both faces
+if an insertion falls on an edge. The open tree away from its
+leaves encounters no triangulation vertex. Start at a nonleaf
+point with a face containing it, taking both incident faces if
+necessary. Follow the abstract tree away from that point.
+When crossing an edge take its already attached opposite face,
+or attach the needed triangle along the boundary edge using a
+fresh copy of its third vertex. Each such attachment keeps a
+triangulated polygon with all vertices on its boundary. Use
+the same two faces at a junction on an edge, and follow an
+edge itself on intervals lying along it. There is no consistency
+condition around cycles since the abstract tree has unique
+paths from its root. Only finitely many segment and face
+incidences occur. Mark each leaf at its endpoint copy.
+
+Send terminal copies to the underlying terminals and all
+outer-corner copies to one fixed terminal. This map on labels
+is nonexpanding from the intrinsic metric to the plane terminal
+metric by the developed displacement bound and the choice of
+corners. Applying the map to every chain proves the bottleneck
+comparison. The lifted drawing gives the length bound.
+
+\end{proof}
+
+Thus a violation in the plane produces one on a disk.
+First choose a plane violation with fewest terminals.
+A minimum cannot pass through an internal terminal.
+Splitting there gives two smaller sets whose spanning
+costs add to at least the original one by connectivity.
+A smaller violation would follow. Draw a minimum with
+straight edges and use Lemma~\ref{ord:lift}. We will
+therefore prove, including for markings with auxiliary
+labels,
+\begin{equation}\label{eq:all-disks}
+                      S_X(A)\ge\alpha M_N(X,A).
+\end{equation}
+
+\subsection{Lifting a triangle at a boundary vertex}
+\begin{lemma}\label{eq:radial}
+Suppose the lifted straight segments \(ZX,ZY\) have no
+labels in their open parts and bound an actual sector of
+width strictly between zero and \(\pi\) at \(Z\).
+At a vertex take the specified angular interval in the
+lifted fan. Then either the full developed triangle lifts
+with the given sides, or a homothetic copy at some
+fraction \(0<t<1\) lifts with a label in the open base.
+In particular if \(X,Y\) are labels and the sides from
+\(Z\) have lengths \(p,h\), then
+\[
+                  b_N(X,Y)\le\max\{p,h,N(X-Y)\}.
+\]
+If \(N(X-Y)<\max(p,h)\), then \(b_N(X,Y)<\max(p,h)\).
+Here \(X-Y\) denotes the developed displacement.
+\end{lemma}
+\begin{proof}
+The sector gives a small lifted triangle. Dilate it about
+\(Z\) using the given sides. On any lifted convex triangle
+distances agree with the developed norm, by subdivision of
+straight segments in the charts and the lower bound by
+displacement. Its interior lies in the disk interior by invariance
+of domain, since the map is injective on an open triangle.
+Two extensions agree on overlap by local uniqueness on
+the connected interior and then by continuity. The
+nested isometries extend to the closed triangle at the
+supremal fraction by compactness.
+
+If the supremum is less than one, both endpoints of the
+new base are nonlabels. Suppose the open base has no
+label. An open boundary edge touching it must coincide
+with its line, since the lifted base is straight on both
+sides of the touching point. It would continue to both
+ends in the absence of a label. A radial side would then
+meet that boundary transversally at a nonlabel in its
+open part, which is impossible. The open base is therefore
+interior. Each endpoint is either interior or on a
+straight boundary edge containing the radial side. In
+the latter case the boundary half-plane contains the
+required extension on the triangle side. Subdivide the compact base into finitely many closed
+segments, each in one inverse chart, with adjacent charts
+overlapping at the subdivision points. Choose a small
+connected overlap at each such point extending across
+the base. The inverses coincide there by continuation
+from the old triangle. The endpoint charts extend along
+the radial sides as just described. A sufficiently thin
+trapezoid beyond the base now lifts by these charts,
+using transverse seams inside the chosen overlaps. This contradicts maximality.
+
+For an obstructing label walk from either endpoint down
+its radial side and along the base. Each cost is at most
+\((1-t)\max(p,h)+tN(X-Y)\). The chain through that label
+gives both bounds. With a full lift use the base itself.
+\end{proof}

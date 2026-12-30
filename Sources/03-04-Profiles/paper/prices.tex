@@ -1,0 +1,269 @@
+\section{The formulas and their certificates}\label{sec:prices}
+
+Write $\mathcal O$ for the closed cone of nonnegative nondecreasing lists of
+the indicated dimension. Put $x_0=0$ and $\Delta_j=x_j-x_{j-1}$.
+Use row notation $f x$ for evaluation, occasionally omitting the argument.
+A linear form is nonnegative on $\mathcal O$ exactly when all its suffix
+sums are nonnegative, since these are its coefficients on the $\Delta_j$.
+For $m=2,\ldots,7$ take $P_m$ to be the minimum of the coefficient
+rows with prefix $m$ in \texttt{prices.low}. There are respectively
+$1,1,2,6,14,28$ rows. In particular
+\[
+ P_2=x_1,\quad P_3=u x_1+x_2,\quad
+ P_4=\min\{(1+u)x_1/2+u x_2,\ (10-r)x_1/14+(6+5r)x_2/14\}+x_3 .
+\]
+Set $P_8=L$ in the notation to follow.
+
+Number the linear forms \(f_j\) in \texttt{rowsd5.dat} from 0 to 97.
+Each row has seven entries before any optional slash, with \(a:b:d\) denoting \((a+br)/d\).
+All rows for $2\le m\le8$ are printed in Appendix~\ref{pr:tables}. All coefficients are positive.
+The lower envelope and its closed cells are
+\[
+ L(x)=\min_j f_jx,\qquad C_j=\{x\in\mathcal O:f_jx=L(x)\}.
+\]
+For the three indices \(i\in \mathcal I=\{40,41,43\}\) introduce two more
+forms in each case.  In the following table \(x_{S_i}\) denotes
+a five-entry vector in the \emph{displayed} order.
+\[
+\begin{array}{c|c}
+ i&S_i\\ \hline
+40&(1,2,3,4,6)\\
+41&(1,2,5,6,3)\\
+43&(1,4,5,6,2)
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+h&28c_h&B_h\\ \hline
+0&2+3r&(4-7r,r-2,r,-5r,4-r)\\
+7&12-4r&(4-6r,10r-16,10r-16,0,20-16r)
+\end{array}
+\]
+The entries of \(14f_i\) in slots \(S_i\) are
+\((-15+19r,3+6r,13-2r,10r-2,7r)\), and the two other entries
+are 14.  Set
+\begin{align*}
+ g_i^h x&=f_i x+c_h x_6+B_hx_{S_i}/28,\\
+ W_i(x)&=\min\big(\{f_jx:j\ne i\}\cup\{g_i^0x,g_i^7x\}\big),\\
+ P(x)&=\max\{L(x),W_{40}(x),W_{41}(x),W_{43}(x)\}.
+\end{align*}
+A useful property is that \(W_i>L\) requires that \(i\) be the
+unique base minimizer.  We will only use \(P\) as a plane upper bound.
+
+Set
+\[
+ c=\frac{8-5r}{7},\quad d=\frac{3-r}{7},\quad
+ e=\frac{4r-5}{7},\qquad t_3=\frac{13r-18}{28}.
+\]
+Introduce the additional terms
+\[
+\begin{split}
+ H_{40}&=\max(f_{40}+c\Delta_4,\ g_{40}^7-e\Delta_4-d\Delta_5),\\
+ H_{41}&=f_{41}+t_3\Delta_3,\\
+ H_{43}&=\max(f_{43}+c\Delta_6,\ g_{43}^7-e\Delta_6).
+\end{split}
+\]
+Here the subscripts on these three $H$'s are row identifiers.
+Later an ultrametric $H$ will have two site indices, with $H_{a,b}$ for
+its entries when there could be ambiguity. Write $\mathcal B$ for the
+96 single rows, the 95 ordinary $f_j$ with $j\notin \mathcal I$ and $H_{41}$.
+The plane formula is
+\begin{equation}\label{eq:Q}
+ \begin{split}
+ \BM&=\min\mathcal B,\qquad
+ Q=\min\big(\{\BM,H_{40},H_{43},\max(f_{43},g_{43}^0)\}
+               \cup\{\max(f_i,g_i^7):i\in \mathcal I\}\big).
+ \end{split}
+\end{equation}
+All linear constituents have strictly positive coefficients. Thus all
+$P_m$ and $Q$ increase strictly when at least one coordinate increases
+and none decreases. Also $Q\ge L$ since $H_i\ge f_i$.
+
+\begin{lemma}[Comparisons]\label{sm:split}
+If $m=3,\ldots,8$, every sum of two smaller $P$ prices on a partition of
+the $m-1$ ranks into two nonempty sublists is at least $P_m$, and at
+$m=8$ it is at least $\BM$. Also $P_m(0,y)=P_{m-1}(y)$ and
+$Q(0,y)=L(0,y)$. On $\mathcal O$,
+\begin{equation}\label{eq:alt}
+ Q=\max\big(\{L\}\cup\{\min(W_i,H_i):i\in \mathcal I\}\big)\ \le P .
+\end{equation}
+If $Q>L$, exactly one index minimizes the base rows. This index $i$
+is exceptional and $Q=\min(W_i,H_i)$. If $Q<\BM$ then exactly
+one base row is at most $Q$, and it is exceptional.
+\end{lemma}
+\begin{proof}
+For the split statement, add all pairs of coefficient rows on
+complementary sublists, taking unordered splits. Check these rows in
+suffix coordinates against $P_m$ or at eight against $\mathcal B$.
+The verification in \texttt{split.py} is as follows.
+\[
+\begin{array}{c|rrrrrr}
+m &3&4&5&6&7&8\\\hline
+\text{entries}&1&3&11&50&214&910\\
+\text{different vectors}&1&2&8&35&142&569\\
+\text{not above a target componentwise}&0&0&0&0&0&48\\
+\text{minimal among those remaining}&0&0&0&0&0&22
+\end{array}
+\]
+Each of the last 22 dominates a convex average of at most five singles,
+specified in \texttt{split.json}. The same check after dropping the first
+coefficient of each $P_m$ row requires $0,0,0,3,1,18$ averages respectively
+in the six orders. Every target $P_{m-1}$ row occurs as a tail, in
+an ordinary row for $m=8$. This proves the zero-entry assertions.
+
+For $i=40,41$ the extra pair $\max(f_i,g_i^0)$ dominates $\BM$.
+To check this, a convex average $(1-t)f_i+t g_i^0$ dominates
+the indicated average of ordinary rows and $H_{41}$ in suffixes.
+\[
+\setlength\arraycolsep{4pt}
+\begin{array}{c|c|l}
+i&t&\text{lower average}\\\hline
+40&(32-22r)/7 & ((14r-7)f_{37}+(38-6r)f_{28}+(18-8r)f_{12})/49\\
+41&(864-610r)/41&
+ ((47r-62)H_{41}+(36-22r)f_{47}+(32-15r)f_{31}+(35-10r)f_{37})/41
+\end{array}
+\]
+For every pair of distinct exceptional rows there is a further useful comparison.
+For each pair below, \(\theta f_i+(1-\theta)f_j\ge M\) on
+\(\mathcal O\) and \(M\) is a convex combination of ordinary rows.
+These inequalities follow by the suffix-sum test.
+\[
+\begin{array}{c|c|l}
+(i,j)&\theta&M\\ \hline
+(40,41)&(3r-4)/4&((34-23r)f_{12}+(26r-36)f_{13}+(16-3r)f_{47})/14\\
+(40,43)&(44-31r)/4&((34-23r)f_{12}+(29r-38)f_{14}+(32-6r)f_{49})/28\\
+(41,43)&1/9& f_{42}
+\end{array}
+\]
+
+It follows that two exceptional rows cannot both be smaller than every ordinary row.
+If there is an ordinary base minimizer, $Q=L$ and all $W_i\le L$.
+Otherwise the unique exceptional minimizer $f_i$ is at most all the other
+rows, and an ordinary row is at most each of the other exceptional ones.
+All terms from other indices in \eqref{eq:Q} are therefore no smaller than
+the least ordinary row. Including the two redundant pairs just considered,
+we get $Q=\max(f_i,\min(W_i,H_i))$. This proves all assertions.
+\end{proof}
+
+\subsection{Plane constructions}
+\paragraph{One drawing.}
+An arc record \((a,b,d,l)\) specifies an edge from abstract vertex
+\(a\) to \(b\) with displacement \((lx)v_d\).  Verify that the
+records form a tree containing terminals \(0,\ldots,7\), that every
+\(lx\) is nonnegative on the stated domain, and that the sum of
+the rows \(l\) is the stated price row.  Set terminal 0 at the
+origin.  Tree traversal gives the position \(p_b\) of each vertex
+as a linear function of \(x\).  Coincident junctions and crossings
+are harmless for an upper bound.
+
+There is a second tree, on the terminals alone, with edges ordered
+\(e_1,\ldots,e_7\).  Let \(h(a,b)\) be the last index on the
+path from \(a\) to \(b\), meaning the largest edge index there.
+For \(e_k=ab\), \(a<b\), verify the eight inequalities
+\[
+                    h_d\cdot(p_b-p_a)\le x_k .
+\]
+For each pair \(a<b\), verify one inequality
+\begin{equation}\label{up8:low}
+   ((1-\theta)h_d+\theta h_{d+1})\cdot(p_b-p_a)
+                                  \ge x_{h(a,b)},\qquad 0\le\theta\le1 .
+\end{equation}
+Consequently the tree edges have the listed lengths.  No pair
+is shorter than the longest edge on its tree path.  This is the
+cycle criterion for an MST, including when lengths tie.
+
+For a base drawing indexed by \(i\in \mathcal I\) leave out just the pair
+\((1,3)\) in \eqref{up8:low}.  The check gives \(h(1,3)=6\) and
+its positions satisfy
+\begin{equation}\label{up8:chord}
+ g_i^d x=f_i x+c_d\bigl(x_6-h_d\cdot(p_3-p_1)\bigr),
+ \qquad d\in\{0,7\}.
+\end{equation}
+As \(c_d>0\), the missing comparison holds whenever one of the
+two replacements costs at most \(f_i x\).
+
+\paragraph{Checking inequalities.}
+Each domain is given by \(x\in\mathcal O,\ Hx\ge0\).  To verify
+\(tx\ge0\) the file supplies a sparse \(\lambda\ge0\) for which
+every suffix sum of \(t-\lambda H\) is nonnegative.  Indeed these
+sums are its coefficients on the nonnegative variables
+\(\Delta_j=x_j-x_{j-1}\), with \(x_0=0\).  A missing multiplier
+list means the zero vector.  A certificate with one additional
+nonnegative variable checks its coefficient separately.  Everything
+uses rational arithmetic in \(1,r\), with signs determined by
+integer squares when the two terms have opposite signs.
+
+\paragraph{Base cells.}
+The base domains are \(C_j\), with the following two subdivisions.
+On \(C_{50}\) set
+\[
+ A=x_3-rx_2+(2-r)x_1,\qquad B=(3-3u)x_1-qx_2.
+\]
+Use three charts, on \(A\ge0\), on \(A\le0\le B\), and on
+\(A\le0,\ B\le0\).  On \(C_{58}\) use both signs of \(rx_1-x_2\).
+All these charts are closed.  Every base drawing, including one
+formed by joining smaller trees, is given explicitly as a single
+tree.  No extension of a local drawing beyond its verified domain
+is used.
+
+By the comparisons just proved, any tie at the base minimum can use an ordinary drawing.
+For a unique exceptional minimizer with \(W_i\le f_i x\), one
+replacement must cost at most \(f_i x\) and \eqref{up8:chord}
+applies.  It remains to handle \(f_i x<W_i(x)\).
+
+\paragraph{Correction domains.}
+Within the computation for \(i\), put \(a_j=f_j\) for \(j<98\)
+and \(a_{98}=g_i^0,\ a_{99}=g_i^7\).  Use the following sets.
+\[
+\begin{array}{c|l}
+i&J_i\\\hline
+40&10,11,12,13,28,37,48,57,67,68,72,84,85,99\\
+41&12,31,37,42,47,51,69,73,99\\
+43&14,17,30,31,37,42,44,45,46,49,50,51,60,62,68,69,71,73,84,85,98,99
+\end{array}
+\]
+For each omitted \(k\ne i\), check the implication
+\begin{equation}\label{up8:lift}
+ x\in\mathcal O,\ s\ge0,\quad
+ (a_j-f_i)x-s\ge0\ (j\in J_i)
+ \quad\Longrightarrow\quad (a_k-f_i)x-s\ge0
+\end{equation}
+by the same nonnegative combinations.  There are \(85+90+77=252\)
+such implications.  For \(f_i x<W_i(x)\), take
+\(s=\min_{j\in J_i}a_jx-f_i x>0\).  It follows that
+\(\min_{j\in J_i}a_jx=W_i(x)\).  For each \(j\in J_i\) we have
+an exact drawing with price \(a_j x\) on the entire cone
+\begin{equation}\label{up8:corrected}
+         x\in\mathcal O,\qquad f_i x\le a_jx,\qquad
+                   a_j x\le a_kx\quad(k\in J_i).
+\end{equation}
+Thus a minimizing \(j\) supplies the required drawing.  The use of
+closed inequalities covers lower-dimensional intersections directly.
+
+
+Finally there are five more drawings. For an arm $g$ of $H_i$, counting
+$H_{41}$ once, require $g$ to be at least the other arm if present
+and at least $f_i$, and require $g\le a_j$ for all $0\le j\le99$,
+$j\ne i$. The drawing in \texttt{switch.json} has price $g$ there and
+satisfies all pairs. Thus in the case $W_i>f_i=L$ use the cheaper of
+$W_i$ and $H_i$. The 101 base, 45 correction and five final drawings
+in \texttt{source/} are checked by \texttt{check\_upper.py} and
+\texttt{check\_switch.py}. They prove $\mathcal F_8\le Q$ on positive
+lists. Starting with leading zeros, contract each zero class of the
+named terminal tree. All points in it coincide and points in different
+classes are distinct when the corresponding remaining length is positive.
+This gives the upper bounds $\mathcal F_m\le P_m$ at lower orders.
+
+\paragraph{Why the five final drawings matter.}
+The upper bound $P$ obtained before those drawings can be strict.
+For example the following comparisons are by direct substitution,
+using row 40 in the first two lines and row 41 in the last.
+\[
+\begin{array}{c|ccc}
+ x &L&Q&P\\ \hline
+ (2,5,6,6,7,9,9)&(275+179r)/14&(275+179r)/14&25+9r\\
+ (9,18,22,22,25,36,36)&(145+101r)/2&(1271+526r)/14&(464+79r)/4\\
+ (35,97,100,101,126,133,134)&(4428+3025r)/14&(8802+6089r)/28&(1871+436r)/4
+\end{array}
+\]
+In particular a correction can remove the entire apparent gap,
+or leave a strictly smaller positive gap even for distinct lengths.

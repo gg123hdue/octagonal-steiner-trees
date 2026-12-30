@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,tikz,fancyhdr,xcolor,microtype}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=24mm,headheight=19pt,headsep=13pt]{geometry}
+\definecolor{deep}{HTML}{182D43}
+\definecolor{navy}{HTML}{182D43}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{quiet}{HTML}{465A6B}
+\definecolor{copper}{HTML}{A94322}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={},
+pdftitle={Two lists and a missing separation in the regular octagonal norm}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\BM}{M_{\mathrm{lin}}}
+\newcommand{\ds}{\mathcal D}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{.9pt}
+\setlength\emergencystretch{1em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{teal}TWO LISTS AND A MISSING SEPARATION}
+\rhead{\sffamily\footnotesize\color{quiet}OCTAGONAL GEOMETRY}
+\cfoot{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{quiet}\leaders\hrule height \headrulewidth\hfill}}
+\raggedbottom
+\input{byline}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{deep}\LARGE\bfseries Two lists and a missing separation\\[2pt]in the regular octagonal norm\par}
+\vspace{6pt}
+{\color{quiet}\large Exact trade-offs for eight terminals\par}
+\bylineBlock
+\end{center}
+\begin{abstract}
+For trees in a marked disk we impose two lists of lower bounds
+on the same hierarchy. One governs the intrinsic bottlenecks, the
+other the distances of the developed marks. With eight terminals
+we obtain a piecewise linear formula in both lists. Only the last
+three entries of the second list can affect the answer, and each
+does. The minimum convex cover of the epigraph has size 111.
+A fixed length budget gives a related question. How much must
+a projected pair fall short of its prescribed separation?
+The absolute and relative losses have at most four and five affine intervals respectively. Each admits at most one interior jump. We determine the possible durations when all pieces occur, and give inverse criteria for the full absolute curve parameters. To recover a list from the absolute parameters one of the three cases needs exactly four affine rules. Each of the others needs one. The number of minimizing records below the plane price is at most four. Strictly increasing inputs attain that bound. Even when the saving in length tends to zero, a relative
+shortfall arbitrarily close to $(211-113\sqrt2)/246$ may be
+unavoidable. We show this is sharp. The geometric input is the
+chord triangle in the companion paper, which uses a finite
+computer-assisted enumeration.
+\end{abstract}
+\input{two}
+\input{duality}
+\input{minimal}
+\input{budget}
+\input{discontinuity}
+\input{opt}
+\input{limits}
+\input{shapes}
+\input{checks}
+\end{document}

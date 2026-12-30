@@ -1,0 +1,207 @@
+\section{Rectangular arrays and a growth certificate}\label{grid:sec}
+
+We work in the \((x,z)\)-coordinates of \eqref{eq:str:shear}.
+A triple \((a,d,e)\) denotes a block in those coordinates,
+with \(+\) and \(-\) standing for \(e=1,-1\).
+Take integers \(n,k\ge2\). Place \(n\) columns of \(k\) blocks
+\[
+       C_{ij}=(4i+2j,6i,+),
+       \qquad 0\le i<n,\quad 0\le j<k .
+\]
+The words row and column for the array refer to its indices
+\(j\) and \(i\). For every \(0\le j<k-1\) add one end block
+\[
+ E_j=
+ \begin{cases}
+   (2j-2,-4,-)& j\text{ even},\\
+   (4(n-1)+2j+4,6(n-1)+4,-)& j\text{ odd}.
+ \end{cases}
+\]
+Write \(P_{n,k}\) for the union of these sites.
+
+\paragraph{A graph associated with marks.}
+Mark any subset \(A\) of the array vertices \((i,j)\), subject
+to the following requirements. The first and last rows are
+unmarked, and two horizontally or vertically adjacent vertices
+cannot both be marked. On the \(nk\) vertices form the graph
+\(T(A)\) by two rules.
+\begin{enumerate}
+\item Join horizontal neighbours if both are unmarked.
+\item Between rows \(j\) and \(j+1\), join vertical neighbours
+      if either is marked. Also include the edge at column zero
+      for even \(j\), or at column \(n-1\) for odd \(j\).
+      An edge specified twice is included once.
+\end{enumerate}
+
+\begin{theorem}\label{grid:exact}
+The set \(P_{n,k}\) has \(5(n+1)k-4\) sites and attains
+the ratio at unit scale. Its exact number \(R_{n,k}\) of
+shortest networks is the number of permitted markings for
+which \(T(A)\) is a tree. The corresponding decomposition
+changes precisely the marked array blocks to negative signs.
+\end{theorem}
+
+\begin{proof}
+In the initial arrangement the positive right tip of
+\(C_{ij}\) coincides with the positive left tip of
+\(C_{i+1,j}\) for \(i<n-1\). The end block \(E_j\)
+meets exactly the two outer tips of the corresponding pair
+of rows at its end. There are no other shared sites between
+blocks, by \eqref{eq:str:shear}. The incidence tree is
+obtained from the \(k\) horizontal paths joined at alternating
+ends by inserting the shared sites and the remaining terminal leaves.
+There are \(nk+k-1\) blocks and hence \(5(n+1)k-4\) sites.
+
+We first force the end blocks in any other decomposition.
+Consider the lower end at \(z=-5\).
+For each paired index \(j\) there is a triple on this row
+at \(2j-4,2j-3,2j-2\). The row at \(z=-3\) consists of
+the corresponding triples \([2j-2,2j]\) and the singleton
+\(2j-2\) for each unpaired index \(j\). All intervals here
+are integral. Consecutive triples are separated by a gap.
+At the first site \(2j-4\) of a bottom triple, a positive
+block could only have centre \((2j-2,-2)\), which would
+require the missing site \(2j-3\) in the row at \(-3\).
+A negative block must use the whole bottom triple. This
+forces the indicated end block. The argument also works
+when the pairing starts at index one, with a singleton
+before the first triple. Under the half-turn
+\[
+ (x,z)\longmapsto
+   \bigl(4(n-1)+2(k-1)-x,\ 6(n-1)-z\bigr)
+\]
+the upper end is of exactly this form. This proves the claim
+at both ends. Additional centres on \(z=-2\) would require
+two consecutive sites on the row at \(-3\) and hence two
+intersections with a forced block. The same exclusion
+holds at the upper end. The only blocks centred at \(-4\)
+or at the opposite extreme are the forced blocks themselves.
+
+For \(0\le i<n-1\), the row at \(z=6i+3\)
+consists of the isolated sites \(4i+2j+2\), \(0\le j<k\).
+It cannot be a common row of a block since each such row
+requires consecutive sites. The remaining centres therefore
+lie on \(z=6i\), \(0\le i<n\). The two common rows at
+\(6i-1,6i+1\) are exactly the intervals
+\[
+   [4i-1,4i+2k-2],\qquad [4i,4i+2k-1].
+\]
+Thus the centres there must have first coordinates between
+\(4i\) and \(4i+2k-2\). Two consecutive centres would
+share at least two sites. At most \(k\) blocks fit in
+each column, and all \(nk\) must be present by the site
+count. Hence their centres are precisely the stated ones.
+The two extreme centres in each column must have positive
+signs since one tip of a negative block would be missing.
+
+Every remaining negative block uses as its two tips one
+common site of each vertical neighbour. Two vertically
+adjacent negatives would share two sites. Two horizontally
+adjacent negatives would miss a required site at height
+\(6i+3\). Conversely these are all restrictions for
+coverage. In particular the end tips of paired rows are
+covered by the end block even when one member changes sign.
+Unpaired rows at the ends are extreme rows and stay positive.
+
+Finally, away from the end blocks, each pair of adjacent
+array blocks meets exactly when specified by the two rules,
+and each such meeting is a single site.
+An end block joins the two neighbours when both are positive.
+If one is negative, they meet directly and the end block is
+attached to the positive one only. Thus incidence is connected
+exactly when \(T(A)\) is connected. In incidence the edge
+count is one less than the vertex count. The same is true
+in \(T(A)\), since the all-positive graph is a path and changing
+one sign in an interior column removes two horizontal edges
+and adds two vertical edges. At an end column it removes
+one horizontal edge and adds one vertical edge away from
+the prescribed connection. Indeed, of the two vertical
+edges incident with this position, precisely one was
+already prescribed. Independence prevents duplicate changes. This proves the equivalence
+and the bijection.
+\end{proof}
+
+\enlargethispage{2\baselineskip}
+\begin{figure}[ht]
+\centering
+\input{array-diagram}
+\caption{A two-column array on five rows, with one of its
+seventeen decompositions. The left panel shows the sites in
+\((x,z)\)-coordinates. Grey hulls denote end blocks and
+orange hulls the marked array blocks. The right panel shows
+the tree on the array indices.}
+\label{grid:picture}
+\end{figure}
+
+\paragraph{The transfer matrix.}
+We use the connectivity partition of a forest on its last
+row, as in the grid graph method of Raff \cite[\S5]{Raff}.
+Here the most recent marks must also be retained because
+a vertical edge is determined by both rows.
+Write \(o\) for the state with no marks and all \(n\)
+positions in one part. The first row has state \(o\).
+Read the array one row at a time, reversing the order of
+positions after each transfer so that the prescribed edge
+to the next row is always in position zero.
+
+Given the old mark set \(Q\) and partition, choose a new
+mark set \(B\) with no consecutive positions and \(Q\cap B\)
+empty. Form the horizontal edges of the new row by the
+first rule. Join old to new at precisely the positions
+in \(\{0\}\cup Q\cup B\). Reject any join of vertices
+already in the same component. After these joins, reject
+any component disjoint from the new row, since it could
+never be joined later. Record the new mark set and partition
+in reversed order. All decisions thus depend only on the
+current state and the newly chosen marks.
+
+Let \(A_n\) be the matrix whose entry at \(i,j\) counts
+the transitions from state \(i\) to state \(j\).
+Keep just the states reachable from \(o\) and able to return
+to \(o\). The last row has to be unmarked and connected,
+so Theorem~\ref{grid:exact} yields
+\[
+                   R_{n,k}=(A_n^{\,k-1})_{oo}.
+\]
+For instance the two-column case has just three states.
+They are \(o\), the right position marked with the two
+positions separate, and the left position marked with
+both connected. In that order,
+\[
+ A_2=\begin{pmatrix}1&1&1\\1&1&0\\1&0&1\end{pmatrix},
+ \qquad
+ R_{2,k}=\frac{(1+\sqrt2)^{k-1}+(1-\sqrt2)^{k-1}}2.
+\]
+Indeed, on vectors \((x,y,y)\) the action is
+\((x+2y,x+y,x+y)\), giving the formula directly.
+Even this example has growth \((1+\sqrt2)^{1/15}\)
+per terminal.
+
+\begin{corollary}\label{grid:rate}
+For all \(k\ge10\) one has
+\[
+       V_{13k-1}\ \ge\ R_{12,k}\
+           \ge\ 3607666510062603\cdot92^{\,k-10}.
+\]
+In particular \(\limsup_s V_s^{1/(5s+1)}\ge92^{1/65}>1.072\).
+\end{corollary}
+\begin{proof}
+For \(n=12\) the retained matrix has \(16219\) states and
+\(966941\) transitions. Let \(e_o\) have a one in position \(o\) and zeros elsewhere.
+With \(v=A_{12}^9 e_o\) the integer
+calculation in \texttt{arrays.py} gives
+\[
+        v>0,\qquad v_o=3607666510062603,\qquad
+                   A_{12}v\ge92v
+\]
+coordinatewise. The smallest entry of \(A_{12}v-92v\) is
+\(33242242678027\). To reproduce this test, start
+at the row \(o\), generate the transitions just specified,
+trim by reverse reachability, and replace each entry of
+\(e_o\) by the sum over its outgoing neighbours ten times
+using simultaneous updates. The comparison uses the ninth
+and tenth vectors. All later inequalities follow by positivity
+of the matrix action. Now use the \(o\) coordinate and
+\(5(13k-1)+1=65k-4\).
+The last numerical comparison is \(92\cdot125^{65}>134^{65}\).
+\end{proof}
