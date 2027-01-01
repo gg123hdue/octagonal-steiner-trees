@@ -1,0 +1,288 @@
+\subsection{The exact constant for one block}
+\label{rec:oneblock}
+
+The four corners of a block are the copies of
+$p_0,p_1,p_4,p_5$. Denote their set by $C_X$.
+For two single blocks define
+\[
+ \Delta=\max\left\{
+   \max_{x\in C_X}d(x,Y),\ \max_{y\in C_Y}d(y,X)\right\}.
+\]
+Only these eight point-to-drawing distances are needed.
+
+\begin{theorem}\label{rec:sharpone}
+For single blocks,
+\[
+ d_H(P_X,P_Y)\le \rho\Delta\le\rho d_H(X,Y),
+ \qquad \rho=\frac95-\frac{\sqrt2}{2}.
+\]
+In particular $K_1=K_1^{=}=\rho$. For either comparison
+with $d_H(P_X,P_Y)$, at positive distance the extremal
+pair is unique up to common similarities and exchange.
+\end{theorem}
+
+\begin{proof}
+Use $r=\sqrt2$, $q=r-1$, $u=r/2$. Let $R$ be counterclockwise
+rotation through $45^\circ$ and $H(x,y)=(x,-y)$.
+Index the ten vertices $v_j$ by listing the six sites first,
+then $J_0,\ldots,J_3$. In this subsection the nine rods
+are in the order
+\[
+ (6,7),(7,8),(8,9),(6,1),(7,2),(8,3),(9,4),(0,6),(5,9).
+\]
+
+\paragraph{Attainment.}
+Take two lists of vertices with the same rod indices,
+\[
+ \begin{aligned}
+ X_j&=(22+6r)(v_j-v_1),\\
+ Y_j&=(-18-21r,40+15r)+(12+16r)RHv_j .
+ \end{aligned}
+\]
+The nearest terminals to $X_1=0$ are $Y_3,Y_5$, at distance
+$36-10r$. Both drawings are within distance 20 of one another.
+Here is a certificate for the entire rods. For each source rod,
+in the displayed order, match its endpoints to
+\[
+ (9,8),(8,7),(7,6),*,(8,9),(7,7),(6,7),(5,5),(6,6)
+\]
+in the opposite drawing. Use $(5,5)$ at the star going from
+$Y$ to $X$, and $(Y_5,(-10r,-10r))$ from $X$ to $Y$.
+The interior point in the last pair is on $Y_5Y_9$ at fraction
+$(6-2r)/(8+3r)$ from $Y_5$. Each endpoint error is at most
+20 by substitution. Linear interpolation and convexity of $N$
+give the same bound on the closed rods.
+
+\paragraph{Reduction to 21 cases.}
+Choose a site attaining the terminal Hausdorff distance,
+exchanging the drawings if necessary. Normalize the first
+orientation and translate that site to zero. The half-turn
+of the model reverses the six terminals as well as the four
+junctions and preserves the rod list as a set. We can thus
+write
+\[
+ X_j=a(v_j-v_i),\qquad Y_j=t+bUv_j,\qquad
+ i\in\{0,1,2\},\quad U=R^hH^e,\quad 0\le h<4,\ e=0,1 .
+\]
+Indeed a common half-turn permits replacing $i$ by $5-i$
+and a reindexing of the second model absorbs the opposite
+orientation $-U$.
+
+Write $F$ for the eight forms with coefficient pairs
+$(\pm 2,\pm 2q)$ and their transposes, so that
+$\max_{n\in F} n(v)=2N(v)$. Also use the eight directions
+$G=\{R^j(2,0):0\le j<8\}$, each bounded above by $2N$.
+For $U=I$ the corresponding sites are within $\Delta$.
+In fact the support of either drawing in any direction in
+$F$ is attained at a corner, by substitution. Hence the
+support values differ by at most $2\Delta$. For $a\ge b$,
+$n(X_j-Y_j)$ is at most the support of $X$ minus the support
+of $Y$ at $n$. For $a<b$ use $Y,X$ and $-n$. This also
+excludes a positive extremum in this case since $\rho>1$.
+
+\paragraph{A finite inequality certificate.}
+There remain seven orientations for each of three choices of
+$i$. Suppose $N(Y_j)\ge\rho\Delta$ for all six target sites.
+Use the five variables
+\[
+       (a/16,\ b/16,\ t_1,\ t_2,\ \Delta/5).
+\]
+There are two types of finite choices.
+\begin{enumerate}
+\item For a target site $Y_j$ choose one of the eight
+$n\in F$ such that
+\[
+             (18-5r)\Delta/5-n(Y_j)\le0.
+\]
+\item For a corner $s$ on either side choose a target rod
+on the other side at distance at most $\Delta$.
+One may keep a group of possibilities, initially all nine,
+and partition it again at a later step.
+\end{enumerate}
+For each $n\in F\cup G$ and each group still possible
+for $s$, the following inequality holds
+\[
+                     n(s)-n(v)-2\Delta\le0
+\]
+whenever the target vertex $v$ has projection at least as
+large as every endpoint of the group. The proof is projection
+of a nearest point on the chosen rod. The comparisons between
+target vertices have fixed signs, independent of translation
+and positive scale. A group consisting of all rods needs no
+previous branch.
+
+The file \texttt{one-block.json} gives a finite tree of these
+choices for each case. A leaf lists a positive combination
+of at most five rows, including at least one site inequality.
+The two scale nonnegativity constraints can be used as well.
+In each combination the first four coefficients vanish and
+the last is nonnegative. There are 73 site splits, 75 rod
+splits and 607 leaves, with 2482 nonzero multipliers in total.
+All checks, including coverage of each split and validity of
+the supports, use integer pairs in $\mathbb Z[r]$.
+The standalone verifier \texttt{check\_one.py} in
+\texttt{single} needs only the Python standard library.
+The search used linear programming to find candidate
+combinations. The final verification takes the original
+geometric data and the certificate as its only inputs.
+
+If the claimed bound were strictly exceeded, every selected
+site inequality would be strict. The verified combination
+would then be strictly negative, a contradiction.
+At equality with $\Delta>0$ the last coefficient must be
+zero. Exactly one leaf has this property, at $U=RH$, $i=1$.
+The five rows there, in the variable order above, are
+\[
+\begin{pmatrix}
+ -64&0&2-2r&2&-10\\
+ 0&32+16r&-2+2r&-2&18-5r\\
+ 0&32-64r&-2+2r&2&18-5r\\
+ 64-32r&16r&2&-2+2r&-10\\
+ 0&16+8r&-r&-r&-10
+\end{pmatrix}.
+\]
+Their positive multipliers are
+$(2-r,7-3r,3+3r,2,14-4r)$. Every row must vanish.
+The leading four-by-four minor equals $90112-73728r\ne0$.
+At $\Delta=20$ the solution is the displayed example, by
+substitution. This proves uniqueness up to the stated
+normalizations. The example and the upper bound together
+force $\Delta=d_H(X,Y)=20$ there. When one input is a
+singleton, the terminal distance is bounded by the drawing
+distance directly. This proves both assertions about the
+least constants.
+\end{proof}
+
+\paragraph{Formal verification.}
+The proof in Lean uses all 24 orientation and site pairs,
+including the three parallel cases. Each of the latter has
+an eight-leaf certificate, giving 631 leaves in total.
+The kernel checks the trees, the geometric interpretation of
+each row, and the exceptional system. The statement
+\texttt{Oct.One.corner\_haus} allows any nonnegative upper
+bound on the eight corner errors. For the reverse inequality,
+\texttt{Oct.One.reach} matches closed segments including the
+interior point above. The resulting equalities for the
+two distances and the two least constants are
+\texttt{Oct.One.attained} and \texttt{Oct.One.exact\_one}.
+For positive distance, \texttt{Oct.One.equivalent} and
+\texttt{Oct.One.equivalent\_corners} prove both directions
+of the stated classification. The predicate
+\texttt{Oct.One.Canonical} specifies all twenty transformed
+vertices after the allowed reindexings.
+
+\subsection{Directional recovery and the effect of one omitted site}
+\label{rec:directional}
+A sharper question keeps the orientation and the tested terminal
+fixed. Let
+\[
+ X_j=a(v_j-v_i),\qquad
+ Y_j=t+b\,R^{g\bmod 4} H^{\lfloor g/4\rfloor}v_j ,
+ \qquad 0\le g<8,\quad 0\le i<3 .
+\]
+Here $a,b>0$ and $t\in\mathbb R^2$. As above $X,Y$ also
+denote the two closed drawings. Put
+\[
+ m_i=d(X_i,P_Y),\qquad
+ D_*=\max\{\max_{x\in P_X}d(x,Y),\ \max_{y\in P_Y}d(y,X)\},
+ \qquad D=d_H(X,Y).
+\]
+Thus $\Delta\le D_*\le D$. Use only positive denominators
+in the following suprema.
+
+\begin{theorem}\label{rec:ordered}
+For each of the 24 entries, the sharp factor for $m_i/D$ equals
+the sharp factor for $m_i/D_*$. It is one except for the first
+four rows of the table below, where it is $m/d$.
+For $m_i/\Delta$ the same answer holds with one additional
+exception, the final row. Each entry above one has a unique
+maximizer in these coordinates up to common positive scaling.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{cc|rr|rr|rr}
+ g&i&a&b&t_1&t_2&m&d\\ \hline
+1&0&65+136r&360-48r&-127+205r&127+12r&-230+320r&217\\
+3&0&128+86r&830-456r&-257+216r&-298+602r&-1269+1041r&199\\
+5&1&22+6r&12+16r&-18-21r&40+15r&36-10r&20\\
+6&0&50+10r&84-20r&-70-37r&78+11r&-154+144r&46\\ \hline
+6&2&188-20r&124+36r&-141-19r&37+110r&-76+126r&102
+\end{array}
+\]}
+In the last case $m_2\le\max\{\Delta,d(X_2,Y)\}$.
+Even testing the other eleven sites in both directions cannot
+replace the test at $X_2$ in this inequality.
+\end{theorem}
+
+\begin{proof}
+We use the preceding linear certificates with a variable threshold.
+Let $E$ denote the proposed bound on the measured errors and let $m,d$
+be the last two table entries, both set to one in a unit case.
+Use variables $(a/16,b/16,t_1,t_2,E/(5d))$. Assume
+$m_i\ge mE/d$. The constant-column coefficients for site and
+rod rows are now $10m$ and $-10d$, respectively. The other
+coefficients are unchanged. Each leaf of the certificate proves
+that the site inequalities cannot all be strict, by taking a
+positive combination as before. All rod rows use only the four
+corners on each side, except that the unit bound at $(6,2)$
+also uses $X_2$. At a zero-residual leaf above unit factor the
+five rows have rank four in the first four columns. All are
+tight and the displayed parameters solve the system for $E=d$.
+This proves uniqueness once attainment has been verified.
+
+For a unit entry, translating the second block to infinity
+with both scales fixed gives the matching limit. Each relevant
+distance is $N(t)+O(1)$ by the triangle inequality.
+In the first four exceptional rows, substitution gives
+$m_i=m$ and the following short test gives $D\le d$.
+Bisect every rod. For each half, a single point of the other
+drawing is within $d$ of both ends, hence of the whole half.
+For the targets in $X$ use the ten vertices. For those in $Y$
+allow also the following point $z$ of the indicated rod.
+\[
+\begin{array}{cc|c|c|c}
+g&i&z&\text{rod}&\text{fraction from its first endpoint}\\ \hline
+1&0&(217u,217u)&Y_0Y_6&(-447+320r)/(-228+204r)\\
+3&0&(-199u,199u)&Y_5Y_9&(-1468+1041r)/(-871+643r)\\
+5&1&(-20u,-20u)&Y_5Y_9&(8-5r)/(5-r)\\
+6&0&(0,46)&Y_5Y_9&(-100+72r)/(-31+26r)
+\end{array}
+\]
+The checks use $r=\sqrt2$ and $u=r/2$. Since $D\ge D_*\ge\Delta$,
+the upper bounds force all three denominators to equal $d$.
+
+In the last row, again $m_2=m$. All sites other than
+$X_2,Y_0$ lie within 102 of an opposite site. For $Y_0$
+use the point at fraction $(-178+126r)/(-57+52r)$ along
+$X_4X_9$. This gives $\Delta\le102$ and thus equality.
+But $m>102$, so the bound at unit factor fails even when
+only $X_2$ is omitted. The unit inequality with its test
+included also implies $d(X_2,Y)>102$.
+
+The exact checks in \texttt{single/check\_profile.py} cover
+94 site splits, 119 rod splits, 802 leaves and 3295 terms.
+The four exceptional entries contribute six zero-residual
+leaves. The additional corner-only certificate in
+\texttt{single/check\_corners.py} has 51 leaves, one with
+zero residual. Both checks include the displayed witnesses.
+\end{proof}
+
+Consequently the sharp symmetric terminal recovery factor
+with prescribed relative orientation is one for $g=0,2,4,7$.
+For $g=1,3$ it is $(-230+320r)/217$. For $g=5,6$ it is
+the corresponding maximum in the first four rows.
+Indeed, exchanging the two drawings interchanges the
+rotation classes $1$ and $3$ and fixes all other classes
+modulo half-turns. Taking the larger of the two directed
+maxima proves the assertion.
+
+In the Lean namespace \texttt{Oct.One.Darts}, the predicate
+\texttt{byTrace} tests every positive upper bound on $D$,
+and \texttt{byProbe} uses just the specified site tests.
+Theorems \texttt{sharp\_rates} and \texttt{sharp\_probes}
+give their least constants. The witnesses and uniqueness
+are checked in \texttt{attained}, \texttt{probe\_attained}
+and \texttt{unique\_at}. The second experiment at $(6,2)$
+has formal index $(10,2)$, which represents the identical
+reflection since $10\equiv6\pmod4$. The statements
+\texttt{match\_eleven} and \texttt{missing} check the two
+parts of the omitted-site example.

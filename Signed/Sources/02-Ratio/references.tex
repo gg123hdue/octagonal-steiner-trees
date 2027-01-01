@@ -1,0 +1,139 @@
+\clearpage
+\section*{Reproducibility and status}
+\small
+The calculation can be repeated with ordinary Python 3.11 or
+later with assertions enabled by running
+\texttt{python -B -S proof.py}. The independent script
+\texttt{python -B -S check.py} imports no data or routines
+from the first one. It uses pairs of rational fractions,
+affine endpoint values and unscaled coordinates. It grows
+by leaf count in cyclic child order, ending when the next
+count exceeds twice the greatest stored size. It reads each
+turn directly from the two root paths and removes known
+ears from right to left. For each survivor it reconstructs
+an orthogonal map from two terminals, checking that it sends
+a unit axis onto a compass ray and identifies the complete
+edge sets. The counts of stored components, parameter-compatible
+pairs, final shifts and survivors agree in every frame.
+The supplementary \texttt{network\_check.py} verifies the
+contacts at a shared terminal, the periodic arrays of
+Section~\ref{sn:networks} and the two decompositions of
+the 26-site example by direct enumeration.
+The script \texttt{stability\_check.py} uses its arithmetic
+to verify the constants in Theorems~\ref{sn:stability-thm}
+and~\ref{sn:moving}, local projections, the 36-site
+construction and the two finite tables in
+Section~\ref{sn:blocksharp}. The script
+\texttt{drift\_check.py} checks the chain identities of
+Theorem~\ref{sn:drift} through eight blocks and the radius
+formula through eleven blocks per part.
+The script \texttt{check\_interface.py} checks the frame
+conventions, fan readings and final marks in the formal
+interface. The additional computations
+\texttt{sparse\_laws.py} and \texttt{assembly\_check.py}
+test the four measures and the two-block example, respectively.
+For the minimum support calculation allowing extra edges see
+\texttt{five\_global.py}. In the appendices,
+\texttt{spiral\_check.py}, \texttt{spiral\_upper\_check.py}
+and \texttt{free\_displacement.py} verify the finite data for
+the exponential bounds.
+
+OpenAI Codex contributed substantially to the mathematical arguments, verification software and writing of this manuscript. Section~\ref{eq:lean}
+specifies the formal results, including the ratio,
+the terminal equality criterion and the fixed-topology
+rigidity bound. For the five-site counterexample use
+\texttt{cross\_check.py}. The classification of all network
+images, the quantitative stability results and the pressure
+counts still have separate mathematical proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{Bardamov}
+I. Bardamov,
+\href{https://arxiv.org/abs/2612.20640}{The Steiner ratio
+of the Euclidean plane}, arXiv:2612.20640 (2026).
+\bibitem{rp:Brazil}
+M. Brazil, D. A. Thomas, J. F. Weng and M. Zachariasen,
+\href{https://doi.org/10.1007/s00453-005-1178-6}{Canonical forms and
+algorithms for Steiner trees in uniform orientation metrics},
+\emph{Algorithmica} \textbf{44} (2006), 281--300.
+\bibitem{rp:Brualdi}
+R. A. Brualdi,
+Comments on bases in dependence structures,
+\emph{Bull. Austral. Math. Soc.} \textbf{1} (1969), 161--167.
+\href{https://doi.org/10.1017/S000497270004140X}{DOI}.
+\bibitem{Cieslik}
+D. Cie\'slik,
+\href{https://math-inf.uni-greifswald.de/storages/uni-greifswald/fakultaet/mnf/mathinf/boldt/pdf-dateien/cieslik-steiner-ratio.pdf\#page=53}{The Steiner Ratio of Metric Spaces. A Report},
+University of Greifswald, \S4.8, table on p.~53 and
+reference [246].
+\bibitem{deWet}
+P. O. de Wet,
+\href{https://ir.unisa.ac.za/handle/10500/1981}{Geometric
+Steiner minimal trees}, doctoral thesis, University of
+South Africa, Pretoria, repository record 10500/1981.
+\bibitem{Du}
+D.-Z. Du, B. Gao, R. L. Graham, Z.-C. Liu and P.-J. Wan,
+\href{https://doi.org/10.1007/BF02189328}{Minimum Steiner
+trees in normed planes}, \emph{Discrete Comput. Geom.}
+\textbf{9} (1993), 351--370.
+\bibitem{rp:Edmonds}
+J. Edmonds,
+Matroids and the greedy algorithm,
+\emph{Math. Programming} \textbf{1} (1971), 127--136.
+\href{https://doi.org/10.1007/BF01584082}{DOI}.
+\bibitem{rp:FFGT}
+Y. Faenza, S. Fiorini, R. Grappe and H. R. Tiwary,
+Extended formulations, nonnegative factorizations, and randomized
+communication protocols,
+\emph{Math. Program.} \textbf{153} (2015), 75--94.
+\href{https://doi.org/10.1007/s10107-014-0755-3}{DOI}.
+\bibitem{Henriksson}
+A. Henriksson,
+\href{https://github.com/ad-he-nx/gilbert-pollak-lean}{The
+Steiner ratio of the Euclidean plane is \(\sqrt3/2\)},
+preprint and Lean project (2026), Theorem~2 and project
+proof outline. See also the
+\href{https://zenodo.org/records/25219998}{version 3 archive}.
+\bibitem{Ivanov}
+A. O. Ivanov and A. A. Tuzhilin,
+\href{https://doi.org/10.1007/s00453-011-9508-3}{The Steiner
+ratio Gilbert--Pollak conjecture is still open},
+\emph{Algorithmica} \textbf{62} (2012), 630--632.
+\bibitem{rp:Kaibel}
+V. Kaibel,
+Extended formulations in combinatorial optimization,
+\emph{Optima} \textbf{85} (2011), 2--7.
+\href{https://mathopt.zib.de/Optima-Issues/optima85.pdf}{Article}.
+\bibitem{Lee}
+D. T. Lee, C.-F. Shen and C.-L. Ding,
+\href{https://doi.org/10.1109/ISCAS.1995.523734}{On Steiner
+tree problem with \(45^\circ\) routing}, \emph{Proc. IEEE
+Int. Symp. Circuits and Systems} \textbf{3} (1995),
+1680--1682. The numerical conjecture here is quoted via
+Cie\'slik's survey.
+\bibitem{LeeShen}
+D. T. Lee and C.-F. Shen,
+\href{https://doi.org/10.1007/BFb0009501}{The Steiner
+minimal tree problem in the \(\lambda\)-geometry plane},
+in \emph{Algorithms and Computation}, ISAAC 1996,
+Lecture Notes in Computer Science \textbf{1178},
+Springer, 1996, 247--255.
+\bibitem{rp:Martin}
+R. K. Martin,
+Using separation algorithms to generate mixed integer model reformulations,
+\emph{Oper. Res. Lett.} \textbf{10} (1991), 119--128.
+\href{https://doi.org/10.1016/0167-6377(91)90028-N}{DOI}.
+\bibitem{Swanepoel}
+K. J. Swanepoel,
+\href{https://arxiv.org/abs/math/0603616}{The local Steiner
+problem in finite-dimensional normed spaces},
+arXiv:math/0603616.
+\bibitem{Wan}
+P.-J. Wan, D.-Z. Du and R. L. Graham,
+\href{https://doi.org/10.1016/S0012-365X(96)00080-5}{The
+Steiner ratio for the dual normed plane},
+\emph{Discrete Math.} \textbf{171} (1997), 261--275.
+\end{thebibliography}
+\endgroup

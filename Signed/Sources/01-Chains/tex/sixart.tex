@@ -1,0 +1,22 @@
+% Drawings based on the coordinates in the text.
+\newcommand{\SixBoundary}{%
+\begin{tikzpicture}[scale=.961]
+\foreach \i/\dx in {0/0,1/7.5}{
+  \begin{scope}[shift={(\dx,0)}]
+  \draw[rulecol!75](-2,-2)grid(4,1);
+  \ifnum\i=0
+   \draw[branch](-2,0)--(0,0)--(0,1)
+       (0,0)--(.5,-.5)--(1.5,-.5)--(2,-1)--(2,-2)
+       (.5,-.5)--(0,-1) (1.5,-.5)--(2,0) (2,-1)--(4,-1);
+   \foreach \x/\y in {0/0,.5/-.5,1.5/-.5,2/-1}{\node[jun] at (\x,\y){};}
+   \node[note] at (1,-2.48){\(7+2r\)};
+  \else
+   \draw[branch](-2,0)--(2,0) (0,1)--(0,-1);
+   \draw[contact,very thick](2,0)--(3,-1)--(2,-2) (3,-1)--(4,-1);
+   \node[jun]at(0,0){};\node[jun]at(3,-1){};
+   \draw[orange,line width=.9pt] (2,0)circle(.16);
+   \node[note] at (1,-2.48){\(6+(1+2r)\)};
+  \fi
+  \foreach \x/\y in {0/1,-2/0,0/-1,2/0,2/-2,4/-1}{\node[term]at(\x,\y){};}
+  \end{scope}}
+\end{tikzpicture}}

@@ -1,0 +1,170 @@
+\subsection{Minimum support with external edges}\label{rp:support}
+We return to Theorem~\ref{rp:eleven} and its labelling.
+An atom has mass \(\alpha\) times its probability. The total mass is \(\alpha\).
+
+\begin{theorem}\label{rp:global-five}
+For this eleven-terminal assembly the minimum support of
+a pressure law is five, with exactly 32 minimizing laws on
+the labelled set. Every pressure law on at most six MSTs
+is compatible. Among pressure laws with positive total
+external pressure the minimum support size is seven.
+\end{theorem}
+
+\begin{proof}
+Put \(h=x-ry\) and
+\[
+ J=(1-qh)/2,\qquad K=(1+qh)/2,\qquad
+ P=(1+r-qh)/4,\qquad R=(1+h)/4 .
+\]
+In local indices the two contact vectors are
+\[
+\setlength{\arraycolsep}{3.5pt}
+\begin{array}{c|ccccccccc}
+ &01&02&12&13&23&24&34&35&45\\ \hline
+ 1&K+ry&J-y&P-y&R+y&K-x&R-ux&P+ux&J&K\\
+ 2&K-x&J-y&P+ux&R-ux+y&K&R&P&J&K .
+\end{array}
+\]
+Indeed on both blocks \(a=(3-2r)x+(4-3r)y\) in the model frame.
+This is the affine table in Theorem~\ref{rp:eleven}, rewritten to display its repeated entries. We use precisely the bounds in \eqref{rp:xy}.
+
+Suppose \(x+y>0\) and the law has at most six atoms.
+Split atoms if needed to obtain six positive masses, allowing repeated trees. At the second block
+consider its last triangle, with edges of masses \(J,K,P\).
+Vertex \(10\) has just the two incident edges of masses \(J,K\),
+so every tree uses at least one. Set
+\[
+ S=1-\alpha,\qquad U=J-S,\qquad V=K-S,\qquad
+ D=\alpha-S-P=S/2+qh/4 .
+\]
+Partition the atoms into four classes by the edges they take
+in the triangle. If \(b\) is the mass taking just the \(J\) edge,
+the classes and totals are
+\[
+\begin{array}{c|cccc}
+ &J,K&J\text{ or }K\text{ alone}&J,P&K,P\\ \hline
+ \text{mass}&S&D&C=U-b&F=V-D+b .
+\end{array}
+\]
+Here letters identify edges even if two masses coincide.
+Write \(X=(4r-5)/5,\ Y=(5+4r)/35\). By \eqref{rp:xy},
+\(0\le x\le X,\ 0\le y\le Y\). Substitution at the endpoints
+of \(-rY\le h\le X\) gives
+\[
+      0<D<R<\min(U,V),\qquad X<S<\min(U,V)-D .
+\]
+Consequently all four classes are nonempty.
+
+Every tree in the second class uses edge \(79\), of mass \(R\),
+to connect vertex \(9\) or the pair \(\{9,10\}\) to the rest.
+The remaining mass on this edge \(W=R-D\) satisfies \(0<W<\min(C,F)\).
+
+We now give a finite test of all possible mass lists. Its
+details are included to cover degeneracies, in particular
+coincidences of subset sums.
+
+\paragraph{The mass parameters.}
+Write \(a_1,\ldots,a_4\) for the positive class sizes in table
+order, of sum six. Among the \(a_2\) atoms of the second class,
+the first \(j\), for \(0\le j\le a_2\), take the \(J\) edge.
+In each of the other classes order the atoms using \(79\) first.
+Their three counts \(k_1,k_3,k_4\) satisfy
+\[
+ 0\le k_1\le a_1,\qquad 0\le k_i<a_i\quad(i=3,4),
+ \qquad k_1+k_3+k_4>0 .
+\]
+These orders are independent. They give 88 cases in total.
+In each class leave all but its last mass free, giving two
+parameters \(t,v\). Compute the remaining masses in table order,
+so that \(b\) is already fixed when needed. The six masses are
+affine in \((h,t,v)\).
+
+Let \(M(A)\) denote the mass sum over any subset of the six
+atoms. Guess the subsets \(I_x,I_y\) using the external edges,
+excluding the simultaneously empty pair. The first subset cannot
+contain the whole of any class except the second, since
+\(x\le X<\min(S,C,F)\). Write \(I_R\) for the subset using
+\(79\), already known. Impose the two affine equations
+\[
+     M(I_R)=R,\qquad h=M(I_x)-rM(I_y)
+\]
+and set \(x=M(I_x),\,y=M(I_y)\).
+Of the 82,856 cases including these choices, 735 are inconsistent
+and all others have rank two. Testing strict positivity of all
+masses and \eqref{rp:xy} on the resulting lines leaves
+9,804 lines counted with multiplicity. This is a one-variable
+test, comparing every lower endpoint with every upper endpoint,
+retaining equality only when both inequalities are weak.
+
+\paragraph{From lines to points.}
+Every pressure in the two contact vectors must be a subset sum.
+For each edge test whether any of the 64 sums agrees identically
+along the line. For the first edge without an identity, retain
+all isolated intersections. It suffices to test the eight
+distinct expressions in the order
+\[
+       K+ry,\quad P+ux,\quad P-y,\quad R+y,\quad
+       J-y,\quad K-x,\quad R-ux,\quad R-ux+y .
+\]
+The other expressions already have prescribed subsets.
+Also, for some \(A\subseteq I_x,\ B\subseteq I_y\),
+\begin{equation}\label{rp:mass-split}
+      2M(A)+2M(B)=x+(2-r)y .
+\end{equation}
+Indeed in an individual tree let each block have deficit five
+minus its number of contacts. These nonnegative integers sum
+to the number of external edges in that tree. Assign each such
+edge to one deficit unit. The first block then receives mass
+\(M(A)+M(B)\), and summing its nine contact pressures gives
+\(5\alpha-x/2-(1-u)y\).
+
+On the five lines where every contact expression has an identity,
+use \eqref{rp:mass-split} to cut to points. No choice there
+yields an identity. Of the resulting 561,219 intersections
+over all lines, counted with multiplicity, 44,263 pass the
+positivity and cut tests, 2,044 give all the subset sums, and
+153 satisfy \eqref{rp:mass-split}.
+
+\paragraph{The last graph tests.}
+For each edge retain all subsets giving its mass, using the
+fixed subsets for the last triangle, \(79\) and the external
+edges. For each atom the possible edges must span, and its
+forced edges must be acyclic. If only ten edges are possible
+all ten must be taken. In that case restrict their subsets to
+contain that atom. Six passes through the atoms followed by
+the spanning and cycle tests reject all 153 cases.
+These calculations in \texttt{six\_exclusion.cpp} use signed
+integer pairs in \(\mathbb Z[r]\) and homogeneous coordinates.
+In the six- and seven-tree calculations each stored integer coordinate
+is checked to have modulus below \(2^{57}\). Sums then fit in
+signed 64 bits. Multiplication, division by conjugation and sign
+comparison use signed 128 bits, with intermediate magnitudes below
+\(3\cdot 2^{114}<2^{116}\). In the seven-tree code a division in this ring is used only after both
+coordinate remainders have been verified to vanish. Since all consistent affine
+families were included, the test excludes real solutions as well.
+
+Thus \(x=y=0\) for laws on at most six trees. The contact
+count and Theorem~\ref{rp:couple} give the first two conclusions.
+
+\paragraph{A seven-tree witness.}
+Take \(x=0,\ y=r/10\). Number the edges of each block from
+one to nine in the order of the contact table. The last
+column indicates the additional edge \(06\). Divide each entry
+in the first column by \(10\alpha\) to obtain probabilities.
+\[
+\begin{array}{c|cc|c}
+ 10\,\text{mass}&\text{first block}&\text{second block}&06\\\hline
+ q^2&13569&14569&0\\
+ q^2&12589&12589&0\\
+ q&3569&14569&1\\
+ q&23689&24689&0\\
+ 1&24689&2689&1\\
+ 1+r&12479&23479&0\\
+ 1+2r&13578&13578&0
+\end{array}
+\]
+Each row connects all terminals with ten unit edges.
+Summation gives the prescribed pressures and \(|a|<q^2\)
+in each block. These direct substitutions, including the
+force identities, are checked in \texttt{seven\_witness.py}.
+\end{proof}

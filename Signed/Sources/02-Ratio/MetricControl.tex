@@ -1,0 +1,26 @@
+\begin{lemma}[Sharp comparison with the graph metric]\label{ord:graph-distance}
+Let \(G\) be the graph of sides in a complex of unit triangles
+for \(N\), and let \(d_X\) denote the intrinsic distance.
+Assign real values \(a_i\) to the vertices with
+\(|a_i-a_j|\le1\) on each side. Their affine interpolant \(I a\)
+satisfies
+\[
+ h\, |I a(x)-I a(y)|\le d_X(x,y),\qquad h=(3-r)/2,
+\]
+whenever \(x,y\) are in the same component. In particular, for
+vertices in a common component,
+\[
+                  h\,d_G(i,j)\le d_X(i,j)\le d_G(i,j).
+\]
+Both constants are optimal even for embedded polygonal disks.
+\end{lemma}
+\begin{proof}
+On a face with vertex values \(A\le B\le C\), the interpolant is
+\(B-(B-A)\lambda_1+(C-B)\lambda_3\), numbering the vertices in that
+order. The barycentric estimate in the preceding proof gives the claim
+on the face because \((B-A)+(C-B)=C-A\le1\). Add over face paths.
+Set \(a_k=d_G(i,k)\) in the component of \(i\) to obtain the lower
+graph bound. Following a shortest edge path gives the upper bound.
+The lower constant is attained by the two tips of the four-vertex
+example, at graph distance two. Every side attains the upper one.
+\end{proof}

@@ -1,0 +1,22 @@
+import Rows2
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+set_option Elab.async false
+namespace Disk
+def hint2_0 : List (List Nat) := [[0,0,0,1547448661012328683370120448,0,1547448661012328683370120448,0,0,1856947837933117980163835136],[0,0,2166413958503582833448190212,0,314344325292511401481470215,0,0,2475884875084513182113466368,0]]
+#time theorem thin2_0 : Thin 2 blk2_0 table2 seg2_0 :=
+  useMatrix hint2_0 (by decide +kernel)
+def hint2_1 : List (List Nat) := [[0,0,0,0,0,0,1547448661299434259126748416,0,0],[0,0,2166413958503581733869715716,0,314325509613556217755599108,0,0,2475884875084513182130243584,0]]
+#time theorem thin2_1 : Thin 2 blk2_1 table2 seg2_1 :=
+  useMatrix hint2_1 (by decide +kernel)
+def hint2_2 : List (List Nat) := [[0,0,0,0,0,0,1547448661371491853164478724,0,0],[0,0,0,0,314325509613556217738821892,0,0,2475884875084513182130243584,0]]
+#time theorem thin2_2 : Thin 2 blk2_2 table2 seg2_2 :=
+  useMatrix hint2_2 (by decide +kernel)
+def hint2_3 : List (List Nat) := [[0,1547429901248944971266000128,0,0,0,1547453383378815951128626432,0,0,1856914855154714187619501312],[2785393423023354997708818688,0,0,0,0,0,0,0,0]]
+#time theorem thin2_3 : Thin 2 blk2_3 table2 seg2_3 :=
+  useMatrix hint2_3 (by decide +kernel)
+def hint2_4 : List (List Nat) := [[0,0,2785407590050744913178525956,0,2785407590050744913161748743,0,0,2475884875084513182130243584,0]]
+#time theorem thin2_4 : Thin 2 blk2_4 table2 seg2_4 :=
+  useMatrix hint2_4 (by decide +kernel)
+end Disk

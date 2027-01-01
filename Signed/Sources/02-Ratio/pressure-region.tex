@@ -1,0 +1,73 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=38cm,y=19cm,font=\small]
+\definecolor{pressblue}{RGB}{21,83,113}
+\definecolor{pressred}{RGB}{170,58,22}
+\foreach \panel in {0,1}{
+\begin{scope}[xshift=\panel*69mm]
+\coordinate (O) at (0,0);
+\coordinate (H) at (.13137085,0);
+\coordinate (C) at (.06018862,.29336477);
+\coordinate (Y) at (0,.30448155);
+\coordinate (P) at (.08284271,.2);
+\coordinate (V) at (0,.24142136);
+\coordinate (D) at (.09289322,.15857864);
+\ifnum\panel=1
+    \fill[pressblue!13] (O)--(H)--(P)--(V)--cycle;
+    \draw[pressblue,line width=.9pt] (P)--(V);
+    \node[pressblue] at (.044,.107) {\(\mathcal R\)};
+    \node at (.025,.273) {\(\mathcal Q\)};
+\fi
+\draw[->,black!60] (O)--(.149,0) node[below] {\(x\)};
+\draw[->,black!60] (O)--(0,.338) node[left] {\(y\)};
+\draw[black,line width=.55pt] (O)--(H)--(C)--(Y)--cycle;
+\ifnum\panel=0
+    \draw[pressblue,line width=1pt] (H)--(O)--(V) (O)--(D);
+    \foreach \xx/\yy/\rr/\rrw in {
+          0.00000000/0.00748281/1.25/1.51,
+          0.00000000/0.01327046/1.25/1.51,
+          0.00000000/0.05857864/1.65/1.91,
+          0.00000000/0.08918058/0.80/1.06,
+          0.00000000/0.09289322/0.80/1.06,
+          0.00000000/0.11907436/1.65/1.91,
+          0.00000000/0.14142136/1.65/1.91,
+          0.00000000/0.16306019/1.65/1.91,
+          0.00000000/0.18672954/1.65/1.91,
+          0.00000000/0.24142136/1.65/1.91,
+          0.04142136/0.08786797/1.65/1.91,
+          0.05857864/0.10000000/1.65/1.91,
+          0.05857864/0.18284271/1.65/1.91,
+          0.07184910/0.00000000/1.65/1.91,
+          0.08284271/0.20000000/1.65/1.91,
+          0.08619288/0.14714045/1.65/1.91,
+          0.08918058/0.15224077/1.65/1.91,
+          0.09289322/0.15857864/1.65/1.91,
+          0.10000000/0.12928932/1.65/1.91,
+          0.11213203/0.07928932/1.65/1.91,
+          0.11715729/0.05857864/1.65/1.91,
+          0.13137085/0.00000000/1.65/1.91}{
+        \fill[white] (\xx,\yy) circle[radius=\rrw pt];
+        \fill[pressred] (\xx,\yy) circle[radius=\rr pt];
+    }
+    \node[right] at (D) {\(D\)};
+\else
+    \foreach \point in {O,H,P,V,Y,C}
+        \fill (\point) circle[radius=1.1pt];
+    \node[right] at (P) {\(P\)};
+\fi
+\node[below left] at (O) {\(O\)};
+\node[below] at (H) {\(H\)};
+\node[above right] at (C) {\(C\)};
+\node[left] at (V) {\(V\)};
+\node[left] at (Y) {\(Y\)};
+\end{scope}
+}
+\end{tikzpicture}
+\caption{External pressures in the eleven-terminal example.
+The horizontal scale is twice the vertical scale. On the left,
+the dots give the 22 nonzero pairs on seven trees and the
+three heavy segments give the accumulation set on at most eight.
+On the right, ten trees suffice in the shaded quadrilateral
+\(\mathcal R\) and eleven suffice throughout \(\mathcal Q\).}
+\label{rp:dimensions}
+\end{figure}

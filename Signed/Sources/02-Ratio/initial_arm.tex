@@ -1,0 +1,40 @@
+\begin{lemma}[Visibility from a short initial arm]\label{eq:spoke-short}
+In a positive disk let \(z,x\) be distinct labels such that
+\(B(z,x)=d_N(z,x)\), where the bottleneck uses all labels.
+Let \(zA\) be a lifted straight segment. Suppose a linear
+functional \(H\) is positive on \(p(A)-p_z\) and that a
+chain of lifted straight segments from \(A\) to \(x\) has
+positive \(H(p(v)-p_z)\) at each vertex \(v\) except
+possibly \(x\), where the value may be zero.
+Then \(zx\) lifts straight. For every sufficiently short
+initial subsegment \(zU\) of \(zA\), the point \(U\) also
+sees \(x\) by a lifted straight segment.
+\end{lemma}
+
+\begin{proof}
+The active-contact consequence of
+Lemma~\ref{eq:intrinsic} gives the first assertion.
+In the fixed metric for \(G_1\), no third label lies on a
+shortest path from \(z\) to \(x\). The finitely many strict
+triangle inequalities through these labels persist when
+\(z\) moves to a nearby point \(U\). Hence a shortest
+path from \(U\) to \(x\) develops straight unless it
+passes through \(z\).
+
+In the latter case apply the link argument from
+Lemma~\ref{eq:intrinsic} to the two directions
+\(zU,zx\). Their \(H\)-values have the required signs.
+The resulting spoke \(zr\) has \(H(p_r-p_z)<0\) and
+separates \(A\) from \(x\). The chain cannot cross its
+open part since the entire chain has nonnegative
+\(H\)-value. Nor can it meet the apex, since the value
+is strictly positive except possibly at the endpoint
+\(x\ne z\). This contradiction proves the assertion.
+\end{proof}
+
+For the six-point model the hypothesis follows by taking
+a supporting line parallel to the vector \(c\) through
+the chosen leaf, orienting \(H\) inwards. All four
+junctions lie strictly on the inner side. One takes
+\(A\) to be the adjacent junction and follows the tree
+through its junctions to the selected contact.

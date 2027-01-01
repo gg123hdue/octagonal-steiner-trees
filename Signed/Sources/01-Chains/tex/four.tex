@@ -1,0 +1,534 @@
+\section{A four-terminal obstruction}\label{ss:four}
+The next certificate works for arbitrary edge displacements, including zero edges.
+It uses neither a planar embedding nor a regularity theorem for shortest trees.
+
+\begin{theorem}\label{th:four}
+For two to four distinct terminals the best common bound is
+\[
+                S\ \ge\ \eta M,\qquad
+             \eta=\frac{15+2r}{21}>\alpha.
+\]
+Equality requires four terminals. Up to translation, octagon symmetry and
+positive scale there is just one unlabelled equality set. It has one optimal
+binary topology and one minimizing junction placement.
+\end{theorem}
+\begin{proof}
+Repeat a terminal to make four labels if necessary. This preserves both lengths.
+By resolving vertices with zero edges we need only handle one binary topology
+\(01\mid23\), after relabelling. Number the pairs in the order
+\(01,02,03,12,13,23\). Take the eight dual vertices
+\(d_j\) in counterclockwise order from \(d_0=(1,q)\).
+For each \(i<j\) choose \(g_{ij}\) so that
+\[
+       d_{g_{ij}}\cdot (X_i-X_j)=N(X_i-X_j)=:\ell_{ij}.
+\]
+A common rotation makes \(g_{01}=0\). The other five indices can be arbitrary,
+so \(8^5\) words cover even configurations with ties in their supporting directions.
+
+\step{Six rows of weights}
+Write \(B=(2+r)/4\), \(V=(1+2r)/7\), \(U=(10-r)/14\),
+\(d=1-U\). Use all distinct permutations of a row as candidate nonnegative
+weights \(w_{ij}\), with \(W=\sum w_{ij}\). Keep only those for which
+each vertex has incident weight at least \(W/3\).
+Every entry is at most \(W/3\). Thus a two-against-two cut also has
+weight at least \(W/3\), as only two pairs are missing.
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}c l c r r@{}}
+\toprule
+&Weight multiset&\(W\)&Kept&First successes\\\midrule
+1&\(0,0,1-u,u,u,B\)&\(3B\)&72&32\,394\\
+2&\(0,q^2,q^2,2-r,2q,2q\)&\(4-r\)&72&72\\
+3&\(0,r/4,r/4,1/2,1/2,B\)&\(3B\)&144&152\\
+4&\(0,0,1/2,1/2,(3-r)/2,(3-r)/2\)&\(4-r\)&18&78\\
+5&\(0,(9r-12)/4,1-u,(12-7r)/4,u,B\)&\(3B\)&288&48\\
+6&\(0,d,d,V,U,U\)&\(3\eta\)&144&24\\\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+For each word try the retained permutations in row order. Form \(Y_i\)
+by adding \(w_{ij}d_{g_{ij}}\) at \(i\) and subtracting it at \(j\) for each
+\(i<j\). Accept if
+\begin{equation}\label{eq:fourtest}
+  \max\{N^*(Y_0),N^*(Y_1),N^*(Y_2),N^*(Y_3),N^*(Y_0+Y_1)\}\le1.
+\end{equation}
+The last column counts the words first accepted in each row. The sum is
+32\,768. For reproducibility, \texttt{four.py} checks \eqref{eq:fourtest}
+on every word using the indices in \texttt{four.json}. The enumeration above
+also recovers the column without the data file. It requires only integer pairs
+after multiplication by 28, with signs decided by squaring when the two terms
+have opposite signs.
+
+\step{From a row to a bound}
+Let \(x\le y\le z\) be the three MST edge lengths, including any zeroes.
+Integrate the total weight of pairs with \(\ell_{ij}\ge t\) over \(t>0\).
+Below \(x\) all pairs remain. Between \(x\) and \(y\) at most one pair is
+lost, since any two distinct pairs form a forest. Between \(y\) and \(z\)
+the shorter pairs fail to connect the labels, so a whole cut remains.
+By the split argument of \cref{sl:split} we have
+\[
+  \cost_{01\mid23}(X)\ \ge\ \sum_iY_i\cdot X_i
+   =\sum_{i<j}w_{ij}\ell_{ij}
+   \ \ge\ Wx+\frac{2W}{3}(y-x)+\frac W3(z-y)
+   =\frac W3M\ \ge\ \eta M .
+\]
+In fact the first five rows give at least \(BM\).
+
+\step{The equality geometry}
+For the 24 words in row 6, permute within the two cherries, interchange
+them if desired, and normalize the directions again, allowing reflection.
+More explicitly, reversing an ordered pair adds 4 to its index modulo 8.
+Subtract the first index from all six, and allow a common sign change.
+The least resulting words are
+\[
+ \texttt{001134},\qquad\texttt{011134},\qquad\texttt{012310}
+\]
+with eight occurrences each. In the third case interchange 2 and 3.
+All three now have the form \(0*1134\).
+Use \(w=(U,0,d,d,V,U)\), so the starred index is immaterial.
+Its maximum weight is \(U<\eta\), and all cuts have weight strictly
+greater than \(\eta\). Hence equality requires \(x=y=z\), which we scale to 1.
+The five positive-weight pairs must all have length 1.
+
+The forces in \eqref{eq:fourtest} expose respectively the sole rays
+northeast, west, southwest, east and north. This can be checked by pairing
+with the eight unit directions. With the second junction at the origin the
+terminals therefore have the form
+\[
+ (ua,v+ua),\qquad (-b,v),\qquad (-uc,-uc),\qquad (e,0),
+ \qquad a,b,c,e,v\ge0 .
+\]
+The five distance equations read
+\[
+       a+b=a+v-qe=c+v-qb=b+e+qv=c+e=1 .
+\]
+Thus \(b=e=uv,\ v=1/(2r-1)=V,\ a=c=U\).
+Conversely these values give the five indicated lengths, with the sixth
+length greater than one. The tree costs \(2+V=3\eta\).
+
+The sole long pair is \(02\), of slope \(1+V/(2uU)\) strictly between
+1 and \(1+r\). No reflection axis of the octagon is parallel or
+perpendicular to this line. Only the identity and the central half-turn
+can preserve the set. Both preserve the partition and the junctions
+as an unlabelled pair. This proves uniqueness, including against any
+other labelling or topology, and excludes repeated terminals.
+\end{proof}
+
+\begin{center}
+\begin{minipage}[c]{.28\linewidth}\centering\FourCell\end{minipage}\hspace{1.5em}%
+\begin{minipage}[c]{.53\linewidth}\small\color{grey}
+The unique four-point shape. All five teal segments have length one.
+The two junctions on the orange tree are joined vertically by an edge of length
+\(V\). Its four leaf arms cost \(2U+2uV=2\).
+\end{minipage}
+\end{center}
+
+\step{Why six weight multisets are needed}
+For this particular test six is minimal, even on words with unique supports.
+Indeed allow arbitrary permutations, retaining only \eqref{eq:fourtest},
+nonnegativity, \(W\ge3\eta\) and \(W-w_{ij}\ge2\eta\) for every pair.
+These relax the conditions used above. Sort the six entries of \(w/\eta\)
+as \(a_1\ge\cdots\ge a_6\). Six realizable words require mutually
+exclusive inequalities.
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{\hspace{1.6em}}ll@{}}
+\toprule
+Word&Necessary conditions&Word&Necessary conditions\\\midrule
+\texttt{001134}&\(a_1<0.75\)&\texttt{001234}&\(a_1>0.75,\ a_2<0.70\)\\
+\texttt{011124}&\(a_2>0.85,\ a_4<0.40\)&\texttt{012224}&\(a_2>0.85,\ a_4>0.40\)\\
+\texttt{002123}&\multicolumn{3}{l}{\(a_1>0.75,\quad 0.70<a_2<0.85,\quad a_2-a_3<0.10\)}\\
+\texttt{011220}&\multicolumn{3}{l}{\(a_1>0.75,\quad 0.70<a_2<0.85,\quad a_2-a_3>0.10\)}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Each bound follows by comparing entries before sorting. For example, for
+\texttt{002123} the \(01\) entry exceeds \(0.90\), the \(23\) entry exceeds
+\(0.70\), both \(12,23\) are below \(0.85\) and differ by less than \(0.10\),
+and the other three are below \(0.70\). The script \texttt{templates.py}
+checks strict realizations in integer coordinates and all 37 comparisons
+by nonnegative combinations of at most six inequalities each. It expands
+\eqref{eq:fourtest} on the eight unit rays. This minimality concerns the
+specified weight test only.
+
+\subsection{Smooth counterexamples}\label{ss:smooth}
+The strict comparison in \eqref{eq:headline} persists under perturbations
+of the norm. For related continuity see \cite[Lemma~2.1]{Wan}.
+
+\begin{corollary}\label{cor:smooth}
+Suppose \(cN\le N'\le CN\) with \(c>0\) and \(K=C/c<\sqrt{\eta/\alpha}\).
+Then no set of at most four terminals attains the Steiner ratio of \(N'\).
+In particular this holds for the norms
+\[
+ F_m(z)=\Big(\sum_{j=0}^3(d_j\cdot z)^{2m}\Big)^{1/(2m)},
+ \qquad m=78,79,\ldots ,
+\]
+whose unit circles are real analytic with everywhere positive curvature.
+\end{corollary}
+\begin{proof}
+Both tree minima obey the same comparisons as each individual tree.
+Thus \(\sigma_{N'}\le K\alpha<\eta/K\le\sigma_{N'}^{\le4}\).
+For \(F_m\), take \(c=1\). Convexity gives the maximum over the octagon
+at a vertex, where \(C=(2+2q^{2m})^{1/(2m)}\). Indeed \(r<1.415\)
+gives \(\eta/\alpha>1.00895\), and the first five binomial terms give
+\(1.00895^{78}>2.002>2+2q^{156}\).
+The Hessian of \(F_m^{2m}\) is positive definite away from zero, because
+at least three nonparallel forms have nonzero values. Its gradient
+is nonzero at unit level by homogeneity, proving the assertion about curvature.
+\end{proof}
+
+\subsection{All four-point sets below the three-point value}\label{ss:four-cones}
+Keep \(B,U,d,V\) from the proof of \cref{th:four}. Work modulo translation in coordinates \(X\in\R^6\) relative to label 3.
+For \(01\mid23\) define
+\[
+ H=(01,03,12,13,23),\qquad \ell=LX,\qquad
+ k=\phi X,\qquad \phi=r(1,-1,0,1,-1,1).
+\]
+Here \(L\) pairs the differences \(X_i-X_j\) on \(H\) with
+\(d_0,d_1,d_1,d_3,d_4\), respectively. No sector restrictions are imposed.
+Let \(M_H(\ell)\) be the least sum over the eight spanning trees of \(H\). Put
+\[
+ \omega=(U,d,d,V,U),\quad \mu=(13-9r)/7,\quad \nu=(8-5r)/7,\qquad
+ \Psi(X)=\omega\ell+\max\{\mu k,-\nu k\}.
+\]
+\begin{theorem}\label{th:cones}
+The labelled configurations with \(S<BM\) form exactly 192 disjoint
+open polyhedral cones. They are the images under permutations and octagon
+symmetries of
+\[
+                  \Omega=\{X:\Psi(X)<B M_H(\ell)\}.
+\]
+In \(\Omega\) we have \(M=M_H(\ell)\), \(S=\Psi(X)\), and the only
+optimal topology is \(01\mid23\). The set of optimal junction placements
+is a nondegenerate segment for \(k>0\) and a point otherwise.
+For every \(\eta<c<B\), modulo positive scale and translation, the level
+\(S/M=c\) consists of 192 disjoint polyhedral \(4\)-spheres. Each bounds a
+five-dimensional bipyramid with nine vertices and sixteen facets.
+At \(c=B\) the same description applies to the frontier of the strict
+sublevel set, taken among configurations with \(M>0\).
+\end{theorem}
+\begin{proof}
+Use the \emph{unit} versions \(v_j/N(v_j)\) of the split columns
+\eqref{se:column} in edge order \(0,1,2,3,01\), writing \(C_i\) for
+column \(i\). Put
+\[
+ R=[C_1,C_{12},C_{21},C_{24},C_{34}],\qquad
+ G=(LR)^{-1},\qquad Z=RG,\qquad x=C_{11}-ZLC_{11}.
+\]
+Then \(\det(LR)=10-6r,\ \phi R=0,\ Lx=0,\ \phi x=1\).
+Consequently \(X=Z\ell+kx\). Let \(P_*=Z\mathbf1\), the equality example
+of \cref{th:four} in this frame. The two forms \(\omega L+\mu\phi\)
+and \(\omega L-\nu\phi\) pass the split test. Multiplying by the 40 columns
+gives at most one, with equality exactly on \(R\) and, respectively, on
+\(C_{11},C_{31}\) or \(C_{35}\). Hence \(\cost_{01\mid23}\ge\Psi\).
+
+If a topology costs less than \(BM\), the first five rows of
+\cref{th:four} fail, so we can put it in the frame \(0*1134\). Now \(\ell\)
+gives actual distances on \(H\), hence \(M\le M_H(\ell)\). This puts \(X\)
+in \(\Omega\). For the converse we derive the sectors from the cone itself.
+
+\step{Nine rays}
+For a nonempty proper \(F\subset H\), let \(j(F)\) be its graphic rank
+and put
+\[
+ z_F=\tfrac13 j(F)\mathbf1-\mathbf1_F,\qquad
+ A_F=\eta j(F)-\omega(F)>0,\qquad b=3(B-\eta).
+\]
+Kruskal's decomposition as in \cref{ss:growth} gives
+\[
+  \ell=\tfrac13 M_H(\ell)\mathbf1+\sum_F t_F z_F,\qquad
+  \omega\ell-\eta M_H(\ell)=\sum_F t_F A_F,\qquad t_F\ge0.
+\]
+Indeed \(A_F\) is positive by the strict weight and cut bounds of the
+last row. Thus \(M_H(\ell)>0\) on \(\Omega\). The seven sets needed are
+the four singleton edges other than \(13\), the two triangles, and
+\(H\setminus\{13\}\). For forests add singleton vectors. The singleton
+\(13\) is the sum of the two triangle vectors. A four-edge set missing an
+outer edge is a triangle plus one singleton. These identities preserve
+charges since \(A_F=\omega z_F\).
+
+Normalize \(M_H(\ell)=3\). Then \(\sum t_F A_F+\max(\mu k,-\nu k)<b\).
+Thus \((\ell,k)\) is a convex combination of \((\mathbf1,0)\) with
+positive coefficient and the nine vectors
+\[
+    \left(\mathbf1+\frac b{A_F}z_F,0\right),\qquad
+    (\mathbf1,u/2),\qquad(\mathbf1,-q/4).
+\]
+All nine give equality in the cone inequality, since a tree can use
+\(j(F)\) edges of \(F\), and \(b/\mu=u/2,\ b/\nu=q/4\).
+They generate the closed cone, as the two apices span the central ray.
+The sixteen defining forms \(B\mathbf1_T-\omega\) extended by \(-\mu\)
+or \(\nu\), for the eight trees \(T\), have nonnegative pairings with
+the nine rays. For each ray the tight forms have rank five, and for
+each form the tight rays have rank five. These rank checks verify
+extremality and the facet count. On \(\omega\ell=3\eta\) the apices are
+joined through the interior point \((\mathbf1,0)\) of the base.
+Indeed all sixteen inequalities are strict there. Intersecting the
+hull with \(k=0\) adds at most this point to the hull of the seven
+rescaled base rays. An extra point outside that hull would be extreme,
+whereas this point is interior in the section.
+
+\step{Sectors and placements}
+Substituting the nine rays into \(Z\ell+kx\) gives support word
+\texttt{011134} throughout, with length \(02\) exceeding every entry
+of \(\ell\) by at least \(u\) on these rays. The only ties are on
+\(03\) for \(F=\{01\}\) and \(12\) for \(F=\{23\}\), both between
+indices 1 and 2. At \(P_*\) the supports are strict. Convex combination
+gives strict supports in \(\Omega\) and \(M=M_H(\ell)\).
+
+For the first seven rays the coefficients \(G\ell\) on \(R\) exceed
+\(1/3\). At the positive apex add coefficient \(u/2\) on \(C_{11}\)
+or \(C_{31}\). The remaining coefficients on \(R\) are respectively
+\[
+      (B,0,1/2,1/2,r/4),\qquad(1/2,1/2,B,0,r/4).
+\]
+At the negative apex use \(q/4\) on \(C_{35}\) and
+\((4-r,r,4-r,r,2r-1)/4\) on \(R\).
+At \(P_*\) use \((U,d,U,d,V)\). Combining only rays of the required
+sign, all coefficients on \(R\) are positive inside the cone.
+The tight columns realize cost \(\Psi\). Conversely equality requires
+only tight columns. Applying \(\phi\) fixes the extra coefficient
+at \(-k\) for \(k<0\), or fixes the sum of the two extras at \(k\)
+for \(k>0\). Both extremes are feasible in the latter case and give
+different displacements at leaf 1, whose edge has positive vertical
+component from \(C_{11}\) at just one of the two extremes. At \(k=0\) only \(R\) remains.
+Independence of \(R\) proves the placement assertion.
+
+\step{Counting components}
+Under relabelling and dihedral symmetry \(d_j\mapsto d_{a\pm j}\)
+the word \texttt{011134} has a stabilizer of order two. To check, try
+the 24 permutations, adding 4 on pair reversal. Each sign determines
+\(a\) from the first index. Only the identity and the half-turn with
+\((02)(13)\) remain. Both preserve the split and \(\Psi,M_H\).
+Hence the \(24\cdot16/2=192\) images have distinct strict words and
+are disjoint. Only the stated topology can cost less than \(BM\).
+Even the closed cones meet only at zero. A tie can occur
+only on one of the two indicated rays, since the corresponding support
+difference is strictly positive on every other ray. The two alternative
+boundary words \texttt{012134} and \texttt{011234} both lie outside this
+orbit, by the same permutation test.
+
+Finally on \(\omega\ell=3\eta\), write \(\ell=\mathbf1+y\). The sublevel
+condition on this cone at any \(\eta<c\le B\) becomes
+\[
+       S<cM\quad\Longleftrightarrow\quad
+       \max\{\mu k,-\nu k\}-c M_H(y)<3(c-\eta).
+\]
+Here \(M_H(y)\le0\) by the charge decomposition. Changing \(c\) rescales
+the \(y\) and \(k\) directions separately. For \(c<B\) each point on the
+indicated boundary has \(3+M_H(y)>0\) and satisfies the strict inequality
+at \(B\), so lies in \(\Omega\). At \(c=B\), the boundary in the
+section is the frontier of the strict cone. Its points have ratio \(B\)
+by continuity. Conversely, since the family is finite every limit
+from below with ratio \(B\) is on one of these boundaries.
+This proves the level-set assertion.
+The script \texttt{growth\_four.py} checks the ray, support and rank
+calculations.
+\end{proof}
+
+\step{Forgetting labels and frame}
+Quotienting a level \(\eta<c<B\) by label permutations and
+octagon symmetries gives a single topological \(4\)-sphere. The same holds for
+the frontier at \(B\).
+Indeed on one bipyramid only the stabilizer acts. It exchanges
+\(01\) with \(23\) and \(03\) with \(12\) in \(\ell\), fixing the remaining
+entry and \(k\). Radial projection from \((\mathbf1,0)\) in the section
+gives a sphere with three fixed coordinates and two negated coordinates.
+On \(S^4\subset\R^3\times\mathbb C\) the map
+\((a,z)\mapsto(a,z^2/|z|)\), extended continuously at zero, identifies
+precisely these orbits and maps onto the sphere. Compactness gives a
+homeomorphism of the quotient.
+
+\subsection{An exact distance profile}\label{ss:four-growth}
+Let \(d_4(X)\) be the minimum sum of terminal displacements to a
+translated, scaled copy of \(P_*\), allowing permutations, octagon
+symmetries and scale zero. Set
+\[
+     \kappa_4=(227r-282)/574,\qquad \Lambda_4=(57-19r)/21.
+\]
+\begin{proposition}\label{prop:growth-four}
+For \(\eta\le c<B\) the possible values of \(d_4/M\) at \(S/M=c\)
+are exactly
+\[
+                  \left[\frac{c-\eta}{\Lambda_4},\,
+                         \frac{c-\eta}{\kappa_4}\right].
+\]
+This interval also describes the frontier at \(c=B\). In each
+normalized component with \(\eta<c<B\), and on each frontier
+component, the right endpoint occurs at one point and the left at
+two points exchanged by the stabilizer.
+In particular \(S\ge\min\{BM,\eta M+\kappa_4d_4\}\) for all quadruples,
+allowing repetitions. The cap \(B\) is best possible and equals the
+least ratio on three terminals.
+\end{proposition}
+\begin{proof}
+Work in \(\overline\Omega\) away from zero. Here \(S=\Psi\) and
+\(M=M_H(\ell)\) by continuity. Write \(D_*\) for the sum norm modulo translations
+and the span of \(P_*\), with labels and frame fixed. We first check
+\(d_4=D_*\) here. Normalize \(M=3\). For each of the nine rays as listed,
+anchoring the displacement \(X-P_*\) at label 1 gives sum below \(1/4\).
+Thus the same holds throughout the normalized cone. Negative scalings
+of a target are already covered by the half-turn.
+
+Any different target line is more than \(1/2\) from \(P_*\). Indeed let
+\(v=((5r-1)/7,r)\) be the vector on \(02\), of length \(l=(11+r)/7\).
+If the long pair changes labels, the displacement sum at scale \(s\ge0\)
+is at least \(\max(l-s,sl-1)\ge l-1\). If the long pair is unchanged
+but its direction \(v'\) before scaling is nonparallel, the sum is at
+least \(|\det(v,v')|/N^*(v')\). The minimum over the seven other lines
+in the octagon orbit is \((156r-69)/287>1/2\). Reversing the long vector
+costs at least \(l\). Preserving it leaves, up to the stabilizer,
+only the exchange of 1 and 3, costing at least \(1+s\) by
+their pair vector. The triangle inequality now leaves distance
+greater than \(1/4\) from \(X\) to each competing line.
+
+\step{Lower growth}
+For the seven sets \(F\) of \cref{th:cones}, in order \(01,03,12,23\),
+the triangles \(013,123\), then \(H\setminus\{13\}\), one has
+\(D_*(Z z_F)=D_*(Z\mathbf1_F)<2\). Indeed use \(Z\mathbf1_F\)
+with the missing singleton instead for the last set. Anchoring at
+\(2,2,0,0,2,0,0\) gives the sums
+\[
+ \tfrac17(11+r,\,3+6r,\,3+6r,\,11+r,\,6+5r,\,6+5r,\,3+6r).
+\]
+All seven charges are at least \(\min(\eta-U,1-\eta,V)>2\kappa_4\).
+
+Write \(J=(7,10,19,29,30)\) and
+\[
+ 82a=(62-35r,36-19r,33r-28,68r-90,71r-100,58-42r).
+\]
+Direct multiplication gives \(x=\sum_{i=1}^5a_i C_{J_i}+a_6P_*\).
+The first five coefficients are positive. With \(z=(5+19r)/41\), the
+covector \((z,z-r,q,1,-z,r-z)\) annihilates \(P_*\), takes value one
+on the five indicated columns and at most one on all 32 terminal columns.
+Thus \(D_*(x)=\sum_{i=1}^5a_i=(59r-60)/41=\mu/\kappa_4\).
+Since \(\nu>\mu\), the Kruskal decomposition and triangle inequality give
+\(S-\eta M\ge\kappa_4D_*\), with equality on \(P_*+t x\) for \(t\ge0\)
+within the cone. Conversely every positive charge on a contact set
+makes the inequality strict, as does \(k<0\). These are therefore
+all equality directions.
+
+\step{Upper growth}
+On \(\overline\Omega\), \(S-\eta M\) is the maximum of the sixteen forms
+\[
+      (\omega-\eta\mathbf1_T)L+\delta\phi,\qquad \delta=\mu,-\nu.
+\]
+Each annihilates \(P_*\). Multiplying by the 32 terminal columns gives
+maximum \(\Lambda_4\), occurring only for \(\delta=-\nu\) and
+\[
+ (T,C_i)=(\{01,03,12\},C_{25}),\quad(\{03,12,23\},C_{13}).
+\]
+This proves \(S-\eta M\le\Lambda_4D_*\). Modulo the span of \(P_*\)
+these are the only two equality directions. Indeed a sum-norm
+minimizer exists, and after decomposing its four displacements
+into unit rays, every used ray must attain \(\Lambda_4\) on the
+same maximizing form. Conversely each listed column is sharp
+by that form. Their projections are distinct, since keeping
+leaves 0 and 2 fixed forces the translation and change of scale
+to vanish. The stabilizer exchanges them and fixes \(x\).
+
+In the section \(\omega\ell=3\eta\) all three sharp directions,
+projected along \(P_*\), meet every indicated level above \(\eta\)
+exactly once by convexity and boundedness. These projections
+preserve both the quotient norm and the sixteen forms.
+Each level in one section is connected, so continuity gives
+the whole interval.
+
+\step{Sharpness of the cap}
+No quadruple with a repeated terminal belongs to a strict sublevel cone.
+The points \((0,0),\,(\pm1/2,1-q/2)\) have three unit distances and a
+tree of cost \(2B\) via \((0,1-u)\). Thus the least three-site ratio
+is \(B\). Repeating a label, at scale \(s\ge0\) the displacement sum is
+at least \(\max(s,1-2s)\) from the repeated pair and any unit pair.
+Hence \(d_4\ge1/3=M/6\). As \(\eta+\kappa_4/6>B\), the cap cannot
+increase. Continuity gives the same sharpness for distinct terminals.
+\end{proof}
+
+\subsection{The two competing topologies}\label{ss:other-four}
+Use the canonical frame on a closed cone and write
+\(T_2=\cost_{02\mid13}\), \(T_3=\cost_{03\mid12}\).
+The full comparison is especially simple on this region.
+
+\begin{proposition}\label{prop:other-four}
+On \(\overline\Omega\setminus\{0\}\) both competing costs are linear.
+The optimal junctions for \(T_2\) coincide and their common
+position ranges over a rectangle. For \(T_3\) the optimal
+placements form a segment. On this cone, including its
+frontier, the exact joint range for \(\eta\le c\le B\) is
+\[
+ \left\{\left(\frac{T_2}{M},\frac{T_3}{M}\right):\frac SM=c\right\}
+ =\left(\frac{18+r}{21},\frac{23-3r}{21}\right)
+       +(c-\eta)\conv\{a,e,b',g\},
+\]
+where
+\[
+ a=(2,2r),\quad e=(-2-2r,-1-r),\quad
+ b'=\tfrac1{23}(40-15r,30-17r),\quad g=(r,r/2).
+\]
+In particular
+\[
+    \frac{T_3-S}{M}\ge\frac{3-2r}{6},\qquad
+    \frac{T_2-T_3}{M}\ge\frac{3r-4}{12}.
+\]
+Both equalities occur only on the positive apex ray. The principal
+topology therefore stays uniquely optimal on the frontier.
+\end{proposition}
+
+\begin{proof}
+Change only the final split in the forty unit columns, to
+\(02\) or \(03\), keeping the column indices. For \(T_2,T_3\)
+respectively take leaf forces
+\[
+       (d_1,y,-d_1,-y),\qquad y=d_3\quad\text{or}\quad y=(r-2,2q).
+\]
+Both pass the split test. Their tight columns are exactly the
+unions of the following displayed choices. A basis consists of
+the fixed columns and one column from each further pair.
+The last column bounds every basis coefficient below at all
+nine normalized generators of \cref{th:cones}.
+\[
+\begin{array}{c|l|l|c}
+ &\text{fixed}&\text{further pairs}&\text{lower bound}\\\hline
+ T_2&1,11,21,31&(2,22),(12,24)&(2-r)/8\\
+ T_3&1,11,21,31,32&(2,22)&(2-r)/8
+\end{array}
+\]
+These are six inversions of order six, checked in
+\texttt{growth\_four.py}. Thus every basis works on the entire
+closed cone and the forces give the costs. On \(T_2\) the
+internal edge is zero. Writing \(z_j\) for the coefficient of
+column \(j\), both \(z_2+z_{22}\) and \(z_{12}+z_{24}\) are
+fixed by the differences on \(02\) and \(13\), respectively.
+The four choices realize the corners of the resulting rectangle
+in \((z_2,z_{12})\), and the fixed columns are independent.
+For the common junction \((p_1,p_2)\), these coordinates are
+\(p_1-p_2,p_1+p_2\) up to additive constants. The rectangle
+therefore remains a rectangle in the plane.
+For \(T_3\) the seven tight coefficients give a one-dimensional
+fiber, with the two indicated bases at opposite ends.
+These parametrizations are injective on placements, since
+the tight directions on each edge are independent.
+
+Normalize \(M=3\). At \(P_*\) the pair of costs is
+\(((18+r)/7,(23-3r)/7)\). Subtract this pair and divide by
+\(3(B-\eta)\) at the nine generators. In the order used for
+the distance profile, followed by the positive and negative
+apices, the results are
+\[
+  a,\ b',\ b',\ a,\ (1/2,r/2),\ (1/2,r/2),
+          \ (r,3r-3),\ e,\ g .
+\]
+All lie in the displayed quadrilateral by the four side tests.
+The charge decomposition in \cref{th:cones} gives a convex
+combination of the centre and the generators, with at most one
+apex used and total generator coefficient
+\((c-\eta)/(B-\eta)\). This gives inclusion.
+Conversely the first two generators share a minimizing tree
+\(\{01,03,12\}\), also minimizing at the centre and both apices.
+Combining them with either apex separately keeps \(M=3\) and
+makes \(S\) affine. The triangles \(a e b'\) and \(a b' g\)
+therefore give the entire quadrilateral. Minimizing the two
+differences over its vertices and \(\eta\le c\le B\) gives
+the stated bounds with equality only at \(c=B\) and vertex \(e\).
+\end{proof}

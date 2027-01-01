@@ -1,0 +1,299 @@
+\subsection{Perpendicular arms and short components}
+\label{rec:probe-section}
+
+\begin{lemma}\label{rec:perpendicular}
+Suppose two distinct blocks in an equality network have
+inward terminal arms at right angles. Write $a,b$ for
+their scales and $\delta$ for the distance between the
+two terminals. Then
+\[
+        \min(a,b)\le (2+r)\delta .
+\]
+The constant is optimal, already among three-block drawings.
+\end{lemma}
+
+\begin{proof}
+Normalize the directions to north and east, interchanging
+the blocks if necessary. In the notation of the six-site
+model write $B=p_1$, $C=p_2$, $M(x,y)=(-x,y)$ and
+$R(x,y)=(y,-x)$. The north arm has a unit contact in a
+direction from $\{B,MC\}$, and the east arm has one from
+$\{RMB,RC\}$, as follows by inspecting the possible
+terminal arms. The matrix of distances between the two
+pairs of directions is
+\[
+            \begin{pmatrix}u&1/2\\1/2&q/2\end{pmatrix}.
+\]
+If $\delta<\min(a,b)$, apply \eqref{rec:joint} to these two
+contacts. This gives $(1-u)\min(a,b)\le\delta$, which is also
+true in the complementary case.
+
+For sharpness let $t=(2-r)/4$, $H(x,y)=(y,x)$ and
+$z=-t p_4=(r/8,-3(2-r)/8)$. Use the three blocks
+\[
+             P_6,\qquad -tP_6,\qquad z+HP_6.
+\]
+They meet successively at $0$ and $z$. Here are direct
+distance checks for the incidence test. The functional
+$y-qx$ is at least one on $p_2,\ldots,p_5$ and nonpositive
+on both other blocks. The functional $x-qy$ at $z+Hp_i$
+for $2\le i\le5$ exceeds its value at $z$ by at least one
+and takes no larger value than at $z$ on the first two
+blocks. The two exceptional sites $p_1,z+Hp_1$ are
+separated from the middle block by $y+qx,x+qy$,
+respectively, with gaps one. Their mutual distance is one.
+This verifies every cross inequality. The end blocks
+therefore give perpendicular arms at distance $1-u$.
+See \texttt{Oct.Recover.Precise.optimal} and
+\texttt{Oct.Recover.Precise.achieves}.
+\end{proof}
+
+\begin{theorem}\label{rec:probes}
+Let $X,Y$ be nontrivial equality networks and $D=d_H(X,Y)$.
+Use any block presentations. Let $n$ bound the number of
+blocks of scale at most $4rD/3$ on each side. On each of
+the two terminal sets join all pairs at distance at most
+$9D/2$, and let $M$ bound the diameters of the resulting
+components, in the ambient norm. Then
+\[
+ d_H(P_X,P_Y)
+   \le \min\{(765+165n/2)D,\ 15M+832D\}.
+\]
+Consequently, for $k\ge1$,
+\[
+         K_k\le\min\{424 k,\,(1365+165k)/2\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We give the geometric details to accompany the formal
+argument. Within this proof, abbreviated references to
+\texttt{Width} and \texttt{Efficient} refer to the
+corresponding namespaces under \texttt{Oct.Narrow}.
+The case $D=0$ follows from recovery. Assume $D>0$.
+Call a point on a rod deep if its distances along the
+rod from both ends are greater than $49D$. The
+separation and transverse tests in the proof of
+Theorem~\ref{rec:main} will be used throughout.
+
+\paragraph{Widths in a strip.}
+Let a deep point be within $D$ of a point in a block
+of the other drawing of scale $b\le64D$. Then $b\le6D$.
+Indeed a junction is within $61b/100$ of the latter point.
+A nearest point to this junction on the first drawing
+must lie on the original rod and be more than $7D$ from
+its ends, since $49-2-64\cdot61/100>7$.
+If $b>16D$, a step of $4D$ from the junction along a
+nonparallel arm contradicts transverse separation.
+Now $b\le16D$, and testing the two nonparallel arms of
+length at least $b/2$ up to distance $b/2$ gives
+$ub/2\le2D$. Indeed the junction and both test points
+still project to the original rod, as their nearest
+points stay within $2D+(61/100+1/2)b<49D$ of the deep point.
+
+Hence the entire block fits in the strip of transverse
+radius $D$ about the rod line. Its diameter is at most
+$(2+u)b<4b$, so the nearest points of the first drawing
+remain on the same rod. Pull the rod direction back to the
+unit model by the octagonal symmetry. For a direction $v$
+the transverse coordinate is $\det(v,p)$. The following
+differences of model sites give the indicated lower bounds
+on the transverse width, allowing reversal of $v$.
+\[
+\begin{array}{c|c|c}
+ v&\text{difference}&\text{absolute determinant}\\ \hline
+ (1,0)&p_5-p_0&2+r/4\\
+ (u,u)&p_5-p_0&(1+5r/2)/2\\
+ (0,1)&p_4-p_1&(2+3r)/4\\
+ (-u,u)&p_5-p_0&3r/4
+\end{array}
+\]
+In particular $b\le4rD/3$. In the first three rows,
+$2+u$ is strictly less than $7/4$ times the last entry.
+Thus two points of the rod within $D$ of this block
+are less than $11D/2$ apart. For the last row apply
+$\varphi(x,y)=-x+qy$. Its dual norm is one,
+$\varphi(-u,u)=1$, and on all model rods its range
+is contained in $[0,2r-1]$, as checked at the ten
+endpoints. Since $2r-1<(7/4)(3r/4)$, the same conclusion
+follows. These are the tests in \texttt{Width.budget\_tick}.
+
+\paragraph{The length needed for a sample.}
+Take either of the two choices
+\[
+             T=11nD/2,\qquad T=M+67D/15 ,
+             \qquad S=T+51D.
+\]
+Each closed interval of length $T$ consisting of deep
+points has a point within $D$ of a block of the other
+drawing of scale greater than $64D$. For the first
+choice take $n+1$ points spaced by $11D/2$. The strip
+test would otherwise charge them to different small
+blocks, of which there are at most $n$.
+
+For the second choice we use the bound $13b/20$ on
+the distance from any point of a block to one of its
+terminals. For a junction-to-terminal rod this follows
+from its length. For the middle edge use at the nearer
+end the terminal arm of length $b/4$. For a rod
+joining two junctions along an ordinary direction,
+the nearer junction is at most $\xi b/2$ away and has
+a perpendicular terminal arm of length at most $b/2$.
+The resulting distance is at most
+$b(1+q\xi)/2<13b/20$ by the norm formula in these
+two perpendicular compass directions.
+In the absence of the desired sample, every interval
+point is therefore within $(1+13r/15)D<2.23D$ of a
+terminal of the other drawing. Partition the interval
+with mesh less than $D/100$. The chosen terminals at
+successive subdivision points are at distance less
+than $9D/2$, so the two extreme choices are within $M$
+of one another. This gives $T\le M+4.46D$, a contradiction.
+
+\paragraph{Matching a large junction.}
+Take a junction $x$ of a block of scale $a>22S$.
+We claim that the other drawing has a junction within
+$8D$ of $x$ on a block of scale at least $80D$.
+A junction of scale above $16D$ cannot be at distance
+in $(8D,a/4-9D]$ from $x$. Its nearest point is on
+one of the three rays from $x$, more than $7D$ from
+either end, so the transverse test applies.
+
+Suppose the claim fails. On each ordinary ray use the
+interval starting at $50D$ and ending at $50D+T=S-D$.
+It is deep. For some $j$ in that interval we find a point
+$w$ on a rod of a block of scale $b>64D$ within $D$ of
+$x+jv$, where $v$ is the ray direction. Choose a junction
+endpoint $y$ of this rod. It must be farther than
+$a/4-9D$ from $x$. Otherwise it is within $8D$, giving
+$b<80D$. The rod must have length at least $41D$,
+so its other end must be a junction as well. That junction
+also lies within $a/4-9D$ and therefore within $8D$
+of $x$. Convexity contradicts $N(w-x)\ge49D$.
+
+Now $N(w-x)\le S$, so $(61/100)b>a/4-9D-S$ and $b>7S$.
+There is room to travel $j+4D$ toward $y$. The transverse
+test shows that the direction is parallel to $v$.
+An inward step of length $j+4D$ would put $x-4Dv$
+within $2D$ of the first network, impossible in this
+three-ray star. Hence $y$ lies in the outward direction.
+The other endpoint lies within $S$ of $x$, since it
+is less than $j+4D$ inward from $w$. It must be a terminal.
+The two ordinary rays therefore give two perpendicular
+arms of scales above $7S$ with terminals at distance at
+most $2S$. One block is excluded by its internal spacing
+and uniqueness of a terminal arm. In different blocks this
+contradicts Proposition~\ref{rec:perpendicular}, since
+$2(2+r)<7$. This proves the claim
+(\texttt{Efficient.rod\_hub}).
+
+\paragraph{Matching the rays.}
+The directions at the matched junctions agree, since
+testing the second star at radius $14D$ puts the test
+points within $9D$ of the corresponding first rays
+in a common frame and $14u>9$. Along a common ray,
+if a junction-to-junction rod has length $h>16D$,
+the other length is at most $h+17D$. Otherwise the
+nearest point to its far junction on the opposite drawing
+lies on that longer rod, within $9D$ of parameter $h$
+and more than $7D$ inside. This again violates the
+transverse test. In particular a matching block of scale
+$b$ satisfies $\xi b\ge a/4-17D$, hence $b>8S$.
+
+Consider the ordinary rod of length $L=\xi a$ between
+two adjacent junctions. If the match at either end also
+uses an internal rod in that direction, its length is
+within $17D$ of $L$. Its far endpoint is then within
+$33D$ of the other match. By junction separation the
+endpoints coincide, so the rod is internal at both ends.
+Suppose instead that the matches of scales $b,c$ use
+terminal arms of lengths $m,n$ pointing at one another.
+Let $\delta$ be the distance between their tips. We show
+\[
+                m+n\le L+16D,\qquad \delta\le S+24D .
+\]
+First $m,n\le L-S$. For example $m\le L+17D$ by
+the length test. If $m>L-S$, the tip would be within
+$S+16D<c/4$ of the opposite junction. This contradicts
+vertex separation. Translating both arms to the original
+line costs at most $8D$ each. If $m+n>L+16D$, the second
+tip would be within $16D$ of the first arm at parameter
+$L-n$, more than $16D$ inside. This is impossible for
+a vertex.
+
+For the reverse estimate suppose $L>m+n+S+8D$.
+Sample between $m+50D$ and $m+S-D$. At some parameter
+$i$ a point within $D$ belongs to a rod in a block above
+$64D$. Travel toward a junction of that rod. At least
+$4D$ is available, by transverse exclusion of junctions,
+so this rod is parallel to the original. On advancing
+toward the corresponding end of the original rod, the
+two ends must be within $10D$ in longitudinal parameter.
+Otherwise a junction projects strictly inside the
+other rod with more than $7D$ of room, using the
+$D$ offset of the two aligned samples and a further
+$D$ to pass to a nearest point. Thus the new junction
+is within $11D$ of the corresponding original end and
+hence coincides with its match. The sampled rod must
+then be one of the two terminal arms. This gives
+$i\le m+9D$ or $L-i\le n+9D$, both impossible.
+We have $|L-m-n|\le S+8D$, whence the claimed bound
+on $\delta$ (\texttt{Efficient.rod\_gap}).
+
+The two blocks must be distinct. Within a single block,
+spacing would identify the two tips, contrary to uniqueness
+of the inward direction. Since $(2+r)\delta<\min(b,c)$,
+the ordinary attachment test gives $m=b/2$, $n=c/2$
+and $|b-c|\le(2+r)\delta$. Choose the end junction of
+the original block first, so its other ordinary arm
+has length $a/2$. The common-ray test gives
+$\xi b\ge a/2-17D$. It follows that
+\[
+ m+n\ge \frac{a/2-17D}{\xi}-\frac{2+r}{2}(S+24D)
+       > \xi a+16D ,
+\]
+where the last inequality uses $\xi<0.61$, $a>22S$
+and $S\ge51D$. This contradiction settles the ordinary
+rays. In particular, the matched scales differ by at
+most $17D/\xi<34D$.
+
+For $a>23S$ both scales exceed $22S$. A mismatch in
+terminal status on the principal ray would give an
+additional junction on one side, with a matched junction
+within $8D$ on the other side. There it would be within
+$8D+17D+8D$ of the terminal, contradicting separation
+since the matching block has scale above $8S$.
+This proves the correspondence of the three rays, with
+matching lengths differing by at most $34D$
+(\texttt{Efficient.rod\_frame}).
+
+\paragraph{Recovery.}
+Take a terminal in one drawing and a nearest point in
+the other. If the latter lies on a block of scale at
+most $23S$, some terminal of that block is within
+$D+13(23S)/20\le15S$ of the initial terminal.
+Otherwise its rod, viewed from a junction, has a
+matched rod in the initial drawing. Clamping its
+parameter to the matched interval costs at most $34D$,
+so the initial terminal is within $43D$ of the matched
+rod. By separation it must lie within $86D$ of an
+endpoint, which must itself be a terminal. The
+corresponding endpoint of the original rod is thus
+within $86D+34D+8D=128D\le15S$ of the initial terminal.
+The same reasoning in either direction gives the two
+estimates, since $15S$ equals their respective right
+sides.
+
+Finally if all blocks on one side are of scale at most
+$4rD/3$, that entire image has diameter at most $8kD$.
+The terminal distance is then at most $(1+8k)D$.
+Otherwise we can take $n=k-1$, giving
+$(1365+165k)D/2$, at most $424kD$ for $k\ge2$.
+For $k=1$ use the local estimate when both blocks are
+at scale at least $80D$ and the diameter estimate
+$4\cdot80D+D$ otherwise. With a singleton on either
+side the cost is at most $D$. See
+\texttt{Oct.LocalBound.cluster\_rate},
+\texttt{Oct.LocalBound.probe\_rate} and
+\texttt{Efficient.from\_count}.
+\end{proof}

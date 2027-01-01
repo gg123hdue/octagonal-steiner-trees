@@ -1,0 +1,226 @@
+\section{The pressures of equality networks}\label{rp:equilibrium}
+\subsection{Screening intervals and full balance}
+
+The two survivors in Section~\ref{eq:lean} give the same tree
+in two frames. We determine exactly how much information the
+ear tests lose. This also gives a direct check on the signs and
+normalizations in the formal proof.
+
+\begin{theorem}\label{rp:bands}
+Keep the discrete construction and the value \(s=1\) of either
+equality diagram. The values of \(t\) admitted by the recursive
+test are exactly
+\[
+ \begin{array}{c|c}
+   K=6 & [1/5,r-1]\\
+   K=7 & [3-2r,9/5-r].
+ \end{array}
+\]
+The full pressure equations have a solution only at \(t=1-u\)
+in either frame. There the nine pressures are unique and
+strictly positive.
+\end{theorem}
+\begin{proof}
+Only the seed and ear inequalities involve \(t\).
+The seed is \(q^2\le t\le q\). For transparency, the
+nonempty lists of ear tests in these two constructions
+are as follows, suppressing repeated inequalities. The
+three-leaf part gives
+\[
+      0\le (40+20r)t\le H,\qquad
+      0\le 40-(40+20r)t\le H .
+\]
+The four-leaf part adds \(0\le X,Y\le H\) and \(Z\ge0\), where
+\[
+\begin{array}{c|ccc}
+ K&X&Y&Z\\ \hline
+ 6& -10r+(40+30r)t &(20+10r)(1-t)& (20+10r)t-4-2r\\
+ 7& 10r+(20+10r)t  &20+10r-(40+30r)t&16-2r-(20+10r)t .
+\end{array}
+\]
+These rows follow by removing the rightmost available ear
+as in Section~\ref{eq:lean}. Substitution at the two seed
+endpoints verifies every bound except that on \(Z\). That
+last inequality cuts off the left end in the first frame
+and the right end in the second. This gives both intervals.
+
+Use the unscaled model coordinates in the introduction. The two
+orthogonal maps taking the recursive frame to this frame are
+\(O_\sigma(x,y)=(\sigma u(x+y),u(x-y))\), with \(\sigma=1\)
+for \(K=6\) and \(\sigma=-1\) for \(K=7\). At \(p_0\) the inward
+ray is north, the image of \(-U_1\) in either case. Its force is
+therefore
+\[
+        A=O_\sigma(-f_1)=(a,1),\qquad
+        a=\sigma r(t-1+u).
+\]
+The southwest inward ray at \(p_1\) has force \(B\).
+The northwest ray from \(J_0\) to \(J_1\) has support \(A+B\)
+by balance. Evaluating on the two rays gives
+\[
+ B_x+B_y=-r,\qquad 1-a+B_y-B_x=r,\qquad
+ B=\big((1-a)/2-r,(a-1)/2\big).
+\]
+The six inward forces in index order are
+\(A,B,-B,B,-B,-A\) by the common assignment.
+Conversely balance propagates this formula from \(A\) along
+all junctions. Once one force at a junction is known,
+the two other forces have prescribed sum and lie on two
+nonparallel supporting lines. Their values are determined.
+The three vectors \(A,B,A+B\) lie on the required dual
+sides precisely when \(|a|\le q^2\), by substitution in \(D\).
+
+One can now check the ear table directly. In the model
+the four-leaf order is \(2,4,5,3\) for \(K=6\) and
+its reverse for \(K=7\). Use hats for pressures multiplied
+by 40. Erasing \(5\) gives
+\(\widehat y_{53}=20(1-a/q)\) and
+\(\widehat y_{54}=20(1+a/q)\). The next equation, at
+\(4\), is
+\[
+ \widehat y_{42}(q,-1)+\widehat y_{43}(1,q)
+                 =-40B+\widehat y_{54}(-q,-1).
+\]
+Then \(X,Y\) are \(\widehat y_{42},\widehat y_{43}\)
+for \(K=6\), in the opposite order for \(K=7\). In
+both cases \(Z=2H-40-\widehat y_{43}\).
+
+Vary the marks by varying the two generators with velocities
+\[
+             \dot b=(1,-q),\qquad \dot c=(u,1-u).
+\]
+All nine contact derivatives vanish. Indeed the three contact
+directions \(b,c,c-b\) have supports \((q,1),(-q,1),(-1,-q)\),
+which annihilate \(\dot b,\dot c,\dot c-\dot b\), respectively.
+Pair the full force equation at each mark with its velocity and
+sum. The edge contributions cancel and give
+\[
+   0=2B\cdot(\dot b-\dot c)-A\cdot(\dot b+2\dot c)=-(2+r)a .
+\]
+This calculation is a linear combination of the leaf equations.
+It requires no motion of the minimizing tree. It gives \(a=0\)
+and hence the stated parameter. At \(t=3r-4\) the last expression
+is instead \(\sigma(3r-4)\ne0\).
+
+For completeness, the unscaled pressures at \(t=1-u\) are
+\[
+\begin{array}{c|ccccccccc}
+  ij&01&02&12&13&23&24&34&35&45\\ \hline
+  y_{ij}&1/2&1/2&(1+r)/4&1/4&1/2&1/4&(1+r)/4&1/2&1/2 .
+\end{array}
+\]
+Substitution verifies all six equations. Successively solving at
+\(p_0,p_1,p_2,p_3\) determines two remaining incident pressures
+at a time by independent normals, then one edge remains. Thus
+the weights are unique as well.
+\end{proof}
+
+\subsection{How many spanning trees are needed?}
+A \emph{law} on trees means a probability distribution on
+distinct edge sets. Its marginal on an edge is the probability
+that the tree contains that edge. The next question concerns
+the law, even though the edge marginals are fixed.
+\begin{theorem}[Smallest supporting measures]\label{rp:sparse}
+The normalized pressure vector \(y/\alpha\) on the six-point model
+is a convex combination of five spanning trees. No smaller support
+is possible. There are precisely four minimizing measures on the
+labelled contact graph.
+\end{theorem}
+\begin{proof}
+Use masses \(20y_e\) and total mass \(20\alpha\). Write
+\(d=2+r\), \(h=3-r\), so \(d+h=5\), \(d>2h>0\) and
+\(d/h\) is irrational. The triangles on \(0,1,2\) and \(3,4,5\)
+are joined by the three edges \(13,23,24\).
+For \(L\in\{01,02\}\), \(R\in\{35,45\}\), let \(L',R'\)
+denote the other choices. The following five trees have the
+required marginals, as is seen by summing down each edge.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Mass & Left triangle & Crossing edges & Right triangle\\
+\midrule
+\(2h\) & \(01,02\)&\(23\)&\(35,45\)\\
+\(h\) & \(L\)&\(13,23,24\)&\(R\)\\
+\(2d-h\)& \(L,12\)&\(23\)&\(R,34\)\\
+\(d\)& \(L',12\)&\(13\)&\(R',34\)\\
+\(d\)& \(L',12\)&\(24\)&\(R',34\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Conversely, let a positive measure on distinct spanning trees have
+these marginals. At the left end a tree uses both \(01,02\) or
+exactly one. Each has mass \(10\), and the total is \(4d+2h\).
+Thus trees using both have mass \(2h\) in all. They omit \(12\)
+by acyclicity. All trees omitting \(12\) together have mass
+\(3h\), so mass \(h\) uses a single edge of the left triangle.
+Such a tree must contain \(13\) to connect vertex \(1\) or
+the pair \(\{0,1\}\) to the rest.
+
+The remaining trees use \(12\). They fall into two classes
+according to whether \(01\) or \(02\) is present. Each class has
+mass at least \(2d-h>5\), because the trees using a specified
+one of \(01,02\) alone at vertex \(0\) have mass \(2d\).
+The edge \(13\), of mass \(5>3h\), must occur in at least one
+of these two classes, and cannot occur throughout that class.
+It follows that at least five trees are required.
+
+With exactly five trees the four left classes just described
+have sizes \(1,1,1,2\), the last two in some order. In particular
+there are single trees of masses \(2h\) and \(h\). The tree of
+the split class using \(13\) has mass \(5-h\) or \(5-3h\),
+according as the tree of mass \(2h\) omits or uses \(13\).
+The two classes with \(12\) have total masses \(2d\) and \(2d-h\).
+Consequently each of their three individual masses has strictly
+positive coefficient of \(d\) in the rational basis \(d,h\).
+Only the first two trees can contribute to a collection of
+total mass \(h\) or \(2h\).
+
+Apply the same count at the right end. The tree using just one
+edge in the right triangle must be the very same tree of mass
+\(h\), and the tree using both \(35,45\) is the tree of mass
+\(2h\). The former requires all three crossing edges. Every
+other tree requires just one. The remaining masses on \(13,24\)
+are each \(d\). The singleton class with \(12\) is too heavy
+for either. Thus both trees of the split class are needed,
+one for each edge. Their combined mass cannot exceed \(2d\)
+and is at least \(2d-h\). If the tree of mass \(2h\) contributed
+to either edge, this combined mass would be \(2d-2h\), a
+contradiction. Both masses therefore equal \(d\).
+At each end the pair of mass-\(d\) trees must use the same
+attachment, opposite to the choice of the mass-\(h\) tree.
+This recovers the table. Its four choices are distinct because
+their mass-\(h\) trees differ.
+\end{proof}
+
+In the formal supplement \texttt{Disk.complete\_pressure}
+establishes Theorem~\ref{rp:bands} conditional on an admitted
+diagram of equality cost. It reads the inward directions at
+the developed marks. The theorem \texttt{Disk.sparse\_pressure}
+characterizes all lists of at most five positive tree masses
+satisfying this system, up to permutation. In those statements
+the contact variables are \(4y_e\), and the tree masses are
+scaled to total \(20\alpha\). The comparison of the tree
+encoding with a connectivity test on all \(2^9\) subgraphs
+is in \texttt{GraphCode.lean}. The arguments for general assemblies do
+not enter these formal proofs.
+
+\paragraph{An independent check by projection.}
+The 55 indicator vectors of contact spanning trees have
+rank nine. Write the prescribed marginal vector \(4y=a+rb\)
+with rational \(a,b\). A real span of tree vectors containing
+\(4y\) must contain both \(a,b\), as its rational
+annihilators vanish on both. A minimum support is linearly
+independent. Indeed a nonzero dependence has coefficients
+summing to zero, since each tree has five edges. Moving the
+masses until one vanishes would give a smaller support.
+Extend any independent support of size at most five to
+five independent vectors by giving the new trees zero mass.
+Modulo the plane spanned by \(a,b\), their rank is three.
+Enumerate the spaces spanned by independent triples in
+this quotient and take all tree vectors projecting into
+each such space. Exactly 68 distinct sets so obtained contain
+at least five vectors, and none contains more than six.
+This leaves 98 five-element subsets. The exact systems
+for these subsets give four nonnegative solutions, all
+strictly positive on their five trees. These small checks
+are in \texttt{verify\_global.py}.

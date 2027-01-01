@@ -1,0 +1,285 @@
+\section{Exponential growth under a common change of levels}
+\label{sn:spiral-section}
+
+The dependence on the number of terminals in
+Theorem~\ref{sn:moving} must be exponential. The obstruction can occur at the true Steiner
+minimum, using the actual bottleneck array.
+
+For \(n\ge2\) write \(a=3-2r,\ D_0=2+u,\ \delta=a^{n-1}\).
+Let \(J\) be rotation by \(90^\circ\) counterclockwise and put
+\[
+ T_s z=p_4+sJz,\quad T=T_a,\qquad
+ H=\bigcup_{i=0}^{n-1}T^i(P_6).
+\]
+Let \(W\) be the corresponding union of block trees.
+
+\begin{lemma}[Rigidity of the spiral]\label{sn:spiral-rigid}
+The set \(H\) attains equality, with unique shortest
+network \(W\). Each block meets only its immediate neighbours,
+at terminal 4 of the earlier block and terminal 0 of the next.
+For every equality set of at most \(5n+1\) sites sufficiently
+close to \(H\) in Hausdorff distance, the decomposition
+is unique with the same incidences and directions.
+This still holds if only a shortest network is required
+to be sufficiently close to \(W\). In both cases the successive
+scales \(l_i\), \(0\le i<n\), satisfy \(l_{i+1}\ge a l_i\).
+The minimum spacing is \(l_{n-1}\) and the diameter of
+the set and its shortest network is \(D_0l_0\).
+\end{lemma}
+\begin{proof}
+We first work in the frame of the outermost block.
+The following direct substitutions give both the path
+inequalities and the contact controlling successive scales.
+For \(i=0,1,2,3,5\) in this order the minima of
+\(N(Tp_k-p_i)\) over \(1\le k\le5\) are
+\[
+          7u-3,\quad 1/2+r,\quad 1,\quad 3u-1,\quad 1 .
+\]
+Only the pairs \((i,k)=(2,2),(5,1)\) have value one.
+For \(s\) near \(a\) these distances are
+\begin{equation}\label{sn:lock}
+ N(T_s p_2-p_2)=1+(s-a)/2,\qquad
+ N(T_s p_1-p_5)=1
+\end{equation}
+by their respective supports \((-1,q),(-q,-1)\), which
+remain unique. Thus for two consecutive blocks in these
+orientations, at scales \(l,l'\) with \(l'/l\) near \(a\),
+the path inequality
+on the first pair forces \(l'\ge a l\).
+
+For more distant blocks observe that \(T\) sends the ball
+of radius \(D_0\) about zero into itself since \(2+aD_0<D_0\).
+All model sites lie in that ball. Hence every site two or
+more steps further in lies within \(a^2D_0\) of \(T^2 0\).
+But
+\[
+  \min_{i\ne4}N(T^2 0-p_i)=5/2-r,\qquad
+          5/2-r-a^2D_0=1+(29r-41)/2>1 .
+\]
+Applying these comparisons in each block frame gives
+exactly the consecutive intersections and proves the path
+inequalities. Thus \(H\) attains equality. Its spanning
+list has five copies of each \(1,a,\ldots,\delta\).
+
+Put \(o=p_5/2\). All sites except the first block's \(p_0,p_5\)
+lie strictly inside the ball about \(o\) of radius \(D_0/2\).
+Indeed this holds by substitution on \(P_6\), and
+\[
+ \max_k N(Tp_k-o)=11/2-3r<D_0/2,\qquad
+ N(T^2 0-o)+a^2D_0=5/2-r+a^2D_0<D_0/2 .
+\]
+Thus \(H\) and \(W\) have diameter \(D_0\), since each
+block tree lies in the convex hull of its terminals.
+
+\paragraph{Local rigidity.}
+The decomposition is unique. At level \(a^i\), \(i<n-1\),
+the merger of six classes consists of the five singletons
+at indices \(0,1,2,3,5\) of that block and the deeper
+chain. A block of that scale must select one point from
+each, since its six sites have all mutual bottlenecks
+equal to its scale. The five singletons determine the
+block. Their contact graph has just one vertex of degree
+one, \(p_5\), so it must be an end of the full block.
+Its remaining contact has Euclidean length \(|c|_2\),
+different from \(|b|_2\), so after central inversion if
+necessary the contact is \(p_5p_3\). No nonidentity
+octagonal symmetry fixes \(c\), since its slope has
+magnitude \(3q\). This fixes the missing point. The
+innermost six sites are already prescribed. This proves
+uniqueness of \(W\) by Theorem~\ref{sn:rigid}.
+
+As in the chain proof, any equality set on at most \(5n+1\) sites
+sufficiently close to \(H\) has the same block incidences
+and orientations, up to correspondence of labels. Indeed,
+from any sequence converging to \(H\), pass to a subsequence
+with fixed block incidences and symmetries. Its limiting
+decomposition is admissible by continuity, so must be
+the one prescribed. The two end labellings differ by central
+inversion and give identical trees. There must eventually be \(5n+1\)
+distinct sites by separation at the limit, so all scales
+have positive limits. Each block displacement in the
+subsequence is a positive multiple of its limit. Thus
+the prescribed correspondences and directions hold locally,
+and the decomposition is unique since each block is
+specified by its incidences. By \eqref{sn:lock} the new scales
+satisfy
+\begin{equation}\label{sn:lock-iterated}
+                l_{i+1}\ge a l_i,\qquad
+                l_0\le l_{n-1}/\delta .
+\end{equation}
+The scales remain strictly decreasing, so by the path
+inequalities and the innermost contacts the minimum spacing
+is \(l_{n-1}\). The diameter of the set and of its shortest network is
+\(D_0 l_0\), by the strict ball bounds in the first frame.
+
+For the network error alone, equality networks on at most
+\(5n+1\) distinct sites converging to \(W\) also have their
+sites converging to \(H\) up to relabelling. Pass to
+convergent sites and fixed block data as in the proof of
+Theorem~\ref{sn:drift}. The union of the limiting block
+trees, allowing zero scales, is \(W\), and their lengths
+sum to \(\alpha M\) of the limit sites. Thus \(W\) is a
+shortest equality network on those sites by the ratio
+inequality. All its leaves and all its degree-two bends
+must be terminals by Theorem~\ref{sn:rigid}. Here each
+successive joint is such a bend, with its two inward
+directions northeast and west in the earlier block frame.
+This accounts for all \(5n+1\) distinct sites of \(H\).
+\end{proof}
+
+\begin{theorem}[Shrinking spiral]\label{sn:spiral}
+For \(n\ge2\), \(0\le j\le4\)
+and all sufficiently small \(t>0\), there are \(m=5n+1+j\)
+distinct terminals \(P_t\) with a unique shortest network
+\(X_t\). With \(B=b(P_t)\), their excess in
+Theorem~\ref{sn:moving} is
+\[
+       E=\begin{cases}
+          \alpha t/2,&j=0,\\
+          (1-\alpha)(t+(j-1)t^2),&1\le j\le4 .
+       \end{cases}
+\]
+Among equality targets with \(b(P')=h\circ B\) for a
+nondecreasing \(1\)-Lipschitz \(h\) fixing zero, both
+minimum errors are
+\begin{equation}\label{sn:spiral-rate}
+   \min\max_i N(p_i-p'_i)
+     =\min d_H(X_t,Y)=\frac{D_0 t}{2a^{n-1}} .
+\end{equation}
+Here \(Y\) is shortest for \(P'\), and one target attains
+both minima. When \(j=0\) the same assertion holds if the
+condition on \(b(P')\) is weakened to requiring only that
+the minimum spacing between labels cannot increase.
+\end{theorem}
+
+Consequently every valid replacement for \(C_m\) in
+Theorem~\ref{sn:moving} satisfies
+\begin{equation}\label{sn:exponential}
+ C_{5n+1+j}\ \ge\ 8D_0(3+2r)^{n-1}
+        \begin{cases}
+         2/\alpha,&j=0,\\
+         1/(1-\alpha),&1\le j\le4 ,
+        \end{cases}
+\end{equation}
+by the terminal estimate and letting \(t\downarrow0\).
+This rules out every polynomial bound for that problem.
+The restriction on the levels matters. For this family,
+allowing them to increase gives errors \(O(t)\) with an
+absolute constant, just by returning to the unperturbed
+spiral and merging any added labels.
+
+\begin{proof}
+Use the spiral in Lemma~\ref{sn:spiral-rigid}.
+\paragraph{A shorter last block.}
+First let \(j=0\). Reduce the scale of the last block alone
+from \(\delta\) to \(\delta-t\) about its joint, taking
+the union of the corresponding block trees for \(X_t\).
+They remain embedded for small \(t\) by separation and
+unchanged incident directions.
+
+This is still the unique shortest network. On \(H\) the
+unique minimizing tree \(W\) has just one full trivalent
+expansion, adding a zero leaf at each joint. All other
+topologies have a positive gap, which persists by continuity
+of their minimum lengths, since moving leaves changes any
+fixed-topology minimum by at most the total motion. On the same topology the balancing
+supports of Lemma~\ref{sn:fixed} still apply since there is
+no change of directions. They certify optimality and force
+each positive arm onto its old ray and each zero arm to stay
+zero. The nonparallel intersections again give uniqueness.
+This argument uses the calibration of the fixed tree, with
+no assumption of ratio equality at \(P_t\).
+
+Put \(\lambda=a^{n-2}\). The spanning list now has the
+old levels except that all five copies of \(\delta\)
+become \(\delta-t\) and one of the five copies of
+\(\lambda\) becomes \(\lambda-t/2\). Indeed by
+\eqref{sn:lock} just one new edge enters strictly between
+the two levels, merging a singleton into the last block.
+Earlier cross distances stay above their required levels
+by strict separation, with contacts on unchanged pairs
+unaffected. The lengths of \(X_t\) and the terminal MST
+have therefore dropped by \(5\alpha t\) and \(5t+t/2\).
+This gives the stated excess.
+
+\paragraph{Extra labels.}
+For \(1\le j\le4\), instead retain all of \(H,W\).
+At \(p_1\) of the first block add a segment pointing east
+with \(j\) new labels at increasing distances
+\(t,t+t^2,\ldots,t+(j-1)t^2\). Write \(s=t+(j-1)t^2\)
+for its length. The site \(p_1\) is strictly rightmost in
+\(H\), by \(p_{4,x}+aD_0<p_{1,x}\). Hence the old
+bottlenecks do not change and the added spanning entries
+are \(t\) and \(j-1\) copies of \(t^2\). Indeed any edge
+from another old site to a new one can be replaced in a
+chain by a step to \(p_1\) and the successive short steps.
+
+To verify optimality and uniqueness first add just the far
+endpoint at distance \(s\). At \(s=0\) any minimizing
+trivalent placement must contract the two coincident leaves
+at \(p_1\) to the same point, since otherwise a positive
+circuit could be cut. Its image is \(W\) by uniqueness.
+The only expansion there has the two leaves at one junction
+with their two arms zero, by the degree count. As above,
+all other topologies have a positive gap. For \(s>0\) use
+the old supports, adding \((1,0)\) on the east arm.
+The southwest inward support at \(p_1\) is
+\((1/2-r,-1/2)\). The sum is strictly inside \(D\), so
+its negative on the remaining zero leaf balances the
+new junction and forces that leaf to stay zero. The same
+calibration and ray argument therefore proves uniqueness.
+Adding the intermediate labels on this segment preserves it.
+Both lengths have increased by \(s\), giving excess
+\((1-\alpha)s\).
+
+\paragraph{The two exact errors.}
+In the extra-label case necessarily \(h(t)=0\). Otherwise
+the count of positive spanning entries after applying \(h\)
+is between \(5n+1\) and \(5n+4\), impossible at equality.
+This uses the fact that the transformed spanning list is
+obtained by applying \(h\) entrywise, by threshold
+connectivity. Thus the target has at most \(5n+1\) sites.
+
+To prove either lower bound it suffices to consider errors
+tending to zero with \(t\). The terminal sets then converge
+to \(H\), using the recovery argument for the network error.
+There are eventually \(5n+1\) distinct target sites.
+For \(j=0\) their minimum spacing is at most \(\delta-t\)
+by hypothesis. With extra labels it is \(h(\delta)\le
+\delta-t\) by nonexpansion and \(h(t)=0\).
+This spacing is \(l_{n-1}\). Thus \eqref{sn:lock-iterated}
+bounds the target diameter by \(D_0(1-t/\delta)\).
+Both the source network and its terminals have diameter
+at least \(D_0\). Half the diameter drop bounds both
+errors below.
+
+For attainment dilate \(H,W\) about \(o\) by
+\(\theta=1-t/\delta\), keeping every old correspondence
+and sending extra labels to the new position of \(p_1\).
+Prescribe \(h(a^i)=\theta a^i\) on all unchanged old
+levels. For \(j=0\) prescribe also
+\[
+       h(\delta-t)=\delta-t,\qquad
+       h(\lambda-t/2)=\theta\lambda .
+\]
+With extra labels prescribe \(h=0\) up to \(t\).
+In either case fix zero, interpolate linearly, and extend
+with slope one beyond the last level. The prescribed values
+are nondecreasing and so are the losses, giving the required
+map. At the lowered penultimate level the two successive
+mergers simply coalesce. Thus the entire target bottleneck
+array is \(h\circ B\).
+
+Homothety moves each corresponding old point by at most
+\(D_0 t/(2\delta)\). For \(j=0\) the last block already
+has the target scale, so the comparison on it is just a
+translation by the displacement of its joint. In the
+extra-label case the new segment is within
+\[
+        s+(t/\delta)N(p_1-o)
+            =s+(t/\delta)(r-1/2)<D_0 t/(2\delta)
+\]
+of the image of \(p_1\) for small \(t\), since
+\(r-1/2+a<D_0/2\). The same matching includes every
+point of the target. This proves \eqref{sn:spiral-rate}.
+\end{proof}

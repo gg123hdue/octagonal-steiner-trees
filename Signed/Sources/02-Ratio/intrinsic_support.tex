@@ -1,0 +1,141 @@
+\begin{lemma}[Linear supports for intrinsic distances]\label{eq:intrinsic}
+Fix a triangulation and a positive development \(p\).
+For every pair \(a,b\) of labels there is a linear form
+\(L_{ab}\) on the space of all label positions such that
+\[
+ L_{ab}(p)=d_N^p(a,b),\qquad L_{ab}(w)\le d_N^w(a,b)
+\]
+for all \(w\) in a common neighbourhood of \(p\).
+Here \(d_N^w\) is the intrinsic distance at development \(w\).
+Each form is a sum of at most \(n-1\) terms
+\(\phi(w_z-w_a)\), with \(n\) the number of labels and
+\(\phi\) chosen from the eight linear forms defining \(N\).
+\end{lemma}
+
+\begin{proof}
+Use the fixed strictly convex norm \(G_1\) at \(p\) to
+choose the route. Write \(u\prec v\prec y\) for equality
+in the intrinsic triangle inequality from \(u\) to \(y\)
+via \(v\) in this metric, allowing coincident points.
+The relation is used only for this initial choice.
+Write \(w(x)\) for the barycentric development of a
+point \(x\) in the abstract disk and \(w_i=w(i)\) for a label.
+
+Suppose \(a\ne b\). Among labels \(z\ne a\) satisfying
+\(a\prec z\prec b\), choose one closest to \(a\).
+A minimizing subpath from \(a\) to \(z\) contains no
+other label. It develops straight, since away from labels
+a point has a planar or half-plane chart and \(G_1\)
+is strictly convex. Consequently this subpath has
+\(N\)-length \(N(p_z-p_a)\).
+Repeat from \(z\) to \(b\). The remaining \(G_1\)-distance
+strictly decreases, so the process gives a chain of distinct
+labels ending at \(b\).
+
+Work backwards along this chain. In addition to the
+asserted equality, we require an initial covector
+\(\phi\le N\) supporting \(p_z-p_a\) and the bound
+\begin{equation}\label{eq:intrinsic-envelope}
+ L_{ab}(w)\le \phi(w(x)-w_a)+d_N^w(x,b)
+\end{equation}
+whenever \(x\) lies in a face incident to any label \(i\)
+with \(i\prec a\prec b\). In particular \(x=a\) is allowed.
+For \(z=b\) take \(L_{ab}(w)=\phi(w_b-w_a)\).
+The chord bound proves \eqref{eq:intrinsic-envelope}.
+If \(z\ne b\), let \(y\) be the next label and \(\sigma\)
+the initial covector already chosen for \(z,b\).
+Put
+\[
+ L_{ab}(w)=\phi(w_z-w_a)+L_{zb}(w).
+\]
+At \(p\) the right side is at least \(d_N^p(a,b)\)
+by concatenation. If \(\sigma\) also supports \(p_z-p_a\),
+take \(\phi=\sigma\). Then \eqref{eq:intrinsic-envelope}
+follows immediately from the bound for \(z,b\), since
+\(i\prec z\prec b\).
+
+Otherwise choose any defining covector \(\phi\)
+supporting \(p_z-p_a\). The linear form \(H=\sigma-\phi\)
+satisfies
+\[
+ H(p_a-p_z)>0,\qquad H(p_y-p_z)\ge0.
+\]
+Call the mesh edges incident to \(z\) its spokes.
+We claim that some spoke \(zr\)
+has \(H(p_r-p_z)<0\) and separates the incoming and
+outgoing subpaths in the abstract link at \(z\).
+Indeed, follow the link from the first subpath ray
+to the second. Successive directions turn consistently,
+because the adjacent positive triangles lie on opposite
+sides of their common edge. Each individual turn is
+strictly smaller than a half-circle. Here and below
+the angular interval is measured on the abstract link,
+even if the development winds. If every intervening
+spoke had nonnegative \(H\), the whole interval would
+remain in a single lift of the closed semicircle
+\(H\ge0\). A turn of less than a half-circle cannot
+jump the complementary open semicircle. The first
+direction is strictly inside, so the interval would be
+shorter than a half-circle. A sufficiently short chord
+would lift through the consecutive triangles in the fan,
+shortening the route for \(G_1\). This proves the claim.
+
+The spoke separates every such \(i\) from \(b\).
+For if a minimizing continuation past the incoming
+subpath towards \(i\) met the spoke, the route from \(z\)
+to that meeting point would have chord length, since
+the spoke itself joins them. Strict convexity forces
+the initial ray to point along the spoke, contrary to
+its positive \(H\)-value. The same argument on the
+outgoing branch uses its nonnegative \(H\)-value.
+The spoke is an interior diagonal, so every face
+incident to \(i\) lies on its closed side.
+
+The strict inequality \(H(w_r-w_z)<0\) persists nearby.
+A shortest \(N\)-route from \(x\) to \(b\) must meet
+the spoke at some \(u\), possibly \(x\) itself.
+The point \(u\) lies in a face at \(z\), and
+\(H(w(u)-w_z)\le0\). The inductive bound gives
+\begin{align*}
+ L_{ab}(w)
+ &\le \phi(w_z-w_a)+\sigma(w(u)-w_z)+d_N^w(u,b)\\
+ &\le \phi(w(u)-w_a)+d_N^w(u,b)\\
+ &\le \phi(w(x)-w_a)+d_N^w(x,b).
+\end{align*}
+This proves \eqref{eq:intrinsic-envelope}. Taking
+\(w=p\) and \(x=a\) gives the required equality.
+For \(a=b\) take the zero form. Intersect the finitely
+many neighbourhoods to finish.
+\end{proof}
+
+\paragraph{Two consequences.}
+If the full-label bottleneck of \(a,b\) equals
+\(d_N^p(a,b)\), the chain above consists of one leg.
+Otherwise equality in the calibration splits the
+distance as the sum of the two positive distances via
+the first intermediate label. Their maximum bounds the
+bottleneck from above, a contradiction. In fact every
+\(G_1\)-minimizer is free of intermediate labels.
+If some such route visited a third label, a nearest
+intermediate label in the construction would occur
+strictly before \(b\). Thus the contact has a straight
+lift.
+
+There is also a finite maximum formula on each convex
+set \(D\) of positive developments of the same triangulation.
+For fixed \(a,b\), retain all sums of at most \(n-1\) of the
+indicated terms that are lower bounds throughout \(D\).
+Their maximum gives \(d_N(a,b)\) everywhere on
+\(\overline D\), including collapsed diagrams.
+Indeed, along any segment in \(D\) the distance is continuous
+and has a supporting line locally at every interior point.
+It is therefore convex. To see this, subtract the endpoint
+secant and add \(\varepsilon t(t-1)\) on \([0,1]\).
+A strict secant violation would give a positive interior
+maximum for small \(\varepsilon>0\). The local supporting line
+at that point forces the average of two nearby symmetric
+values of the perturbed function to be strictly larger.
+Convexity propagates any local lower support from its
+point of equality to all of \(D\), by restricting to
+segments from that point. The assertion follows by
+finiteness of the list and continuity on the closure.

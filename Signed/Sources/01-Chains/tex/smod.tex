@@ -1,0 +1,180 @@
+\section{Sharp bounds on shape changes}\label{ss:growth}
+Throughout this section assume \(\varepsilon\le1/2\). Write \(H\) for the
+ordered contact edge set
+\[
+                    AB,\ AC,\ BC,\ BD,\ CD,\ CE,\ DE,\ DF,\ EF.
+\]
+Pair the displacement from earlier to later letter with \((q,-1)\) on
+\(AB,CD,EF\), with \((1,-q)\) on \(AC,BD,CE,DF\), and with \((q,1)\)
+on \(BC,DE\). Let \(L\) be the resulting linear map in relative coordinates.
+These nine supports are exact at \(P\), and always underestimate or equal
+the respective lengths. Each noncontact has length at least \(2+r\) at
+\(P\), so throughout the ball it exceeds every contact length. Hence \(M\)
+is the minimum spanning cost in \(H\).
+
+\step{Coordinates for shape}
+Given \(Y=X-P\), put \(z=Lb(Y)\) and \(k=K\cdot Y\). The nine charges
+\begin{equation}\label{se:prices}
+      p=\tfrac14(2,2,1+r,1,2,1,1+r,2,2)
+\end{equation}
+satisfy \(pL=g\) in relative coordinates and \(\sum p_i=5\alpha\). Direct multiplication with the nine columns \(R\) gives \(\det(LR)=448-320r\ne0\). Since \(KR=0\) and \(K\ne0\), the ten rows \(L,K\) are independent. Hence \((z,k)\) determine \(Y\) up to translation. Adding a multiple of \(P\) shifts \(z\) by a constant and leaves \(k\) unchanged. Denote the induced quotient norm by \(D(z,k)=d_P(X)\). Replacing all contact lengths by their linear supports and using the principal topology gives the following auxiliary function.
+\begin{equation}\label{se:def}
+            \Delta_0:=(g\cdot X+m|K\cdot X|)-\alpha M_0(X)
+           =p\cdot z-\alpha\min_{T\text{ spanning }H}\sum_{e\in T}z_e+m|k|.
+\end{equation}
+Here \(M_0\) is the minimum spanning cost in \(H\) at the linear supports. We first compare two positively homogeneous functions of nine variables after the constant shift. All directions can be tested arbitrarily close to \(P\).
+
+\subsection{A decomposition using Kruskal's algorithm}
+Write \(\rrg(F)\) for six minus the number of components of the spanning subgraph with edge set \(F\). For \(\varnothing\ne F\subsetneq H\) define
+\[
+                        A(F)=\alpha\rrg(F)-\sum_{e\in F}p_e .
+\]
+For \(z\) with distinct levels \(t_1<\cdots<t_l\) put \(F_j=\{e:z_e\le t_j\}\). Then
+\[
+ z=t_l\mathbf1-\sum_{j<l}(t_{j+1}-t_j)\mathbf1_{F_j},\qquad
+ \Delta_0=m|k|+\sum_{j<l}(t_{j+1}-t_j)A(F_j).
+\]
+In fact a greedy spanning tree contains \(\rrg(F_j)\) edges of \(F_j\) simultaneously for every \(j\). Thus the lower bound reduces by the triangle inequality to the transverse vector \((0,1)\) and the negative indicators \((-\mathbf1_F,0)\).
+
+There is a short reduction of the \(510\) sets \(F\). Complete each connected component to its induced subgraph in \(H\), temporarily adding missing edges. Its rank stays the same. To recover the original negative indicator add one positive singleton for each missing edge. This adds \(p_e\) to the charge for each such edge, exactly as needed. Ranks and charges are additive across connected components. Within an induced component a skipped letter between consecutive present letters forces the unique edge across the gap to be a bridge, since contact indices differ by at most two. Split at all those bridges, accounting for them as separate negative singletons. The remaining blocks are induced by intervals of consecutive letters. Ranks add at each step. An interval of six gives a constant vector of quotient norm and charge zero.
+
+\step{Short list of checks}
+Put \(\xi=(3-r)/20\), \(D_0=(39r-2)/28\) and \(\kappa=\xi/D_0=(115r-72)/2170\).
+The following table gives upper bounds \(U\) on \(D\) for all required generators except the two end triangles. Single edges use their negative indicator, with the same bound for the opposite vector. Other letter strings denote all edges induced on those letters, taken negatively. Apply the half-turn to omit repetitions.
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Generator&Anchor&Scale&\(U\)&Charge\\\midrule
+\((0,1)\)&\(C\)&0&\(3u-1\)&\(m\)\\
+\(AB\)&\(D\)&0&\(3u\)&\(\alpha-1/2\)\\
+\(AC\)&\(D\)&0&\(7/2-r\)&\(\alpha-1/2\)\\
+\(BC\)&\(F\)&0&\((9r-5)/4\)&\(\alpha-(1+r)/4\)\\
+\(BD\)&\(E\)&0&\((3+r)/2\)&\(\alpha-1/4\)\\
+\(CD\)&\(A\)&0&\(7u-2\)&\(\alpha-1/2\)\\
+\(BCD\)&\(A\)&0&\(1+5r/4\)&\((8-r)/20\)\\
+\(ABCD\)&\(F\)&\(-1/4\)&\(7/2-3r/4\)&\((2+r)/20\)\\
+\(BCDE\)&\(B\)&\(-1/2\)&2&\(4\xi\)\\
+\(ABCDE\)&\(A\)&\(-1/2\)&1&\(2\xi\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check \(U\) by ten linear equations, solve \(Lb(Y)=z,\ K\cdot Y=k\), setting \(Y_F=0\). For scale \(s\) and anchor \(i\) in the row, sum the six norms of \(Y_j-Y_i-s(P_j-P_i)\). This gives \(U\). The charge exceeds \(\kappa U\) in each row. The same strict comparison holds for the positive singletons, with charge \(p_e\ge1/4\) and \(U<3\).
+
+\subsection{The two sharp directions}
+Consider \((z,k)=(-\mathbf1_{\{AB,AC,BC\}},0)\), of charge \(\xi\). Here is a primal and dual certificate for \(D=D_0\). In the following display \(b=b(P)\), and \(C_i\) denotes a terminal column of \eqref{se:column}. Set
+\[
+\begin{aligned}
+ J&=(0,10,20,21,29,30,35,40,47),\qquad s=(4r-9)/28,\\
+ 56\,a&=(8+12r,\,4+20r,\,2+10r,\,4-r,\,14-7r,\\
+       &\hspace{72pt}14r-14,\,20-12r,\,8r-4,\,20r-24).
+\end{aligned}
+\]
+All nine coefficients are positive. For \(v=sb+\sum_{j=1}^9 a_j C_{J_j}\), substitution gives \(Lv=z,\ Kv=0,\ \sum_j c_{J_j}a_j=D_0\). This proves the upper estimate by moving one terminal for each column and absorbing a translation. For the reverse bound use the covector with \(\tau=(8r-11)/7\)
+whose first five pairs are
+\[
+ (1,\tau),\quad(\tau,1),\quad(-1,-q),\quad(-q,-1),\quad
+ \left(\frac{-3-r}{7},\frac{-3+6r}{7}\right).
+\]
+Again the sixth pair makes their sum zero. Its maximum dual norm is 1, it annihilates \(b\), and it evaluates to \(c_i\) on each listed column. This gives the matching lower bound. Moreover these nine columns together with \(b\) are independent, as one can check by elimination. Thus this supporting covector on the quotient is unique. The half-turn gives the other end triangle \(DEF\), with a different unique supporting covector.
+
+\step{The lower estimate for \(\Delta_0\)}
+Apply the triangle inequality for \(D\) to the preceding decomposition. Every nonconstant generator has charge at least \(\kappa\) times its quotient norm. The comparison is strict except for the two end triangles. A mixture with positive coefficients on both triangles would require a common supporting covector for equality in the triangle inequality. The two distinct unique covectors rule this out. Therefore, apart from the zero class, equality holds precisely when \(k=0\) and all nine contact lengths are the same except that the three on one end triangle are reduced by a common positive amount. These directions exist by the rank calculation, and small multiples stay in the prescribed ball.
+
+
+\subsection{The steepest directions}
+
+Equation \eqref{se:def} expresses \(\Delta_0\) as the maximum of the linear forms
+\[
+                 g_\pm-\alpha\sum_{e\in T}L_e,\qquad T\text{ spanning }H .
+\]
+Each annihilates translations and \(P\). Its dual norm on the quotient is the maximum of the six individual dual norms. To bound the entry at a vertex, enumerate all nonempty subsets of its incident edges, again using symmetry.
+\[
+\begin{array}{c|ccc}
+& A&B&C\\\hline
+\text{Subsets}&3&7&15\\
++\ \text{maximum}&(2+r)/5&1/2+3r/5&(19-2r)/10\\
+-\ \text{maximum}&(2+r)/5&(27-9r)/10&(18r-11)/10\\
+\text{Maximizing edges}&AB,AC&BD&BC,CD,CE
+\end{array}
+\]
+The entries are obtained by subtracting the incident gradients with their signs at the indicated letter. The overall maximum occurs only for the plus form at \(C\) with \(BC,CD,CE\), or at \(D\) by symmetry. The only exposed unit move at \(C\) is southeast. Adding \(AB\) and either \(DF\) or \(EF\) gives a spanning tree. Such a tree cannot maximize at \(D\) as well, since the two required sets contain a cycle. It follows that, modulo scaling and translation, equality off the zero class holds exactly for a positive move of \(C\) southeast or \(D\) northwest. Indeed, in a least-sum representative of an equality class all nonzero moves must attain the maximum of a common form. Conversely each of the two moves attains that bound already before taking the quotient.
+
+
+\subsection{Changes of supporting sector and topology}
+It remains to pass from the linearized expression \(\Delta_0\) to
+\(\Delta=S(X)-\alpha M(X)\). For a set \(I\) of edges among
+\[
+                    AC,\ BC,\ BD,\ CE,\ DE,\ DF,
+\]
+let \(L^I\) replace the corresponding supports in \(L\) by \((1,q)\).
+Throughout our ball the vector of actual contact lengths is \(L^I b(X)\)
+for some \(I\). Indeed the displacements at \(P\) are
+\((u,-1-u),(h+u,-q/2),(h,3/2)\) in the three respective classes
+listed at the beginning of this section. A change of norm at most
+\(1/2\) keeps the first class in its sector. In the other two classes
+only the horizontal and the diagonal wall, respectively, can be crossed.
+Choose \(I\) to consist of the strict changes.
+
+\step{Four rows}
+Write \(G=g\cdot X+m|K\cdot X|\), and \(M_0\) for the spanning cost
+in \(H\) at the original supports. Then
+\[
+         \Delta\le G-\alpha M_0=\Delta_0,
+\]
+because \(S\le G\) and \(M\ge M_0\). For the lower bound, whenever
+\(I\ne\varnothing\) or one of \(T_L,T_R\) is optimal we claim
+\begin{equation}\label{eq:strictcharge}
+              \Delta>3/125>\kappa/2\ge\kappa d_P(X).
+\end{equation}
+In every other case \(\Delta=\Delta_0\).
+
+First suppose \(S=G\) and \(I\ne\varnothing\). Use the first applicable
+row below, reversing the labels and applying the half-turn if necessary
+at each test. Thus \(BC\) tests \(BC,DE\) together, then \(AC\)
+tests \(AC,DF\), then \(BD\) tests \(BD,CE\). In each row require the named
+edge to lie in \(I\) after this choice. Set \(Y=g+(\ell/25)K\), so
+\(Y\cdot X\le S\). If a competing topology is optimal, take \(T_L\)
+by symmetry and use the last row with \(Y=Y_L\) for any \(I\).
+The nine integers give \(25a\) in contact order.
+\[
+\begin{array}{c|r|rrrrrrrrr|r|r}
+ &\ell&AB&AC&BC&BD&CD&CE&DE&DF&EF&N_I&500\,b_{\min}\\\hline
+ BC&2&21&6&23&1&20&10&13&11&20&32&1144-791r\\
+ AC&-3&23&20&7&7&14&9&17&14&14&8&425-292r\\
+ BD&-1&14&15&12&10&23&3&19&18&11&2&500-343r\\
+ T_L&-&10&24&12&16&10&6&16&11&20&64&196r-205
+\end{array}
+\]
+Each \(a\) is nonnegative, sums to 5 and gives weight at most
+\(|U|-1\) on the edges induced by every nonempty \(U\) of the six
+labels. Summing over components gives \(a(F)\le\rrg(F)\).
+Kruskal's decomposition therefore gives \(M\le a L^I b(X)\).
+Form \(W=Y-\alpha a L^I\), restoring the final pair to make the sum
+zero. The last columns count choices of \(I\) and give 500 times
+the minimum of \(W\cdot P-\|W\|_*/2\) over those choices.
+For example, the third row uses \(I=\{BD\}\) and \(\{BD,CE\}\).
+Each entry is obtained by the six dual norms, with
+\(\|W\|_*=\max_i N^*(W_i)\). Every last entry exceeds 12.
+Since \(\Delta\ge W\cdot X\), this proves \eqref{eq:strictcharge}.
+
+\begin{proof}[Conclusion of \cref{st:shape}]
+The two comparisons follow from the bounds on \(\Delta_0\) and the
+four rows. Nontrivial lower equality requires \(I=\varnothing\),
+\(k=0\) and exactly the end-triangle change found above.
+Conversely these conditions suffice, since \(K\cdot X=0\) gives
+\(Y_L\cdot X,Y_R\cdot X\ge g_+\cdot X=G\) by the first force row
+in \cref{ss:separation} and its half-turn.
+
+For upper equality one needs the steepest change and \(M=M_0\).
+By symmetry write \(X\), up to translation, as \(sP\) plus a southeast
+move of length \(t>0\) at \(C\). Here \(s>0\), since a contact
+unaffected by the move differs from its position at \(P\) by at most
+\(1/2\) in displacement. The three linearized lengths on \(BC,CD,CE\)
+are strictly below \(2s\), and all others at least \(2s\). This forest
+is required in every tree attaining \(M_0\). The first sector change
+occurs on \(BC\) as \(t\) passes \(sq/2\), making \(M>M_0\).
+For \(t\le sq/2\) no contact changes support, and \(K\cdot X>0\)
+gives \(S=G\) by the same plus-sign comparison. This characterizes
+upper equality. Both sharp directions can be taken arbitrarily small.
+\end{proof}

@@ -1,0 +1,54 @@
+\begin{lemma}[Persistence of a change of diagonal]\label{eq:persist}
+Consider the flat-face reduction on a weakly oriented disk.
+Suppose the selected face has third vertex \(v\) strictly
+inside the segment \(ij\), where \(ij\) is an internal
+diagonal, and the opposite vertex is \(u\).
+Assume that no edge has zero length and the selected flat face
+has maximum perimeter among the flat faces. The exchange of
+\(ij\) for \(uv\) is legal throughout a relative neighbourhood
+of the given drawing among weakly oriented drawings. It
+preserves all intrinsic label distances for \(N\) and each
+\(G_j\). On positive drawings in this neighbourhood the new
+drawing is positive as well, and the exchange is reversible.
+\end{lemma}
+\begin{proof}
+In this proof \(i,j,u,v\) also denote the developed coordinates.
+Choose a linear functional \(f\) with
+\[
+ f(i)< f(u),f(v)< f(j).
+\]
+When \(i,j,u\) are noncollinear we can arrange
+\(f(u)=(f(i)+f(j))/2\) by taking \(f\) constant along the
+line from \(u\) to the midpoint of \(ij\). Otherwise the
+perimeter of the triangle \(iju\) is at most twice the
+length of \(ij\). Hence \(u\) is on the segment \(ij\)
+and differs from both endpoints. In each case the strict
+inequalities persist in an open neighbourhood.
+
+Take a nearby valid drawing. Write \([xyz]=
+\det(y-x,z-x)\). Interchange \(u,v\) if necessary so that
+\([iju],[jiv]\ge0\). If either vanishes, its third vertex
+lies strictly between \(i\) and \(j\) by the inequalities
+for \(f\), so the flat exchange applies again. Otherwise
+the identity
+\[
+ (f(j)-f(i))[ivu]
+ =(f(v)-f(i))[iju]+(f(u)-f(i))[jiv]
+\]
+and the analogous identity for \([vju]\), with coefficients
+\(f(j)-f(v)\) and \(f(j)-f(u)\), give strict positivity.
+Thus the two triangles form a convex quadrilateral.
+The exchange is then reversible. Both exchanges preserve
+distances by the local replacements in Section~\ref{ord:sec}.
+A finite sequence persists by intersecting these
+neighbourhoods, using validity after each exchange.
+\end{proof}
+
+Consequently, when a limiting drawing of the full label
+count admits a positive representation by these exchanges,
+the same ordered exchanges can be made along any sufficiently
+late part of an approximating sequence. The target triangles
+are positive there by openness. The individual objectives,
+the cost and the secondary sum of squared radii are unchanged.
+This justifies using the positive representation at the
+limit even when the original triangulation has a flat face.

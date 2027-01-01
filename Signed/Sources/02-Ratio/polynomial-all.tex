@@ -1,0 +1,178 @@
+\subsection{A sharp radius for analytic continuation}
+The two intersections of opposite supporting lines in the
+pressure plane are
+\[
+ E_{XT}=(0,(4+r)/10),\qquad E_{AY}=(x_*,0),
+ \qquad x_*=(4+3r)/5 .
+\]
+Off the quadrilateral we ask only for analytic continuation
+of the vector of masses, with no sign requirement. For \(R>0\)
+write \(\mathcal Q_R=\{p:\operatorname{dist}_2(p,\mathcal Q)<R\}\),
+using Euclidean distance in the pressure plane.
+
+\begin{theorem}\label{rp:polynomial-all}
+The largest \(R\) for which a selector of width twelve
+extends real analytically to \(\mathcal Q_R\) is
+\((9-r)/5\). On any open convex set containing
+\(\mathcal Q\) and both \(E_{XT},E_{AY}\), the least
+width of an analytically extendible selector is thirteen.
+In particular, even for polynomial masses of arbitrary degree
+on all labelled MSTs the minimum width is thirteen.
+\end{theorem}
+
+\begin{proof}
+The affine construction gives thirteen on every domain.
+Since every point in \(\mathcal Q\) has \(x\le x_H\),
+the distance of \(E_{AY}\) from it is
+\(x_*-x_H=(9-r)/5\), attained at \(H\).
+The distance of \(E_{XT}\) is smaller, even by comparison
+with \(O\). Formula~\eqref{rp:selector-pole} works on the
+whole open neighbourhood of radius \((9-r)/5\). Any larger
+one is convex and contains both extra intersections.
+
+Suppose a selector of width twelve extends analytically
+to such a convex domain containing both intersections.
+All nonzero coordinate functions are simultaneously nonzero
+on a dense open subset of the interior. Therefore
+the union of the supports has size at most twelve, hence exactly
+twelve by Theorem~\ref{rp:corners}. The columns have rank at
+least eleven by the local support bound near \(Y\), since
+dependence elimination reduces each support to at most the rank.
+Rank twelve would give affine masses, excluded by
+Theorem~\ref{rp:affine-reduction}. Thus the mass vector has
+the form \(w+\lambda d\), with \(w\) affine, \(d\) a constant
+generator of the kernel and \(\lambda\) real analytic. Indeed one
+can solve in eleven independent columns for \(w\).
+
+Keep the four side tests \(X,Y,A,T\), now permitting overlaps.
+In set operations each letter denotes the trees having positive
+slack in the corresponding test.
+Call a side forced if some tree having slack there has
+\(d_i\ne0\). On a forced side, \(\lambda=-w_i/d_i\)
+on the part of the supporting line in the domain, by the
+identity theorem in one variable.
+Two opposite sides cannot both be forced. The two lines
+intersect, as is seen from the coordinates of the four
+vertices, so their affine restrictions agree at the
+intersection. They therefore extend to one affine function
+on the plane. Replacing \(\lambda\) by this function
+preserves all four vertex values, giving a nonnegative
+affine selector. This is impossible. In particular
+\(X\cap T=A\cap Y=\varnothing\), since a nonzero mass
+vanishing on two sides cannot be affine.
+On an unforced side all trees with slack there have affine
+masses, each a multiple of that slack.
+
+There are at least two trees in \(X\setminus A\).
+If \(X\cap A\) is empty, use the two block deficits at \(H\).
+Otherwise the side for \(Y\) is unforced. The \(Y\) masses
+are proportional to \(y\), so after their contributions
+are subtracted the deficits at \(C\) are both \(x_C/2\).
+At \(C\) only \(X\setminus A\) can supply them.
+There is also at least one tree in \(A\setminus X\), by
+the test at \(O\). Hence \(3\le |X\cup A|\le4\), the
+upper bound following at \(Y\).
+
+\paragraph{Three trees in the union.}
+There are two \(X\) trees and one \(A\) tree, disjoint.
+At \(H\) these all have positive mass, so none is in \(Y\)
+or \(T\). The two \(X\) masses there are \(x_H/2\).
+The unique \(A\) mass is \(\alpha-b_1\).
+Apply the origin test of Theorem~\ref{rp:affine-reduction},
+allowing the following modifications.
+
+Set aside the unique \(A\) tree. Among the remaining trees
+using neither external edge, call those of positive mass at
+\(O\) active and let \(k\) count the others, including any
+inactive \(T\)'s. At \(Y\) these active and inactive trees
+together have mass \(\alpha-y_Y\). Thus the same forced-edge
+tests give \(k\ge1\), and the number active is \(9-n_Y-k\).
+The local check and the vector \(F\) are unchanged, since
+they use only \(O,H\) and every \(T\) mass vanishes at \(H\).
+In particular \(k\le2\).
+For \(k=1\) the unique inactive tree omits the
+second \(01\), giving the same test \(F\in W\).
+For \(k=2\), \(F\notin W\) as before, and any extra column
+needed in its span has positive mass at \(H\), hence type
+\(G\). For either \(k\), if just one inactive tree omits the second
+\(01\), its mass at \(Y\) is at least
+\[
+ \alpha-y_Y-b_{10}(Y)>2\alpha-b_7(Y)-b_8(Y)-b_9(Y).
+\]
+It too cannot have type \(T\). These observations justify
+the same filters on the extra columns in both cases.
+
+The surviving tests all have \(n_Y=2\) and exactly one active
+\(T\). Neither \(Y\) tree can be in \(T\). Indeed such an
+overlap would force the \(Y,T\) sides, leaving the \(X\)
+masses proportional to \(x\). The remaining two deficits at
+\(C\) would then require two \(Y\) trees outside \(T\).
+Thus the triangle slack at \(Y\) is carried entirely by the
+single active \(T\), and the masses of the two \(Y\) trees
+there are determined by the deficits. The final quotient
+test at \(Y\) is unchanged and excludes every case.
+
+\paragraph{Four trees in the union.}
+The remaining eight give one of the \(1{,}482\) supports at
+\(Y\). Adjoin to these eight columns the six rational parts
+of the target as in Theorem~\ref{rp:corners}. The resulting
+rank modulo 1009 is eleven. Because the full list has rational
+rank eleven and spans those six parts, its four other columns
+belong to this modular space. Enumerate the binary tree columns
+there by pivot rows. Add four distinct trees from \(X\cup A\),
+with the opposite-side exclusions above, taking at least two
+from \(X\setminus A\) and at least one from \(A\setminus X\).
+
+For any two side tests \(I,J\), form the intersection of their
+supporting lines. At this point \(b\) must lie in the span of
+the listed columns outside \(I\cup J\). Indeed the identities
+for \(b\) and the vanishing of masses on lines continue
+analytically, even at the two intersections outside
+\(\mathcal Q\). Apply the test at \(O,C,H\) and at these two
+additional intersections. For example, for \(X,T\) use the
+proportional target
+\[
+             s_T(Y)b(O)-s_T(O)b(Y),
+\]
+where \(s_T\) is the triangle slack. For \(A,Y\) use
+\(s_A(H)b(O)-s_A(O)b(H)\), where \(s_A=\alpha-b_1\).
+One may split into two rational parts and test both modulo
+1009. Each tested span uses at most ten columns, since
+\(|X|,|Y|\ge2\) and the pair \(A,T\) at \(C\)
+excludes at least one \(T\) among the eight and one \(A\)
+among the four. A binary minor of order at most ten has modulus
+at most \(11^{11/2}/2^{10}<1009\) by bordering and
+Hadamard's inequality.
+
+These tests leave 811 lists. At a point \(p\in\mathcal Q\)
+permit the listed columns except those with positive slack
+on a side through \(p\). A test consists of \(p\) and a
+linear functional positive on \(b(p)\). It excludes a list
+if the functional is nonpositive on every permitted column.
+Three tests suffice. The last column counts new exclusions.
+\[
+\begin{array}{c|l|r}
+ H & b_2+b_{11}>b_1+b_{10} &346\\
+ O & b_2+b_3>b_0+b_{15} &253\\
+ H & b_0+b_6>b_1+b_{17} &212
+\end{array}
+\]
+Three is best possible even with arbitrary real coefficients.
+Sort each list of twelve tree masks in increasing numerical
+order and sort the lists lexicographically, starting at one.
+Take lists 18, 225 and 463. For each pair, at each vertex,
+\(b\) is a nonnegative combination of the permitted columns
+in their union. The twelve combinations are given in
+\texttt{triplet.json} and checked by \texttt{three\_tests.py}.
+The same holds at every \(p\) by convex interpolation on the
+smallest face containing \(p\). Indeed \(b\) is affine and
+each column permitted at a vertex of that face is permitted
+at \(p\). A single test can therefore exclude at most one
+of the three lists.
+
+The script \texttt{polynomial\_all.py} checks the enumeration
+and the input to these tests. As a separate check, direct
+nonnegative feasibility at \(O,C,H\) leaves \(5,5,0\) lists
+in turn. To test it, branch on deleting each column in a
+dependence and solve the independent systems exactly.
+\end{proof}

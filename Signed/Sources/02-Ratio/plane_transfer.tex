@@ -1,0 +1,26 @@
+We explain why the lift suffices for \emph{arbitrary} finite plane networks.
+Let \(A\) be a nonempty set of distinct terminals. Select a spanning tree
+of the component containing \(A\), with its old vertices retained.
+Draw its edges straight and choose any old vertex as root. The resulting
+cost \(C\) is at most the given cost. An old terminal may be an internal
+vertex, lie on other edges, or have several incident edges.
+
+For \(t>0\) put \(v_t=(t,t^2)\). Attach to each \(a\in A\) one new leaf
+at \(a+v_t\) by the segment from \(a\), and mark only the new leaves.
+For sufficiently small positive \(t\), every new leaf misses every old
+edge. In fact, membership in a fixed supporting line would imply
+\(u t+w t^2=c\) for fixed \(u,w,c\) with \((u,w)\ne(0,0)\).
+This excludes at most two parameters per line and leaf, including when
+the original terminal lies on that line. A zero edge can use any line
+through its endpoint. Further, no new pendant edge can contain a different
+new leaf once \(N(v_t)\) is smaller than every positive terminal distance.
+The new leaves are distinct and all terminal distances are unchanged.
+
+Lemma~\ref{ord:lift} now produces a positive disk with exactly
+\(|A|\) marks, marked spanning cost at least the original terminal
+spanning cost, and network cost \(C+|A|N(v_t)\).
+Letting \(t\downarrow0\) proves the transfer of the lower bound,
+including for the infimum over networks. Equivalently, a strict plane
+violation gives a strict positive-disk violation with the same number
+of marks. This argument does not require existence of a minimizing
+plane network or any genericity of its drawing.

@@ -1,0 +1,162 @@
+\subsection{A global estimate preserving the order of the levels}
+\label{sn:global}
+
+Allowing the target terminals to move gives a linear estimate
+with no smallness condition. Moreover the bottleneck levels
+can be contracted by one common map, preserving weak order. We allow
+coincident target labels, including a single point with
+comparison cost zero. Let \(b(P)\) be the bottleneck array
+formed from the plane distances, with all labels used.
+
+\begin{theorem}\label{sn:moving}
+Let \(X\) be a compact connected set of finite length
+containing \(m\ge2\) terminals \(p_i\). Let \(B\) be any
+ultrametric on their labels with \(B_{ij}\le N(p_i-p_j)\),
+for example \(b(P)\). Write
+\[
+       E=\mathcal H^1_N(X)-\alpha\sum\Lambda(B),
+       \qquad C_m=m\,2^{12m-2}.
+\]
+There are terminals \(p'_i\), a shortest network \(Y\) on
+their set \(P'\), and a nondecreasing \(1\)-Lipschitz map
+\(h\colon[0,\infty)\to[0,\infty)\) fixing zero, such that
+\[
+ \mathcal H^1_N(Y)=\alpha M(P'),\qquad b(P')=h\circ B,
+\]
+\[
+ d_H(X,Y)\le C_m E,\qquad
+ \max\{\max_i N(p_i-p'_i),\sup_{t\ge0}(t-h(t))\}\le C_m E/16 .
+\]
+In particular if \(\Lambda(B)=(x_1,\ldots,x_{m-1})\) with
+\(x_0=0\), then
+\begin{equation}\label{sn:jumps}
+          \sum_{\substack{1\le i<m\\5\nmid(m-i)}}(x_i-x_{i-1})
+                              \le C_m E/16 .
+\end{equation}
+The constants here are coarse.
+\end{theorem}
+\begin{proof}
+Expand an extracted tree on a full trivalent topology and
+anchor one terminal at zero. Include in the position vector
+the \(s\le m-1\) distinct positive levels of \(B\), in
+increasing order. The dimension is \(d=4m-6+s\). Write
+\(L\) for the sum of chord lengths on the topology.
+
+Place these data in a closed polyhedral cone as follows.
+For each chord fix a sector bounded by consecutive compass
+rays containing its displacement. For each terminal pair
+with \(B_{ij}>0\) choose a vertex \(f_{ij}\) of \(D\)
+maximizing evaluation on the present displacement and impose
+\[
+         f_{ij}\cdot(p_i-p_j)\ge\lambda_{k(i,j)}
+\]
+where \(\lambda_{k(i,j)}=B_{ij}\) initially. Finally require
+\(0\le\lambda_1\le\cdots\le\lambda_s\).
+Every vector in the cone gives a possibly coarsened
+ultrametric with distances dominated by the terminal
+distances, since an increasing relabelling allowing ties
+preserves the ultrametric inequalities. Its spanning sum
+is \(\sum n_k\lambda_k\), with \(n_k\) the original merger
+multiplicities, by threshold connectivity.
+Therefore
+\[
+       F=L-\alpha\sum n_k\lambda_k
+\]
+is linear and nonnegative on the cone, by the ratio theorem
+and monotonicity. The slice \(L=1\) is compact by path
+bounds and the comparison rows, and the only vector with
+\(L=0\) is zero. Hence every vector is a nonnegative
+combination of extreme rays.
+
+\paragraph{An explicit bound on the rays.}
+Write \({}^*\) for substitution of \(-r\) for \(r\)
+in \(\mathbb Z[r]\). A ray generator \(v\) can be chosen
+from the signed maximal minors of \(d-1\) independent
+active rows. For each sector take integer normals of
+Euclidean length at most \(r\), so the row on endpoint
+coordinates has length at most two. Order rows have length
+at most \(r\). Each comparison row has length at most
+\(\sqrt{9-4r}\) and its conjugate at most \(\sqrt{9+4r}\),
+using \(|f_{ij}|_2^2=4-2r\). Thus with \(b\) comparison
+rows, the products \(\Delta,\Delta'\) of the respective row norms
+satisfy, by the determinant bound,
+\[
+       |v_i|\le \Delta,\qquad |v_i^*|\le \Delta',\qquad
+       \Delta\Delta'\le 4^{d-1-b}7^b .
+\]
+Here \(\Delta'\) denotes the bound after conjugating the rows.
+
+Modulo \(r\) the ring is the field of two elements. Both
+coefficients of each \(f_{ij}\) are one in this field.
+The comparison rows have rank at most \(a=m-1+s\)
+there, since each terminal contributes identical coordinate
+columns, with no entries for junctions. By row subtraction,
+all maximal minors are divisible in \(\mathbb Z[r]\)
+by \(r^j\), \(j=\max(0,b-a)\). Thus
+\[
+      2^{-j} \Delta\Delta'\le4^{d-1}(7/4)^a\le 2^{12m-18}.
+\]
+If \(F(v)>0\), then \(10F(v)\) is also divisible by
+\(r^j\), so the absolute value of its product with its
+conjugate is at least \(2^j\). The conjugate has magnitude
+at most
+\[
+        \big(20(2+r)(2m-3)+(7-r)(m-1)\big)\Delta'
+                              <150m\Delta'
+\]
+by evaluating the conjugated linear forms on the same
+topology. Hence the \(N\)-size of any vertex coordinate
+pair of \(v\), and each level, are bounded by
+\[
+       r\Delta\le1500r m\,2^{-j}\Delta\Delta' F(v)\le C_m F(v)/16 .
+\]
+
+\paragraph{Discarding positive deficits.}
+In a ray expansion discard all terms with \(F(v)>0\).
+Linearity and \(F\le E\) at the original vector show that
+each vertex and each level moves by at most \(A=C_m E/16\).
+Both retained and discarded levels are nonnegative
+nondecreasing lists. Thus the map from old to retained
+levels, fixing zero and interpolated linearly with slope
+one beyond the last level, has the asserted properties.
+If \(s=0\) use the identity. The retained chords yield
+a network through \(P'\) of cost \(\alpha\sum\Lambda(h\circ B)\).
+The ratio bound and \(b(P')\ge h\circ B\) force equality,
+including equality of the arrays by strict monotonicity.
+This gives \(Y\). Its positive chords are along compass
+rays by Theorem~\ref{sn:rigid}.
+
+Every positive merger level in \(h\circ B\) has
+multiplicity divisible by five by Theorem~\ref{eq:assembly}.
+Thus if \(h(x_i)>h(x_{i-1})\), the \(m-i\) entries from
+\(i\) onwards consist of whole positive levels, so
+\(5\mid(m-i)\). All increments on the left of
+\eqref{sn:jumps} have therefore been discarded and their
+sum is at most \(x_{m-1}-h(x_{m-1})\le A\).
+
+\paragraph{Returning to the arcs.}
+For a positive target chord with compass direction \(w\),
+the original arc of length \(l\) and displacement \(z\)
+satisfies
+\[
+   l-w\cdot z\le l-N(z)+4A\le E+4A.
+\]
+Indeed its displacement changes by at most \(2A\), and
+\(w\cdot z_0=N(z_0)\) at the target displacement \(z_0\).
+For a subarc of displacement \(z'\) its contribution is
+at least \(q|Jw\cdot z'|+2(-w\cdot z')_+\).
+Every arc point is therefore within \(A+(E+4A)/q\) of
+each of the two target rays extending from the endpoints
+through the segment, by considering the prefix and reversed
+suffix. The distance to the segment is the maximum of these
+two distances, by coordinatewise monotonicity in the compass
+frame. Conversely, project the arc onto the line of the
+target edge. All intermediate projections are covered,
+and if a target point projects before the initial or after
+the final arc endpoint, it is within \(A\) of that endpoint
+by the same coordinatewise monotonicity. For a target edge
+of length zero the original arc has length at most \(E+2A\),
+giving distance at most \(E+3A\). Finally \(X\) is within
+\(E\) of its extracted tree. The sum
+\(E+A+(E+4A)/q\le C_m E\) covers all cases.
+\end{proof}

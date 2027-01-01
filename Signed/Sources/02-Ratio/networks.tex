@@ -1,0 +1,388 @@
+\section{All optimal networks at equality}\label{sn:networks}
+
+We now work only in the plane. Networks are identified by
+their images, ignoring subdivisions and reparametrizations.
+The conclusions hold for finite networks with arbitrary
+rectifiable arcs and also for arbitrary connected sets with
+length given by one-dimensional Hausdorff measure in \(N\).
+
+\begin{theorem}\label{sn:rigid}
+At equality, every shortest network is a union of block
+trees as in Theorem~\ref{eq:assembly}. At each terminal
+there are at most two incident blocks. The shortest networks
+are in bijection with the admissible block decompositions,
+and their number for \(m\) terminals is at most
+\(\binom{8m}{(m-1)/5}\). For every \(k\ge1\) there are
+\(15k+11\) distinct terminals with exactly \(2^k\)
+shortest networks attaining the ratio \(\alpha\).
+\end{theorem}
+
+\paragraph{From arbitrary arcs to finitely many topologies.}
+Write \(\mathcal H^1_N\) for Hausdorff length normalized
+by using diameters. Every two points of a compact connected
+set \(X\) of finite length can be joined by a rectifiable
+path in \(X\). Indeed for \(\varepsilon>0\) take a finite
+open cover by sets of diameters at most \(2\varepsilon\)
+with sum at most \(\mathcal H^1_N(X)+2\varepsilon\).
+Start with a countable cover at scale \(\varepsilon\),
+enlarge with summable errors and take a finite subcover.
+Connectedness gives a chain of distinct covering sets
+between the two points, with consecutive intersections
+in \(X\). Join points of these intersections and the two
+endpoints by straight segments. This path stays within
+\(2\varepsilon\) of \(X\) and its length is bounded by
+the diameter sum. Constant-speed parametrization and
+compactness now give the asserted path in the limit.
+
+Starting at a terminal, attach each further terminal outside
+the current tree by a shortest path in \(X\) to that tree.
+Existence follows by the same compactness and lower
+semicontinuity of length under uniform convergence, using
+the partition formula. Each path is simple and meets the
+old tree only at its last point. Subdivide at all attachments
+and terminals. On an injective rectifiable arc Hausdorff
+length agrees with arc length. Short subarcs give the upper
+bound, and for every partition the measures of the pieces
+add and dominate the sum of endpoint distances by projection
+onto the distance from each initial endpoint. The extracted
+finite tree thus has length at most \(\mathcal H^1_N(X)\).
+Any point of \(X\) outside that compact tree would add
+positive length by the distance to the tree. It follows
+that allowing compact connected sets preserves the minimum,
+and every minimizing set equals the extracted tree.
+This also applies to minimizing finite networks when arc
+lengths are counted with multiplicity, since the measure
+of their union is no greater.
+
+Suppress unmarked degree-two vertices and straighten the
+remaining arcs. Each must be shortest between its endpoints,
+since otherwise their replacement would reduce total length.
+The chords still form an embedded tree. Any identification
+of distinct points after straightening lets us cut a
+positive length from a circuit, after subdividing at the
+two preimages. In particular an open chord cannot pass
+through a terminal. Terminals of arbitrary degree are
+retained, including a degree-two terminal on a straight
+line.
+
+Use all full trivalent trees on the labelled leaves.
+There are finitely many topologies, each with \(m-2\)
+free junctions. Placements allow zero edges. The preceding
+straight tree has such a representation by attaching a
+zero leaf at each internal terminal and resolving higher
+degrees by zero edges. Conversely any placement of minimum
+length, after contracting zero edges, gives an embedded
+tree by the same circuit argument. A connected cluster
+of \(h\ge1\) free junctions joined by zero lengths gives
+degree \(h+2\), or degree \(h+1\) if its cluster contains
+a terminal leaf. Distinct terminals cannot lie in one
+cluster. This accounts for all possible contractions.
+
+\begin{lemma}[Rigidity on a fixed topology]\label{sn:fixed}
+Suppose one minimizing placement on a full trivalent topology gives
+the union of block trees for an admissible decomposition.
+It is the only minimizing placement on that topology.
+\end{lemma}
+
+\begin{proof}
+Consider the arms pointing from a shared terminal into its
+blocks. For a pair of blocks, let \(v,w\) denote any unit
+contact directions from that terminal, one in each block.
+If the scales are \(l\ge l'\), the path condition gives
+\[
+             l\le N(lv-l'w)\le l-l'+l'N(v-w).
+\]
+In particular the smaller Euclidean angle between these
+directions exceeds \(45^\circ\). Otherwise their Euclidean
+lengths in \([\cos(\pi/8),1]\) give
+\(|v-w|_2^2\le 2-\sqrt2\) by the cosine law, so
+\(N(v-w)\le2q<1\).
+
+For the arm directed north at \(p_0\), the contact angles
+measured counterclockwise from that arm are
+\(-\delta,\beta\), where
+\[
+   \delta=\pi/8,\qquad
+   \beta=\arctan((1+r)/3)\in(\delta,2\delta).
+\]
+At \(p_1,p_3\) the southwest arm has contacts at
+\(\delta,-\beta,-(6\delta-\beta)\), possibly with an
+additional contact. The other terminals follow by central
+inversion. Reflection changes all angle signs. Thus every
+arm has a contact on each side at an angular distance
+in \([\delta,2\delta)\).
+
+The angles between two different incident arms are
+multiples of \(2\delta\). Equal directions are impossible
+by using a contact on the same side of each. For a gap
+of \(2\delta\) or \(4\delta\), choose contacts facing each
+other. Their separation is at most \(2\delta\), by
+subtracting the two angular offsets from the gap.
+Hence gaps are at least \(6\delta\), and there are at
+most two arms.
+
+Assign outward supports at the positive triple of
+directions north, southwest, southeast by
+\[
+    (0,1),\qquad (1/2-r,-1/2),\qquad(r-1/2,-1/2),
+\]
+respectively, and use the negatives on the opposite triple.
+These supports balance at the model junctions and all lie
+in the relative interiors of dual sides. Transport them by
+the block symmetries. For an inward arm from a terminal,
+write the support as the Euclidean unit ray plus \(t\)
+times its positive right-angle rotation. Here
+\(t=0,\,-(1-u),\,1-u\), respectively. For \(t\ne0\) the
+additional specified contact at angular distance
+\(6\delta-\beta\) is on the side indicated by the sign of
+\(t\). This rule is invariant under reflections.
+
+At every shared terminal the sum of the two inward supports
+is strictly inside \(D\). For opposite arms this follows
+from \(2(1-u)<u\). For a gap of \(6\delta\), take the first
+arm east and the second northwest. The first transverse
+coefficient \(t\) must be nonpositive. Otherwise the contact
+at \(6\delta-\beta\) clashes with a facing contact of the
+other arm, the angular separation being at most \(\delta\).
+Similarly the second coefficient \(s\) is nonnegative.
+The sum is
+\[
+       \big(1-u(1+s),\,t+u(1-s)\big)
+       \in [0,1-u]\times[0,u],
+\]
+whose dual norm is at most \(u<1\).
+
+By minimality there are no contacts between block trees
+other than their prescribed common terminals. The trivalent
+expansion therefore adds only a zero leaf at each shared
+terminal. Balance its junction by assigning to that leaf
+the negative of the sum just computed. For any placement,
+bound the length of each oriented edge below by its support
+evaluated on the displacement. Summing cancels all free
+junctions and gives the known minimum, since the original
+placement realizes every bound. Another minimizing placement
+must therefore keep the zero leaves zero and keep every
+other displacement on its original nonnegative ray.
+Within each block this determines all positions, even if
+further zeros were allowed. Root at a leaf and successively
+intersect the two nonparallel lines from already placed
+children.
+\end{proof}
+
+\input{secondary}
+
+\begin{proof}[Classification in Theorem~\ref{sn:rigid}]
+Call a reduced placement standard if it is an admissible
+union of block trees. Induct on the number of terminals.
+There is no two-site equality. Any shortest straight tree
+that splits at a terminal is standard by induction.
+Indeed the two parts have equality by the plane splitting
+argument for Theorem~\ref{eq:assembly}. The two incident
+assemblies join at just that terminal, and their contact
+spanning trees together give an MST of the entire set.
+Its path maxima give the required inequalities across
+the split.
+
+It remains to deal with full minima. We claim first that
+\emph{every} reduced minimizer of secondary Euclidean length
+among all shortest trees is standard. Such a minimum exists.
+Indeed one may minimize on the finite union of full
+trivalent types above, allowing zero edges. For each type
+the shortest placements form a closed set, and every
+junction is within the primary length of a fixed terminal.
+The secondary length is continuous and is unaffected by
+contracting zero edges. Suppressing unmarked degree-two
+vertices in any competitor can only decrease its Euclidean
+length, and cannot decrease the minimum primary length.
+
+If a secondary minimizer splits, use the induction above.
+Otherwise Theorem~\ref{sn:secondary} applies, including
+its comparisons across resolutions. A bare cross is
+excluded by Lemma~\ref{eq:cross}, using the ordinary
+terminal distances. Thus the tree is regular and uniform.
+Lift this tree by Lemma~\ref{ord:lift}. The disk inequality
+and domination of the plane bottlenecks force equality
+as in Theorem~\ref{eq:assembly}. Lemma~\ref{eq:regular}
+makes the placement a single standard block.
+
+Now let \(S\) be the primary minimum and \(E_*\) the
+least Euclidean length among its realizations. All positive
+edges of a standard tree point to vertices of the octagonal
+unit ball, so \(E_*=S\). Any shortest straight network
+\(K\) therefore satisfies
+\[
+          S=E_*\ \le\ \sum_{e\in K}|e|_2
+             \ \le\ \sum_{e\in K}N(e)=S .
+\]
+Thus every reduced minimum is itself a secondary minimizer,
+proving the claim for all of them. This argument does not
+require the fixed-topology uniqueness lemma.
+
+Every positive edge of every resulting tree is in an
+extreme direction of the unit ball. Choose a supporting
+covector in the relative interior of the dual side at
+that direction. All subincrements of any shortest arc
+between the two endpoints must saturate this same
+covector, so all lie on the indicated nonnegative ray. Hence straightening introduced no choice.
+
+\input{trace-recovery}
+
+Conversely a model terminal set determines its
+block tree. Indeed its unit contact graph has just two
+degree-two vertices, the ends \(p_0,p_5\), and fixing one
+end fixes all vertices by their neighbourhoods and degrees.
+The interchange is realized by central inversion, which
+preserves the tree. This proves the bijection.
+
+For the bound on the number, prescribe the image of \(p_0\)
+and one of the sixteen octagonal symmetries. The scale of
+an admissible block is then fixed. The image of \(p_1\)
+must be the first terminal along its prescribed ray from
+that of \(p_0\). An intervening terminal would give a path
+of two strictly shorter edges between these contacts, in
+conflict with their bottleneck. Central inversion supplies
+two such descriptions per block, so there are at most
+\(8m\) possible blocks. Choose \((m-1)/5\) of them.
+In particular the number grows at most exponentially.
+\end{proof}
+
+\input{connected-images}
+
+\begin{proof}[Multiplicity in Theorem~\ref{sn:rigid}]
+Use lattice coordinates \((x,y)\mapsto xb+yc\).
+For integral \(x,y\) put
+\[
+ \begin{aligned}
+ I(x,y)&=\{(x+i,y+j):0\le i\le1,\ 0\le j\le2\},\\
+ J(x,y)&=\{(x+i-j,y+j):0\le i\le1,\ 0\le j\le2\},
+ \end{aligned}
+\]
+where \(i,j\) are integers. Both sets are unit blocks.
+Indeed reflection in the line perpendicular to \(b\)
+takes \(b\) to \(-b\) and \(c\) to \(c-b\).
+It is an octagonal symmetry. The lattice is unit
+separated. In fact \(|\det(b,c)|>1/2\), so a vector
+\(xb+yc\) of norm at most one has \(|x|,|y|<2\) by taking
+determinants with \(c,b\). Of the remaining nonzero
+possibilities, \(b,c,c-b\) have norm one and \(b+c\)
+has norm \(1+u\), up to sign.
+
+Take the four fixed blocks
+\[
+ A=I(0,2),\qquad B=I(1,0),\qquad
+ C=J(5,2),\qquad D'=J(6,0).
+\]
+Adding \(I(2,2)\) or \(J(3,2)\) gives the same 26 terminals
+(Figure~\ref{sn:switch}). In the first case the blocks
+form the path
+\(A,B,I(2,2),C,D'\) with successive intersections
+\((1,2),(2,2),(3,4),(5,2)\). In the second case the path
+is \(B,A,J(3,2),D',C\) with successive intersections
+\((1,2),(1,4),(4,2),(5,2)\). All are singletons and there
+are no further intersections. The separation condition
+holds by the lattice calculation. Thus both networks are
+optimal and distinct, for instance by the degree at
+\((2,2)\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.81cm, line join=round,
+                    every node/.style={font=\small}]
+\foreach \dx/\alt in {0/0,8.5/1}{
+ \begin{scope}[shift={(\dx,0)}]
+  \foreach \x/\y/\z in {0/2/0,1/0/0,5/2/1,6/0/1}{
+    \draw[fill=blue!10,draw=blue!70!black,thick]
+    (\x,\y)--++(1,0)--++({-2*\z},2)--++(-1,0)--cycle;
+  }
+  \ifnum\alt=0
+   \draw[fill=orange!30,draw=orange!80!black,thick]
+       (2,2)--(3,2)--(3,4)--(2,4)--cycle;
+   \node at (2.5,3.47){\(I\)};
+   \foreach \x/\y in {1/2,2/2,3/4,5/2}
+     \draw[red!80!black,thick](\x,\y)circle(3.7pt);
+  \else
+   \draw[fill=orange!30,draw=orange!80!black,thick]
+       (3,2)--(4,2)--(2,4)--(1,4)--cycle;
+   \node at (2.03,3.47){\(J\)};
+   \foreach \x/\y in {1/2,1/4,4/2,5/2}
+     \draw[red!80!black,thick](\x,\y)circle(3.7pt);
+  \fi
+  \foreach \x/\y/\z in {0/2/0,1/0/0,5/2/1,6/0/1,2/2/0}{
+   \foreach \i in {0,1}
+    \foreach \j in {0,1,2}
+     \fill({\x+\i-\j*\z},{\y+\j})circle(1.55pt);
+  }
+  \node at (.5,3.47){\(A\)};
+  \node at (1.5,.5){\(B\)};
+  \node at (4,3.5){\(C\)};
+  \node at (6,.5){\(D'\)};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Two decompositions, shown in lattice coordinates.
+The four blue blocks are unchanged. Circled terminals are
+shared by two blocks.}\label{sn:switch}
+\end{figure}
+
+For the longer examples use the lattice isometry
+\(T(x,y)=(x+y+2,4-y)\). Its linear part is reflection
+in the line of \(b\). It maps \(A,B\) onto \(D',C\)
+respectively and increases \(x+y/2\) by four.
+Take all pairs \(T^j(A),T^j(B)\), \(0\le j\le k\).
+Between successive pairs insert either \(T^j I(2,2)\)
+or \(T^j J(3,2)\), \(0\le j<k\).
+On \(A\cup B\) the coordinate \(x+y/2\) ranges from
+one to three and on a middle block from three to five.
+Thus the only intersections are those already described
+and their images by \(T^j\). We have a tree of \(3k+2\)
+blocks on \(15k+11\) sites, independent of the choices
+as a point set.
+
+Here the count \(2^k\) is exact. The MST uses only unit
+edges, so every decomposition consists of unit blocks.
+All such blocks in the lattice are of type \(I\) or \(J\).
+Indeed its only unit vectors are
+\(\pm b,\pm c,\pm(c-b)\) by the determinant test.
+Among them only \(\pm b\) have Euclidean length \(|b|_2\),
+so an allowed block symmetry must preserve the line of \(b\).
+Up to central inversion it is the identity or reflection in
+the perpendicular.
+
+To force the two fixed blocks, extend the array in both
+directions by all powers of \(T\). Since \(T^2\) translates
+by \((8,0)\), the rows of this larger array have
+the residues on the left below. Substituting into \(I,J\)
+gives all possible blocks through three chosen sites on
+the right.
+\[
+\begin{array}{c|l}
+ y& x\bmod 8\\\hline
+ 0&0,1,2,6,7\\
+ 1&0,1,2,5,6,7\\
+ 2&0,1,2,3,4,5,6,7\\
+ 3&0,1,2,3,4,5\\
+ 4&0,1,2,3,4 .
+\end{array}
+\qquad\qquad
+\begin{array}{c|l}
+ \text{Site}&\text{Possible blocks}\\\hline
+ (0,3)&A,\ I(0,1)\\
+ (2,1)&B,\ I(1,1)\\
+ (3,2)& I(2,2),\ J(3,2),\ J(2,2),\ I(3,2).
+\end{array}
+\]
+For the first two sites only \(A,B\) are compatible.
+All other pairings share more than one point. Applying
+this argument in every frame \(T^j\) forces all fixed
+pairs. For the third site \(J(2,2)\) conflicts with
+\(A\) and \(I(3,2)\) conflicts with \(C\), each by
+multiple intersections. Thus exactly one of the two
+middle blocks is required in each gap, since these
+also share more than one point. This accounts for all
+\(3k+2\) blocks and proves the count.
+\end{proof}
+
+\input{stability}
+\input{blocksharp}
+\input{moving}
+\input{drift}

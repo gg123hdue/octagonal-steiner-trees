@@ -1,0 +1,818 @@
+\section{The cost of recovering terminals from a network}
+\label{rec:section}
+
+For a shortest equality network \(X\) let \(P_X\) be
+its unordered set of distinct terminals. A singleton is
+allowed and counts as zero blocks. We quantify recovery
+when the only data supplied are the network images. The
+proof also gives an independent verification that the
+recovered set is well defined.
+
+\begin{theorem}\label{rec:main}
+For \(k\ge1\) let \(K_k\) be the least constant such that
+\[
+                d_H(P_X,P_Y)\le K_k\,d_H(X,Y)
+\]
+for equality networks with at most \(k\) blocks each.
+Then \(K_k\) has order \(k\), with \(K_k>k/30-1\). For a finer upper bound put
+\(d=d_H(X,Y)\). In each network retain only the block
+trees of scales at most \(64d\). Let \(\Delta\) be the
+largest \(N\)-diameter of a connected component of either
+retained union, or zero if both are empty. Then
+\[
+ \begin{aligned}
+ L&=\max\{2^{17}d,\,2^{10}(\Delta+2d)\},\\
+ d_H(P_X,P_Y)&\le d+(2+u)L\le 2^{19}kd .
+ \end{aligned}
+\]
+Theorem~\ref{rec:probes} sharpens both estimates.
+If \(K_k^{=}\) denotes
+the least constant for exactly \(k\) blocks on each side, then
+\[
+  \max\{k/44,k/30-17/20\}<K_k^{=}\le K_k\le\min\{424k,(1365+165k)/2\} .
+\]
+At $k=1$ the exact value is $9/5-\sqrt2/2$
+(Theorem~\ref{rec:sharpone}), with a unique positive-distance
+extremal pair up to similarities and exchange. The constants
+for the two budgets coincide for $1\le k\le3$
+(Section~\ref{rec:extending}).
+If every block in both networks has scale at least
+\(80d\), the least constant is instead
+\(\kappa_j\), with \(j=\min\{4,\lfloor k/2\rfloor\}\)
+and
+\[
+\begin{array}{c|ccccc}
+  j&0&1&2&3&4\\ \hline
+  \kappa_j&1&1+u&(11+r)/7&(17+42r)/41&(27r-25)/7 .
+\end{array}
+\]
+Both the global two-sided bounds and the exact local
+constants remain valid if each network must have exactly
+\(k\) blocks. For \(j=1,2,3,4\), the minimum number of
+blocks in each network attaining \(\kappa_j\) at positive
+distance is \(2j\). At these minimum sizes the respective
+numbers of incidence and relative orientation patterns
+are \(1,6,1,1\) up to model symmetries and interchange
+of the two sides.
+\end{theorem}
+
+The local bound applies at every fixed
+assembly if both networks have its number of blocks and
+are sufficiently close to its image. Indeed scales cannot
+tend to zero in this situation. A subsequential limit with
+a vanished block would have at least six coincident
+terminal labels. By the limiting argument of
+Lemma~\ref{fr:forget} this would realize the original
+image with fewer distinct terminals, contradicting
+its recovery from that image.
+
+\begin{proof}
+We work with two arbitrary representations as in
+Theorem~\ref{sn:rigid}. Fix \(d>0\) with \(d_H(X,Y)\le d\).
+Define \(\Delta,L\) using this \(d\). The main step
+matches each block of \(X\) of scale \(\ell\ge L\)
+to a block of \(Y\). We give a separate shorter matching
+argument when every scale is at least \(80d\).
+
+\paragraph{Separation.}
+Subdivide a shortest network at two points. Every resulting
+edge on the path between them is at most their distance.
+Otherwise join the points directly and omit that edge.
+In particular the ball at a junction out to the shortest
+incident length contains only the three incident segments
+in its interior. At an interior point of an edge the
+corresponding open ball out to its nearer end meets only
+that edge.
+
+We use \(\xi=(1+r)/4\). At each of the four junctions in
+a block of scale \(\ell\), the incident rays have angular
+gaps \(90^\circ,135^\circ,135^\circ\). Call the ray between
+the two larger gaps principal. The other two are ordinary.
+In units of \(\ell\), the three lengths are as follows.
+\[
+\begin{array}{c|ccc}
+ \text{junction}&\text{principal}
+       &\text{ordinary to junction}&\text{ordinary to terminal}\\\hline
+ \text{end of the four-point path}&1/2\ \text{to terminal}&\xi&1/2\\
+ \text{middle of the path}&1/2\ \text{to junction}&\xi&1/4
+\end{array}
+\]
+Thus all incident lengths are at least \(\ell/4\).
+We use also that the perpendicular component of a
+nonparallel compass direction has magnitude at least \(u\).
+Perpendicular projections onto compass lines do not
+increase \(N\).
+
+\paragraph{Nearby attachment sites.}
+Suppose two distinct blocks of scales \(l\ge l'\) in one
+assembly have respective terminals \(z,z'\) at distance
+\(\delta<l'\), possibly zero. The incidence path between
+these terminals avoids both blocks by the path inequality.
+For any unit contact directions \(v,v'\) there, the
+corresponding neighbours are therefore joined through both
+blocks. Hence
+\begin{equation}\label{rec:joint}
+   l-\delta\le N(lv-l'v')\le l-l'+l'N(v-v').
+\end{equation}
+We need two consequences.
+\begin{itemize}
+\item Two inward arms at right angles are impossible for
+\(\delta<(1-2q)l'\). Indeed choose facing contacts as in
+Lemma~\ref{sn:fixed}, giving \(N(v-v')\le 2q\).
+\item If both terminals are on ordinary rays and
+\(\delta<(1-u)l'\), their arms must both run from end junctions,
+and \(l-l'\le\delta/(1-u)\).
+\end{itemize}
+For the second claim, by central inversion each terminal
+has local index \(1\) or \(2\). For all \(2\cdot2\cdot16\)
+choices of indices and relative symmetry some pair gives
+\(N(v-v')\le u\), except for two indices 1 with relative
+symmetry \(-\mathrm{id}\). This short test is included in
+\texttt{recovery\_check.py}. In the exception take
+\(v=p_0-p_1,\ v'=p_1-p_3\). Then
+\(N(v-v'/2)=(1+u)/2\) and \(N(v-v')=1\). Interpolating
+also from zero in the parameter \(s\) gives
+\[
+      N(v-sv')\le1-(1-u)\min(s,1-s)\quad(0\le s\le1).
+\]
+Substitution at \(s=l'/l\) proves the claim.
+
+\paragraph{Locating a junction.}
+Fix a block of \(X\) of scale \(\ell\ge L\) and a
+junction \(x\) of that block. We show there is a junction
+\(y\) of \(Y\) with
+\begin{equation}\label{rec:near}
+          N(y-x)<8d,\qquad \ell_y\ge\ell/512
+\end{equation}
+where \(\ell_y\) is its block scale. The network \(Y\)
+has a block of scale greater than \(64d\), since otherwise
+its diameter would be at most \(\Delta\), whereas that of
+\(X\) is at least \(\ell>\Delta+2d\). Every retained component in \(Y\) meets a block of scale
+above \(64d\) by connectedness. Thus every point of \(Y\)
+is within \(\Delta\) of such a block.
+Consequently every point of \(X\) lies within
+\(\Delta+2d\) of a point of \(X\) that is itself within
+\(d\) of such a block.
+
+No junction of \(Y\) of scale greater than \(64d\) can lie
+at distance between \(8d\) and \(\ell/8\) from \(x\).
+Indeed a nearest point in \(X\) is then on one of its
+three rays and is at least \(7d\) from either end of the
+corresponding edge. Travel \(4d\) from the junction of
+\(Y\) in a nonparallel direction. A nearest point of
+\(X\) to the new point must lie on the same edge by
+separation, being at most \(6d\) from the old one.
+This is impossible since \(4ud>2d\) transversely.
+
+Suppose \eqref{rec:near} fails. On each ordinary ray \(v\) choose
+a point \(x+sv\) with
+\(\ell/256\le s\le\ell/128\) within \(d\) of a point
+\(z\) in a block of \(Y\) of scale greater than \(64d\).
+Indeed apply the preceding observation at the midpoint of
+this interval. The resulting point of \(X\) stays on that
+edge and within the interval by separation and
+\(\Delta+2d\le\ell/1024\).
+Take an edge of that larger block containing \(z\).
+Every junction endpoint is farther than \(\ell/8\) from
+\(x\), since one within \(8d\) would have scale at least
+\(s-9d>\ell/512\).
+
+Towards a junction endpoint the edge must run parallel
+to \(v\), by the same \(4d\) transverse test. It runs
+outwards, since a continuation by \(s+4d\) in the inward
+direction would put \(x-4dv\) within \(2d\) of the
+three rays, all at least \(4ud\) from that point.
+The same test bounds the available inward length by
+\(s+4d\). Thus the inner endpoint is a terminal within
+\(s+d\) of \(x\).
+The block has scale greater than \(\ell/10\).
+The two resulting arms belong to different blocks, since their distinct
+directions exclude a single terminal arm and the distance
+between their terminals is at most \(\ell/64+2d\),
+less than \((1-2q)\ell/10\). This contradicts the
+right-angle exclusion and proves \eqref{rec:near}.
+
+All edges from \(y\) have length at least \(64d\).
+Separation therefore makes this junction unique within
+\(8d\) of \(x\). Its three rays have the same directions
+as at \(x\). Indeed follow each ray for \(16d\) and use
+\(16ud>9d\) to exclude any other direction.
+
+\paragraph{Testing an internal edge.}
+Along a common ray of matched junctions \(x,y\), if the
+segment from \(y\) ends at another junction, its length
+is at least that of the segment from \(x\) minus \(32d\).
+Otherwise that new junction lies within \(8d\) of a point
+at least \(32d\) inside the segment of \(X\). Travelling
+\(16d\) from the new junction in a nonparallel direction
+contradicts separation, since the nearest point of \(X\)
+is within \(25d\) of the interior point and \(16ud>9d\).
+In particular
+\[
+        \xi\ell_y\ge\ell/4-32d,\qquad \ell_y>2\ell/5 .
+\]
+For an internal edge \(xx'\) of the chosen block, let
+\(y,y'\) be the two matches. If the corresponding ray
+from \(y\) or \(y'\) leads to another junction, the two
+lengths differ by at most \(32d\), by the same test in
+both directions. The junction at its far end is within
+\(48d\) of the opposite match, hence is that match by
+separation. Thus \(yy'\) is a single internal edge.
+
+It remains to rule out two terminal arms facing one
+another. Write \(x'=x+bv\), where \(v\) is a unit
+direction. Suppose the arms from \(y,y'\) have lengths
+\(e,e'\) towards their respective terminals \(z,z'\)
+in directions \(v,-v\). Each length is less than \(b\).
+For example, if \(e\ge b\), the point \(y+bv\) is within
+\(16d\) of \(y'\) but lies on an edge not incident there.
+Also
+\[
+              e+e'\le b+32d .
+\]
+Indeed if the intervals \([0,e]\) and \([b-e',b]\)
+overlap by more than \(32d\), the points of the arms at
+the midpoint parameter of that overlap are within \(16d\)
+of one another but farther than \(16d\) from their ends.
+
+Conversely suppose \(e+32d\le s\le b-e'-32d\). We show
+that only blocks of scale at most \(64d\) in \(Y\) can
+come within \(d\) of \(x+sv\). In this interior strip
+\[
+       \{x+tv+w:32d\le t\le b-32d,\ N(w)\le d\}
+\]
+no junction of larger scale is possible by the \(4d\)
+transverse test. Suppose a point on an edge of a larger
+block is within \(d\) of \(x+sv\). Its junction endpoint
+is more than \(4d\) away, since otherwise travelling
+\(12d\) from that junction in a nonparallel direction
+gives a transverse discrepancy at least \(12ud-5d>d\),
+still within \(18d\) of the interior point in \(X\).
+Thus the edge is parallel to \(v\) by the \(4d\) test.
+Following it towards its junction endpoint must reach
+one of the two end parameters \(32d,b-32d\) of the strip,
+using the same offset \(w\) throughout. This puts an
+interior point of the edge within \(41d\) of \(y\) or
+\(y'\), so it must be the corresponding terminal arm
+by separation and embeddedness. Neither arm reaches
+within \(d\) of \(x+sv\), a contradiction.
+
+The interval for \(s\) thus has length at most
+\(2(\Delta+2d)\). Otherwise apply the same midpoint
+argument as for locating a junction. Hence
+\[
+ \begin{aligned}
+      b-e-e'&\le64d+2(\Delta+2d),\\
+      N(z-z')&\le80d+2(\Delta+2d)<\ell/256 .
+ \end{aligned}
+\]
+For an ordinary internal edge \(xx'\), take \(x\) to be
+its end junction in the model. The facing arms, if present,
+belong to distinct blocks, since their two terminals are
+closer than either scale and cannot be the same terminal
+of one block. The second consequence of
+\eqref{rec:joint} applies. Thus
+\[
+  e=\ell_y/2,\quad e'=\ell_{y'}/2,\qquad
+  |\ell_y-\ell_{y'}|\le\ell/(256(1-u)).
+\]
+The other ordinary ray from \(y\) leads to a junction,
+so \(\xi\ell_y\ge\ell/2-32d\).
+These estimates imply \(e+e'>\xi\ell+32d=b+32d\),
+a contradiction. Therefore both ordinary internal edges
+match. In particular each of the four matched junctions
+has scale within \(16d/\xi<27d\) of \(\ell\), by the
+length of its ordinary internal edge.
+On the middle edge, facing terminal arms would now
+have total length at least \(\ell-27d>\ell/2+32d\),
+also impossible.
+
+\paragraph{Positions within matched blocks.}
+The four matches thus form a single model path in \(Y\).
+Two nonparallel steps fix the orientation, up to the
+central symmetry reversing the path. Use the original model
+frame, and write \(t\) for the signed scale change.
+For the displacement \((s,h)\) of any junction, projection
+perpendicular to each of its incident rays gives
+\[
+             |s|\le d,\qquad |s|+|h|\le rd .
+\]
+Indeed a point \(32d\) along a matched ray must have
+a nearest point on the corresponding edge by separation.
+The three directions are vertical and the two diagonals.
+Between the two end junctions the model displacement
+is \((-\beta,1/2+\beta)\), where \(\beta=(2+r)/4\).
+Taking differences along \((-u,u)\) gives
+\[
+       u(1/2+2\beta)|t|\le2d,\qquad
+       |t|\le T d,\qquad T=\frac{8}{2+3r}<4/3 .
+\]
+A terminal displacement is the junction displacement plus
+a vector of norm at most \(|t|/2\), hence has norm below
+\(3d\). By interpolation every point of the matched trees
+has a corresponding point within \(3d\).
+
+\paragraph{All sizes.}
+For arbitrary scales take a terminal of \(X\) and a nearest
+point of \(Y\). If \(Y\) is a singleton we are done. If the
+point belongs to a block of scale below \(L\), a terminal
+of \(Y\) is within \(d+(2+u)L\) of the chosen terminal
+by the model diameter.
+Otherwise the point corresponds to a point of a matched
+block in \(X\) at distance at most \(4d\) from our
+terminal. The path between them cannot contain a whole
+edge of the matched block by separation. It must therefore
+lie first on a terminal arm up to its marked end,
+possibly starting there. The distance along that arm
+is at most \(4d\), and the marked end has its match
+within \(3d\). This yields a bound \(11d\). Interchanging
+the two networks gives the required global estimate,
+since \(\Delta\le64(2+u)kd\) by summing diameters.
+For identical images let \(d\) tend to zero.
+
+\paragraph{Matching above a fixed scale.}
+Assume now \(d=d_H(X,Y)>0\) and that all scales are at
+least \(80d\). Normalize \(d=1\). Singletons are immediate
+by diameters, so suppose all edges have length at least
+twenty.
+
+At a junction \(x\) of \(X\) consider the first \(17/2\)
+units on each of its three rays. Take the edges of \(Y\)
+at distance at most one from this union. They are pairwise
+incident. Indeed any two witnessing points in \(Y\) are
+within \(19\) of one another, and a path between disjoint
+edges would contain a complete edge. Thus these edges lie
+in a single star of at most three edges, since \(Y\) is
+a tree. For each of the three segments of \(X\), some
+parallel edge of the star is within distance one of it. Otherwise the three edges can
+cover a total parameter length at most \(3\cdot2/u<17/2\)
+within distance one on that segment, by transverse projection.
+The three directions are pairwise nonparallel, so the star
+has a junction \(y\). Each perpendicular component of
+\(y-x\) relative to a ray has magnitude at most one.
+Consequently \(N(y-x)\le r\) by the junction inequalities
+above. The reverse matching is its inverse by separation.
+
+This matching preserves adjacency in the tree on junctions
+formed by ignoring degree-two vertices. Indeed take a path
+in \(X\) between successive junctions. Subdivide it at
+intervals of length at most one and match the subdivision
+points to nearest points of \(Y\), using the matched
+junctions at its ends. Consecutive images are within
+\(1+2r<4\) of one another, so the paths joining them in
+\(Y\) use at most two partial edges of length below four
+each. The path between the matched junctions thus lies
+within six of the original path. Any intermediate junction
+would correspond to a junction of \(X\) outside but within
+\(6+r\) of the path. This contradicts separation. The
+converse follows by interchange.
+
+The partition of this tree into four-vertex blocks is
+unique. An edge goes between blocks exactly when one
+side has vertex count divisible by four, since cutting
+inside a block leaves only one, two or three of its
+vertices on that side. The directed compass directions
+of matched internal edges agree by the bound \(2r\)
+on displacement changes and their lengths at least twenty.
+The transverse bounds were obtained directly on the
+stars. Thus the preceding position estimates apply, including
+\(|t|\le T\) and terminal displacement below three. The
+matching preserves terminal incidences since distinct sites
+in either network are at least eighty apart by the path
+inequality.
+
+\paragraph{The sharp local bound.}
+Every leaf displacement has norm at most one.
+Indeed a nearest point on the other tree must lie on its
+matching arm by separation. If \(v\) is the displacement
+between the leaves, take a norming covector for \(v\).
+Its sign on the common inward ray shows that in one of
+the two comparisons the leaf cannot be closer to the
+other arm than to its endpoint.
+
+For a single block this gives the factor one, attained
+by translation, and the singleton case is immediate.
+Henceforth consider a shared terminal. Its two incident
+blocks have degrees in the block adjacency tree with sum
+at most \(k\), since they have no common neighbour.
+Choose the one of lesser degree. It suffices to bound
+the displacement at a shared site of a block of degree
+at most \(\lfloor k/2\rfloor\).
+
+\paragraph{Only principal rays can give the extremum.}
+In the chosen frame write \((s,h)\) for the displacement
+of \(J_0\). Up to central inversion the three terminal
+displacements \((X_i,Y_i)\) to consider are
+\[
+  (s,h-t/2),\qquad (s+ut/2,h+ut/2),\qquad
+  (s-\xi t,h+t/4)
+\]
+at \(i=0,1,2\). We also have \((s_3,h_3)=(s-\beta t,h+(1/2+\beta)t)\)
+at \(J_3\). At every junction the sum of the absolute
+horizontal component and \(q\) times the absolute vertical
+component is at most \(1+q^2\), since
+\(|s|\le1,\ |s|+|h|\le r\) and likewise at the other junctions.
+
+For \(i=0,2\) this gives
+\[
+     |X_i|+q|Y_i|\le 1+q^2+\max(qT/2,T/4)<\kappa_1
+\]
+by the respective arms at \(J_0,J_1\). For \(i=1\)
+we may negate the displacements to take \(t\ge0\).
+If \(X_1Y_1\le0\), use
+\(|X_1-qY_1|\le1+q^2+qT/2\).
+If both are negative the bound \(1+q^2\) suffices.
+If both are positive use
+\[
+  X_1+qY_1=s+qh_3+(u/2-q)t\le1+qr<\kappa_1.
+\]
+Also \(|Y_i|+q|X_i|\le r\) for \(i=1,2\). Indeed the
+displacement relative to \(J_0\) is \(t(a,b')\) with
+\(b'\ge q|a|\), and relative to \(J_3\) it is
+\(t(a',-b'')\) with \(b''\ge q|a'|\).
+Compare with \(J_0\) when \(Y_i t\le0\) and with
+\(J_3\) otherwise.
+
+It remains to bound \(|Y_0|+q|X_0|\).
+If \(p_2\) is shared, the neighbouring block has its
+\(p_0\) there, up to central inversion, with relative
+symmetry \(G(x,y)=u(x-y,-x-y)\) and exactly equal scale.
+Indeed \eqref{rec:joint} at zero separation excludes all
+other choices of attachment index and symmetry by testing
+the \(3\cdot16\) frames, as verified in the script.
+For \(v=p_0-p_2,\ v'=Gp_1\),
+\[
+ N(v-v')=1,\qquad N(v-v'/2)<1,\qquad N(v'-v/2)<1.
+\]
+Convexity excludes any unequal positive scales.
+Thus the neighbour has the same scale change \(t\).
+Its \(J_3\) has a vertical incident edge, so
+\[
+          |s-(3+5r)t/4|\le1
+\]
+by the first coordinate of \(p_2+GJ_3\). Consequently
+\[
+ |Y_0|+q|X_0|
+    \le r-(1-q)|s|+\frac{2(1+|s|)}{3+5r}
+    <r+1/5<\kappa_1 .
+\]
+
+\paragraph{Using the degree bound.}
+Suppose \(p_2\) is a leaf, and write \(x=X_0,\ y=Y_0\).
+Its displacement \((x,y)+tp_2\), evaluated at \((q,1)\),
+gives \(|qs+h|\le1\) since \((q,1)\cdot p_2=1/2\).
+Therefore
+\begin{equation}\label{rec:two-lines}
+ \begin{aligned}
+ |y|+q|x|
+ &\le \min\{r-(1-q)|s|,\ 1+2q|s|\}+|t|/2\\
+ &\le 3q+T/2=\kappa_4 ,
+ \end{aligned}
+\end{equation}
+where the two lines meet at \(|s|=1-u\).
+For the smaller degrees, take \(y\le0\) by changing all
+signs if necessary. If \(t\le0\) the vertical bound at
+\(J_0\) gives at most \(r\). If \(x\le0\) we get at most
+\(1+T/2<\kappa_1\) from \(p_2\). Thus we may take
+\(x,t>0\), and need only consider \(Z=qx-y\).
+
+\begin{itemize}
+\item If both \(p_1,p_5\) are leaves, evaluating their
+displacements at \((q,-1),(-q,1)\) gives
+\((2+u)t-1\le Z\le1+ut\), hence \(t\le1\) and
+\(Z\le\kappa_1\). With \(p_5\) alone a leaf, combine
+the first inequality with \(Z\le3q+t/2\) from
+\eqref{rec:two-lines} to obtain
+\[
+          Z\le 3q+\frac{1+3q}{3+r}<\kappa_2 .
+\]
+\item If \(p_4\) is a leaf, write \((X_4,Y_4)=(x,y)+tp_4\).
+Then
+\[
+   X_4-Y_4+(3+r)t/2=s-h\le r,\qquad
+   Z=qX_4-Y_4+2t .
+\]
+With \(m_0=4/(3+r)\) we obtain
+\[
+    Z\le m_0r+(q-m_0)X_4+(m_0-1)Y_4
+      \le m_0(1+r)-q=\kappa_2
+\]
+since \(0<1-m_0<q(m_0-q)\) and \(|X_4|+q|Y_4|\le1\).
+\item If \(p_1\) is a leaf, evaluation at \((1,-q)\)
+gives \(2qx+qZ=x-qy\le1\). Hence \(x-y\le u(1+Z)\).
+The inequality \(h_3-s_3\le r\) gives
+\((4+r)t/2\le r+x-y\). Combining with the \(p_2\) bound,
+\[
+    Z\le1+2qx+t/2
+       \le 2-qZ+\frac{u(3+Z)}{4+r},
+\]
+or \(Z\le\kappa_3\).
+\end{itemize}
+At degree one both \(p_1,p_5\) are leaves. At degree
+at most two at least one of \(p_4,p_5\) is a leaf.
+At degree at most three at least one of \(p_1,p_4,p_5\)
+is a leaf. This proves the full upper profile.
+
+\paragraph{Eight blocks are necessary.}
+To attain \(\kappa_4\) use an end on a principal ray,
+normalized to \(p_0\). The equalities in \eqref{rec:two-lines}
+then require, up to simultaneous change of sign,
+\[
+            t=T,\qquad
+   v_*=(1-u,\,1-u-r-T/2)
+\]
+as its displacement vector. Indeed \(|s|=1-u\),
+\(|h|=r-|s|\), and \(h\) is opposite in sign to both
+\(s\) and \(t\). The displacements \(v_*+Tp_i\) at
+\(i=1,4,5\) have norms
+\[
+        (51-31r)/7,\qquad (5+3r)/7,\qquad 3-r ,
+\]
+all greater than one. Thus the maximizing terminal is
+shared, and both incident blocks require three more
+neighbours each. The incidence tree gives at least eight
+blocks. The relative orientation of the two central blocks
+in their \(p_0\) frames is a half-turn. In fact their relative
+symmetry sends \(v_*\) to \(\pm v_*\), and this vector
+is on no reflection axis. The identity would superpose
+inward arms.
+
+\paragraph{Attaining all four nontrivial bounds.}
+For \(j=1,2,3,4\), the example for \(\kappa_j\) has \(2j\)
+blocks. With \(\eta=\pm1\) and \(\varepsilon\ge0\) small,
+use two central blocks with sites
+\[
+   z_{\eta,i}=\varepsilon v_j+\eta(1+\eta T_j\varepsilon)p_i,
+                 \qquad 0\le i\le5 ,
+\]
+where the following table gives the parameters and the
+indices of attachments on each side.
+\[
+\begin{array}{c|ccc}
+ j&v_j&T_j&\text{indices}\\\hline
+ 1&(u,-1-3u)/2&1&\varnothing\\
+ 2&(3r-2,-3-6r)/7&(2+4r)/7&5\\
+ 3&(24-r,-60-59r)/82&(4+34r)/41&4,5\\
+ 4&v_*&T&1,4,5
+\end{array}
+\]
+Let \(R(x,y)=(y,x)\) and \(F_5(x,y)=-u(x+y,x-y)\).
+At each indicated site attach
+\[
+    z_{\eta,i}+\eta(\lambda_i+\eta t_i\varepsilon)F_i P_6,
+    \qquad
+\begin{array}{c|ccc}
+ i&F_i&\lambda_i&t_i\\\hline
+ 1&R&4/5&-2/5\\
+ 4&-R&1&-2/3\\
+ 5&F_5&1/10&-9/10
+\end{array}
+\]
+with the single change \(t_5=-1/2\) when \(j=2\).
+
+Each assembly is admissible on \(0\le\varepsilon\le1/100\).
+Here and below we give the finite tests so the calculations
+in \texttt{recovery\_check.py} can be reproduced.
+For each of the \(\binom{10j+1}{2}\) pairs take the eight
+vertices of \(D\). At least one evaluates on the pair
+difference to at least every scale along its path at both
+endpoints of this parameter interval. Linearity suffices
+between the endpoints.
+
+The following three tests bound the Hausdorff distance to
+the initial tree by \(\varepsilon\) for sufficiently small
+\(\varepsilon>0\), using the velocities in the displayed
+coordinates.
+\begin{enumerate}
+\item Each of the \(18j\) edges has transverse velocity of
+magnitude at most one.
+\item At the \(8j+2\) leaves the velocity has norm at most one.
+\item At each other vertex the scalar products of the
+velocity with the incident unit rays have minimum at most
+zero and maximum at least zero.
+\end{enumerate}
+Indeed every vertex is within \(\varepsilon\) of the
+opposite tree in either comparison, by projecting onto
+a ray with nonnegative projection in the required
+direction. Such projections fit inside the corresponding
+segments for small \(\varepsilon\). For any edge, the
+portion projecting inside the corresponding edge is within
+\(\varepsilon\) by the transverse bound. A remaining end
+portion has its inner endpoint within \(\varepsilon\) of
+the opposite vertex and its outer endpoint within
+\(\varepsilon\) of an arm from that vertex. The whole
+portion is within \(\varepsilon\) of this arm by convexity.
+The central site, isolated from the other sites at the
+limit, moves by \(\kappa_j\varepsilon\).
+For sufficiently small \(\varepsilon\) all scales satisfy
+the local hypothesis. The upper bound therefore forces
+terminal error exactly \(\kappa_j\varepsilon\) and network
+error exactly \(\varepsilon\).
+
+These lower examples can be extended to exactly \(k\)
+blocks when \(2j<k\). Use the end of local index 5
+in the positive central block if \(j=1\), and that
+same local index in its attachment at 5 otherwise.
+In all four examples the script verifies at zero that
+this end has strict path inequalities to every site
+outside its block. Add \(k-2j\) blocks in the frame of
+that last block in an end-to-end chain from index 5 to
+index 0, with common sufficiently small positive scale.
+Within the chain and its host, paths give sums of
+positive multiples of nonzero model sites, each supported
+by one of \((\pm q,1)\) and evaluating positively on
+both. This proves the path inequalities. The others
+follow by strictness and continuity. Keep the small
+scales fixed and translate the added chain with its
+attachment, which was a leaf and thus moves by at most
+\(\varepsilon\). The errors stay unchanged.
+
+\paragraph{Relative orientations at minimum size.}
+For \(1\le j\le4\), the first size attaining \(\kappa_j\)
+at positive distance under the local scale assumption is
+\(2j\), by strict increase of the four bounds. At these
+respective sizes the numbers of possible incidence and
+relative orientation patterns, up to model symmetries and
+interchange of the two sides, are
+\[
+                              1,\quad6,\quad1,\quad1.
+\]
+Only attachments and orientations are counted here.
+In particular the initial scales are not part of a pattern.
+
+Indeed, at \(2j\) blocks both blocks at a maximizing site
+have degree \(j\), since their degrees sum to at most \(2j\)
+and a smaller one gives a strictly smaller bound.
+All other blocks must be their immediate neighbours.
+On each side take the maximizing site to be \(p_0\)
+and normalize the sign so \(t>0\), as in the proof of
+the degree bound. For \(j=1\) equality in the two leaf
+bounds gives \(t=1\) and
+\[
+        (x,y)=(x,qx-1-u),\qquad 1/4\le x\le u/2 ,
+\]
+where both endpoints of the interval follow from
+\eqref{rec:two-lines}. For \(j=2\), \(p_5\) must be
+shared and equality in the \(p_4\) estimate requires
+\(X_4=-1,Y_4=0\), by the strict coefficient inequality.
+For \(j=3\), both \(p_4,p_5\) must be shared. Equality
+requires \(2qx+qZ=1\) and
+\((4+r)t/2=r+x-y\). Solving gives exactly
+\((v_j,T_j)\) from the table for \(j=2,3\), as already
+proved for \(j=4\). The additional shared indices are
+therefore precisely those listed there.
+
+All these sign-normalized displacements satisfy
+\(0<x<-qy\). This is an open sector between consecutive
+reflection axes, so two vectors in it related by a model
+symmetry must coincide and that symmetry is the identity.
+Undoing the signs, the relative frame of the two central
+blocks is either the identity or a half-turn. The identity
+would superpose arms. Thus the relative frame is a half-turn.
+
+For each further attachment at \(p_i\), enumerate its
+three possible local indices \(h\), up to central inversion,
+and sixteen symmetries \(F\). Test \eqref{rec:joint} at
+zero separation. The remaining five sites of the attached
+block are leaves. The inequalities
+\[
+     N\big(v_j+T_jp_i+wF(p_l-p_h)\big)\le1
+                       \qquad(l\ne h)
+\]
+for one common signed scale change \(w\) give a finite
+intersection of intervals, using the eight support forms.
+Impose also the three transverse bounds at each of its
+junctions. The exact test in \texttt{local\_envelope.py}
+leaves only \(h=0\). For \(j=3,4\) the orientations are
+exactly those of the table. For \(j=2\) each side permits
+the identity, counterclockwise rotation by \(45^\circ\),
+or \(F_5\). All nine ordered choices work with
+\(\lambda_5=1,\ t_5=-1/2\) on both sides. The script repeats the preceding distance
+and velocity checks. Fixing the central block and its
+index zero fixes its frame uniquely, so just the interchange
+of the two sides identifies ordered pairs, giving six patterns.
+
+The script also verifies both endpoint displacements for
+\(j=1\). Their interpolation preserves all relative
+positions within each network, since only the common
+translation changes. The transverse and leaf bounds are
+convex, and the projection sign test is automatic for
+opposite rays and for the three rays at a junction.
+Thus the full interval occurs. As a further check of
+the upper bounds, the script examines all \(64\) choices
+of shared sites of a single block. In the three variables
+\(x,y,t\), impose \(t\ge0\), the transverse inequalities
+at the junctions, and the unit bounds on leaf displacements.
+At a shared \(p_2\) impose also the horizontal bound at
+the forced neighbouring \(J_3\), and use central inversion
+for \(p_3\). These polytopes are bounded by the junction
+inequalities. Intersecting all independent triples of
+boundary planes gives \(1010\) feasible vertices across the
+\(64\) choices, verifying the profile by convexity.
+
+\paragraph{A grid construction.}
+Write \(W=W_1^*\) for the model tree. Return to the original
+frame and define
+\[
+       F(i,j)=i(b+2c)+j(b-2c),\qquad o=p_5/2,\qquad
+       R=(2+u)/2 .
+\]
+A finite induced tree of integer grid vertices gives an
+equality assembly by placing the unit model \(W-o\) at
+their \(F\)-images. A common translation is allowed.
+Indeed the translations in the \(b,c\) lattice have
+coordinates \((i+j,2(i-j))\). Two translates of the
+\(2\)-by-\(3\) site array intersect precisely for grid
+neighbours, then in a single corner, with different
+neighbours using different corners. Lattice separation from
+Section~\ref{sn:networks} proves the path inequalities.
+The centre \(o\) lies on the middle edge of \(W\), and
+every point of \(W\) is within \(R\) of \(o\) by central
+symmetry and the diameter bound. Also \(N(p_2-o)=1/2\).
+
+By evaluating at the four corners of the unit ball in
+the maximum norm, we have \(N(Fv)\le4\|v\|_\infty\).
+Let \(A\) be rotation through \(45^\circ\) counterclockwise.
+The sum \(\mathcal V\) of the coordinate variations along
+the nine edges of \(F^{-1}AW\) is
+\[
+ \mathcal V=(27+12r)/14 .
+\]
+Indeed the contributions are the products of the last two
+columns of the following table, using both senses of each
+direction. The last column follows by inverting \(F\).
+\[
+\begin{array}{c|c|c}
+  v&\text{total length parallel to }v\text{ in }W
+      &\|F^{-1}Av\|_1\\\hline
+ (0,1)&3/2&(1+2r)/7\\
+ (u,u)&3/2&(4+r)/7\\
+ (-u,u)&(1+r)/2&(9r-6)/7
+\end{array}
+\]
+
+Choose \(0<s<k/(2\mathcal V)\). Round \(sF^{-1}AW\)
+coordinatewise to the nearest points of a common translate
+of the integer grid. For a uniform translation modulo the
+grid, the expected total number of steps on the nine
+segments is \(s\mathcal V\). In each coordinate the expected
+number of crossed cell boundaries equals the length of
+the projected interval, by integrating shifts over one
+period. Almost surely no vertex lies on a cell boundary
+and no two coordinates change at once. Fix such a shift
+with strictly fewer than \(k/2\) steps in total.
+Use both limiting vertices at a crossing and include
+only edges traversed by these rounded paths. This connected
+graph has \(n\) vertices with \(n-1<k/2\).
+
+Take a spanning tree, double the coordinates and insert the
+midpoint of each doubled edge. This is an induced grid tree
+up to translation. The doubled vertices have two even
+coordinates and each midpoint has exactly one, so its only
+possible neighbours are its two old ends.
+It uses \(2n-1\le k\) vertices. Let \(Y\) be the resulting
+assembly and \(X=2sAW\).
+Every point of \(X\) is within four of a doubled vertex
+after applying \(F\). Conversely every centre of \(Y\) is
+within four of \(X\). For a midpoint this uses the fact that
+both ends before doubling are within \(1/2\), in maximum
+norm, of the \emph{same} crossing point. Consequently
+\[
+              d_H(X,Y)\le4+R=5+u/2 .
+\]
+The point \(z=(-q/4,(1+r)/4)\) lies on the first internal
+edge of \(W\), and its distance from the six sites is
+\((3r-2)/4\) by substitution. A terminal of \(Y\) is
+within \(4+1/2\) of \(2sAz\), so
+\[
+          d_H(P_X,P_Y)\ge s(3r-2)/2-9/2 .
+\]
+
+To obtain exactly \(k\) blocks on each side, add a chain
+of the requisite number in each assembly. Work in its own
+old model frame and choose a highest terminal, necessarily
+of local index 5. Use end-to-end blocks rotated
+clockwise by \(45^\circ\) from the old frame, all at one
+sufficiently small scale. Within either old assembly all
+blocks have the same scale and orientation. In units of
+that scale, every unit difference from an old site to the
+highest terminal is \(b,c\) or \(b-c\), by the lattice test.
+The respective supports \((q,1),(-q,1),(1,q)\) are
+nonnegative on every rotated model site, so the contact
+distances cannot decrease. All other old sites have strict
+slack, and the chain itself is an admissible lattice chain.
+Letting the added scale tend to zero at fixed \(k,s\)
+recovers both original Hausdorff distances by continuity.
+Thus any recovery constant \(K\) valid for exactly \(k\)
+blocks satisfies
+\[
+       (10+u)K\ge s(3r-2)-9 .
+\]
+Letting \(s\) increase to \(k/(2\mathcal V)\) gives
+\[
+ K\ge\frac{7(3r-2)}{(27+12r)(10+u)}\,k-\frac9{10+u}
+       >\frac{k}{30}-\frac{17}{20} ,
+\]
+since \(331r>468\) and \(9/(10+u)<17/20\). The script \texttt{grid\_recovery\_check.py} checks
+the coordinate identities and examples of shifted grids.
+\end{proof}

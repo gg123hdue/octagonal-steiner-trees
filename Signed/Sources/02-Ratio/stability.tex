@@ -1,0 +1,278 @@
+\subsection{A sharp Hausdorff estimate at every equality set}
+\label{sn:stability}
+
+Use the Hausdorff distance \(d_H\) induced by \(N\). Let
+\(\mathcal Y(P)\) be the family of shortest networks through
+the fixed set \(P\), and use \(d_H(X,\mathcal Y(P))\) for
+the least distance from \(X\) to a member of this family.
+
+\begin{theorem}[Sharp local stability]\label{sn:stability-thm}
+For every equality set \(P\) there is an \(\eta(P)>0\) with
+the following property. If a compact connected set \(X\)
+contains \(P\) and has excess \(E=\mathcal H^1_N(X)-S(P)<\eta(P)\),
+then
+\begin{equation}\label{sn:sharp}
+             d_H(X,\mathcal Y(P))\le(2+3u)E .
+\end{equation}
+For each such \(P\) equality holds for arbitrarily small
+positive excess. On a single block \eqref{sn:sharp} holds
+for every finite excess, as proved in
+Section~\ref{sn:blocksharp}. Even for 36 terminals in a bounded region
+with minimum spacing one, there is no bound tending to zero
+with \(E\) uniformly over such equality sets.
+\end{theorem}
+
+\begin{proof}[Proof of the local estimate]
+Put
+\[
+  \gamma=q-(1-u)=3u-2,\qquad
+  \frac1{2\gamma}=2+3u,\qquad
+  L_0=\tfrac14\min_{p,p'\in P,\ p\ne p'}N(p-p').
+\]
+Each positive edge of a shortest network has length at least
+\(L_0\). On each full trivalent topology which admits no
+minimizer, the minimum length exceeds \(S(P)\) by a positive
+gap, by compactness. Take \(\eta(P)\) to be the minimum of
+all these finitely many gaps and \(\gamma L_0/4\).
+
+Extract an arc tree \(K\subset X\) as above and expand it
+to a full trivalent topology, allowing zero edges. Straightening
+cannot increase length. By the gap condition the topology
+also carries a minimizing placement \(Y\), necessarily a
+union of blocks with a zero leaf at each shared terminal.
+Put
+\[
+   e=\mathcal H^1_N(K)-S(P),\qquad R=\frac{e}{2\gamma}<L_0/8 .
+\]
+We prove \(d_H(K,Y)\le R\). The rest of \(X\) is within
+\(E-e\) of \(K\) by applying the distance to \(K\) on \(X\).
+This will give \eqref{sn:sharp}. Assume \(e>0\), since
+otherwise \(K\) itself is a minimizer.
+
+\paragraph{A scalar balance on a block.}
+Use the supports of Lemma~\ref{sn:fixed} at \(Y\).
+On an oriented arc of \(K\) with displacement \(d\), length
+\(l\) and corresponding support \(f\), the defect is
+\(l-f\cdot d\). These nonnegative defects sum to \(e\)
+by balance, and are additive under subdivision. The arc
+corresponding to a zero leaf of \(Y\) has defect at least
+\((1-u)l=\gamma l/q\), since its support has dual norm
+at most \(u\).
+
+Work one block at a time in its model frame. On each
+positive model edge let \(w\) be its oriented Euclidean
+unit direction, \(J\) positive quarter-turn and
+\[
+   g_w=\mu Jw,\qquad
+   \mu=r\ \text{on vertical edges},\quad
+   \mu=1\ \text{on diagonals}.
+\]
+At a junction the three outgoing \(g_w\) sum to zero.
+For any corresponding subarc,
+\begin{equation}\label{sn:budget}
+ l-f\cdot d\ \ge\ \gamma |g_w\cdot d|+2(-w\cdot d)_+ .
+\end{equation}
+Indeed \(N(d)\ge |w\cdot d|+q|Jw\cdot d|\).
+The transverse component of \(f\) is zero on vertical
+edges and has magnitude \(1-u\) on diagonals.
+
+On each arc of the block record the scalar \(g_w\cdot d\),
+unchanged under reversal. One can subdivide an arc at any
+point for this accounting. At each block leaf record also
+\(-g_w\cdot v\), where \(w\) points towards the leaf and
+\(v\) is its displacement from its position in \(Y\).
+Here the block leaf in \(K\) means the attachment to
+the zero leaf when there is one, so \(v=0\) at unshared
+terminals. When forming the sums for this block, charge
+the full defect of each such zero leaf to the block. Each
+of the two incident blocks can use it in full since we
+never add the bounds for different blocks.
+
+The scalars have sum zero by cancellation at junctions.
+Their total absolute sum is at most \(e/\gamma=2R\), by
+\eqref{sn:budget} and \( |g_w\cdot v|\le\mu N(v)\le N(v)/q\).
+In particular \emph{every subset sum} has absolute value
+at most \(R\). For a branch leaving a junction of
+displacement \(\delta\) along the model direction \(w\),
+the sum in the branch, including its first arc, equals
+\(-g_w\cdot\delta\), again by cancellation. Cutting instead
+at an arc point \(z\) gives the same rule with \(\delta\)
+replaced by \(z-p\) for any \(p\) on the model line.
+Consequently the transverse distance to that line is
+at most \(R/\mu\).
+
+Two refinements will be used. If an oriented subarc moves
+backwards by \(b=(-w\cdot d)_+\) in projection, first
+reserve \(2b\) in \eqref{sn:budget}. All the estimates
+on the resulting subdivision hold with \(R'=R-b/\gamma\)
+in place of \(R\). Also, on an edge ending at a block leaf
+with \(a=N(v)\), the leaf contributes at most \(\mu a\)
+to the absolute sum in place of its allocation \(a/q\).
+Thus \(a\le2qR'\), and the transverse bound improves to
+\begin{equation}\label{sn:leaf}
+ \frac{R'-(1/q-\mu)a/2}{\mu}
+       \le R'-ua .
+\end{equation}
+The inequality follows from \(1/q=1+2u\) and
+\(R'\ge a/(2q)\).
+
+At a junction put the origin at its location in \(Y\) and
+use the outgoing rays south, northeast and northwest, by
+a half-turn if necessary. For its position \((x,y)\) in
+\(K\), the northeast, northwest and south branch sums are
+\[
+           A=u(x-y),\qquad B=u(x+y),\qquad C=-rx.
+\]
+Thus \(N(x,y)\le |x|+|y|=r\max(|A|,|B|)\le rR\).
+The same bound on endpoint motion holds at block leaves,
+since \(2q<r\).
+
+\paragraph{From \(K\) to \(Y\).}
+An arc corresponding to a zero leaf lies within \(2qR<R\)
+of the terminal. For a positive model edge,
+the transverse estimate suffices when the orthogonal
+projection of \(z\) lies on the edge. Otherwise start at
+the endpoint beyond which it projects. Orient the arc from
+that end, reserving the backward motion \(b\) up to \(z\).
+We have \(R'+b\le R\).
+
+At a block leaf the longitudinal overshoot is at most
+\(a+b\). By \eqref{sn:leaf} the distance to the leaf is at
+most \(N(a,R'-ua)+b\le R'+b\). The last inequality follows
+by convexity in \(0\le a\le2qR'\), checking both endpoints.
+
+At a junction, for an overshoot of the south edge write
+\(z=(h,k)\), so \(0<k\le rR'+b\) and \(|h|\le R'/r\).
+Project onto the northeast ray for \(h\ge0\) and the
+northwest ray otherwise. The distance is
+\(u\big||h|-k\big|\le R\). For an overshoot of the
+northeast edge put \(a_z=u(h-k)\), \(b_z=u(h+k)\).
+Then \(|a_z|\le R'\) and \(-R'-b\le b_z<0\).
+For \(a_z\le0\) project onto the northwest ray at distance
+\(|b_z|\) from \(z\). For \(a_z>0\) project onto the south
+ray at distance \(u|a_z+b_z|\le R\) from \(z\).
+Reflection exchanges the diagonals. All projections used
+here lie on the corresponding edges since their distances
+from the junction are at most \(2R<L_0\).
+
+\paragraph{From \(Y\) to \(K\).}
+Any point on a model edge whose projection along it lies
+between those of the actual endpoints has a point of the
+arc at the same projection, by continuity. Their distance
+is at most \(R\). If an initial portion is missed at a
+block leaf, it is within \(2qR\) of the fixed terminal in
+\(K\). At a junction let the missed point be \(p=tw\),
+where \(0\le t<w\cdot(x,y)\). Use an adjacent arc with
+nonnegative projection of \(p-(x,y)\) along its own model
+ray. The other endpoint projects beyond \(p\), since
+\(t\le rR\) and each endpoint has moved at most \(rR\).
+Take a point \(z=(h,k)\) of this adjacent arc with the
+same projection as \(p\). Denote by \(A',B'\) or \(C'\)
+the sum on the part of its branch beyond \(z\).
+Thus \(A'=u(h-k)\) on the northeast arc, \(B'=u(h+k)\)
+on the northwest arc and \(C'=-rh\) on the south arc.
+
+\begin{itemize}
+\item For \(p=(0,-t)\), we have \(t<-y\).
+Reflect to arrange \(x\le0\) and take the northeast arc.
+The distance is \(|A'-ut|\). We have \(A'\le R\) and
+\[
+        ut-A'\le\frac{(A-A')-A'-B}{2}\le R .
+\]
+Indeed \(A-A',A',B\) are sums on disjoint parts, so their
+absolute values sum to at most \(2R\).
+\item For \(p=t(u,u)\), we have \(t<B\).
+If \(A\ge0\), take the northwest arc. The distance is
+\(|B'-t|\le R\) since \(B'\le R\) and \(B-B'\le R\).
+If \(A<0\), take the south arc, which is possible since
+\(y=u(B-A)>ut\). The distance is \(u|C'+t|\le R\),
+using \(C'\ge-R\) and \(C'+B\le R\) by disjointness.
+Reflection treats the remaining ray.
+\end{itemize}
+This proves both Hausdorff bounds.
+\end{proof}
+
+\begin{proof}[Sharpness at each fixed set]
+In any one block of \(Y\in\mathcal Y(P)\) move \(J_0\)
+north by \(h>0\) in its model frame and keep all other
+vertices fixed, using straight edges. For small \(h\)
+the tree stays embedded. The vertical arm gains \(h\)
+and each diagonal loses \(qh\). The new junction is at
+distance \(uh\) from the old tree, by projecting onto the
+two adjacent diagonals. All nonincident edges stay away.
+By finiteness no other minimizer is closer for sufficiently
+small \(h\). Since \(u/(1-2q)=2+3u\), the estimate is sharp.
+\end{proof}
+
+\begin{proof}[Failure of a uniform bound]
+In the lattice coordinates above, use the seven unit blocks
+\[
+\begin{array}{c|ccccccc}
+   &F&G&H&B&U&C&D'\\\hline
+   &I(0,4)&I(-1,2)&J(0,0)&I(1,0)&I(2,2)&J(5,2)&J(6,0).
+\end{array}
+\]
+Their union \(P_0\) has 36 sites. With \(V=J(3,2)\)
+the same set has the two decompositions
+\[
+       F,G,H,B,U,C,D'
+       \qquad\text{and}\qquad
+       B,H,G,F,V,D',C ,
+\]
+each written in path order. Their successive joints are
+\[
+\begin{array}{cccccc}
+(0,4)&(-1,2)&(1,0)&(2,2)&(3,4)&(5,2)\\
+(1,0)&(-1,2)&(0,4)&(1,4)&(4,2)&(5,2).
+\end{array}
+\]
+Direct substitution gives no other intersections in either path.
+
+For small \(t>0\) shrink \(F\) alone about \((0,4)\) by
+the factor \(1-t\), obtaining \(F_t\) and the set \(P_t\).
+The unit contacts between a moving site and a site outside
+\(F\) at \(t=0\) are
+\[
+  (1,4)(2,4),\qquad(1,4)(2,3),\qquad(1,5)(2,4).
+\]
+Their distances have derivatives \(1,u,q\), respectively,
+by applying \((q,1)\) to \(b\), and \((1,q)\) to \(b,b+c\).
+Hence the first decomposition remains admissible. No moving
+site has a unit neighbour for \(0<t\le1/8\).
+Indeed every nonunit nonzero lattice vector has norm at
+least \(3/2\), by the same determinant test as before with
+\(|\det(b,c)|=(2+3r)/8>3/4\). The motion of each site is
+at most \((2+u)t<1/2\), and distances within \(F\) are
+scaled by \(1-t\). The three contacts listed above all
+become longer than one by their supporting bounds.
+
+The minimizer on \(P_t\) is unique. Its MST lengths force
+one block of scale \(1-t\) and six of scale one.
+The small block is \(F_t\), the only nonsingleton class
+below one. All unit blocks avoid the moving sites and are
+therefore of type \(I\) or \(J\) in \(P_0\).
+For clarity, the possibilities in \(P_0\) through six
+sites are
+\[
+\begin{array}{c|cccccc}
+  \text{site}&(-2,2)&(-1,4)&(5,3)&(6,0)&(2,0)&(3,2)\\\hline
+  \text{blocks}&H&G&C&D'&B,J(1,0)&U,V,I(3,2).
+\end{array}
+\]
+These rows follow by anchoring each of the six sites of
+each template there. The extra option \(J(1,0)\) conflicts
+with \(H\), and \(I(3,2)\) with \(C\), by multiple intersections.
+The block \(V\) would use the missing site \((1,4)\).
+This forces the first path.
+
+Instead use the second tree, scaling the block \(F\) and
+moving the endpoint of the incident arm of \(V\) to the
+new position of \((1,4)\). This is a network through \(P_t\)
+of excess at most \(t\), since the displacement of that
+endpoint is \(-tb\) and the contribution of \(F\) decreases
+by \(5\alpha t\) in both trees. As \(t\) tends to zero
+the two networks converge to distinct compact sets by
+Theorem~\ref{sn:rigid}. Their distance is thus bounded away
+from zero. Scaling by \(1/(1-t)\) proves the assertion at
+minimum spacing one.
+\end{proof}

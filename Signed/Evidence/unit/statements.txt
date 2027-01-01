@@ -1,0 +1,408 @@
+theorem Disk.six_or_strict :
+  forall {R : Type 0} [inst._@.Diagram.2049954445._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Diagram.2049954445._hygCtx._hyg.6 : LE R] [inst._@.Diagram.2049954445._hygCtx._hyg.9 : LT R]
+    [inst._@.Diagram.2049954445._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Diagram.2049954445._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Diagram.2049954445._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r s t : R} {x y : Disk.Branch} {k e : Nat}
+    {u v : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → LT.lt k (OfNat.ofNat 8) → Disk.Diagram r s t k x
+      y e u v →
+  Or (LT.lt (Disk.allowance r x y) (Disk.buildCost r s k x y e u v))
+    (And (Eq s (OfNat.ofNat 1))
+      (And (Or (Eq k (OfNat.ofNat 6)) (Eq k (OfNat.ofNat 7)))
+        (And
+          (Eq
+            (HAdd.hAdd (List.length (Disk.Rim.dirs (Disk.Branch.rim x)))
+              (List.length (Disk.Rim.dirs (Disk.Branch.rim y)))) (OfNat.ofNat 6))
+          (And (Eq (Disk.buildCost r s k x y e u v) (Disk.allowance r x y))
+            (And
+              (Eq (Disk.buildCost r s k x y e u v)
+                (HMul.hMul (OfNat.ofNat 5) (HAdd.hAdd (OfNat.ofNat 28) (HMul.hMul (OfNat.ofNat 4) r))))
+              (Disk.IsModel r k x y e)))))) :=
+  _
+
+theorem Disk.both_examples :
+  forall {R : Type 0} [inst._@.Realization.2875498233._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Realization.2875498233._hygCtx._hyg.6 : LE R] [inst._@.Realization.2875498233._hygCtx._hyg.9 : LT R]
+    [inst._@.Realization.2875498233._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Realization.2875498233._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Realization.2875498233._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → And
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And
+              (Disk.Diagram r (OfNat.ofNat 1) (HSub.hSub (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 4)) (OfNat.ofNat 6)
+                x y (OfNat.ofNat 0) u v)
+              (And (Disk.Pattern (OfNat.ofNat 6) x y (OfNat.ofNat 0))
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 6) x y (OfNat.ofNat 0) u v)
+                  (Disk.allowance r x y))))))))
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And
+              (Disk.Diagram r (OfNat.ofNat 1) (HSub.hSub (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 4)) (OfNat.ofNat 7)
+                x y (OfNat.ofNat 2) u v)
+              (And (Disk.Pattern (OfNat.ofNat 7) x y (OfNat.ofNat 2))
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 7) x y (OfNat.ofNat 2) u v)
+                  (Disk.allowance r x y)))))))) :=
+  _
+
+theorem Disk.both_pressure_examples :
+  forall {R : Type 0} [inst._@.PressureWitness.3128492552._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.PressureWitness.3128492552._hygCtx._hyg.6 : LE R]
+    [inst._@.PressureWitness.3128492552._hygCtx._hyg.9 : LT R]
+    [inst._@.PressureWitness.3128492552._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.PressureWitness.3128492552._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.PressureWitness.3128492552._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r t : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Eq (HAdd.hAdd t t)
+      (HSub.hSub (OfNat.ofNat 2) r) →
+  And
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And (Disk.Diagram r (OfNat.ofNat 1) t (OfNat.ofNat 6) x y (OfNat.ofNat 0) u v)
+              (And (Disk.Pattern (OfNat.ofNat 6) x y (OfNat.ofNat 0))
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 6) x y (OfNat.ofNat 0) u v)
+                  (Disk.allowance r x y))))))))
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And (Disk.Diagram r (OfNat.ofNat 1) t (OfNat.ofNat 7) x y (OfNat.ofNat 2) u v)
+              (And (Disk.Pattern (OfNat.ofNat 7) x y (OfNat.ofNat 2))
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 7) x y (OfNat.ofNat 2) u v)
+                  (Disk.allowance r x y)))))))) :=
+  _
+
+theorem Disk.PressureWitness.full_compatibility :
+  forall {R : Type 0} [inst._@.PressureWitness.331514585._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.PressureWitness.331514585._hygCtx._hyg.6 : LE R] [inst._@.PressureWitness.331514585._hygCtx._hyg.9 : LT R]
+    [inst._@.PressureWitness.331514585._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.PressureWitness.331514585._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.PressureWitness.331514585._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r t : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall (positive : Bool),
+  Iff
+    (Exists
+      (fun (x : Disk.PressureWitness.Weights R) =>
+      Disk.PressureWitness.balanced r (Disk.PressureWitness.firstForce r t positive) x))
+    (Eq (HAdd.hAdd t t) (HSub.hSub (OfNat.ofNat 2) r))) :=
+  _
+
+theorem Disk.PressureWitness.old_parameter_fails :
+  forall {R : Type 0} [inst._@.PressureWitness.1650228940._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.PressureWitness.1650228940._hygCtx._hyg.6 : LE R]
+    [inst._@.PressureWitness.1650228940._hygCtx._hyg.9 : LT R]
+    [inst._@.PressureWitness.1650228940._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.PressureWitness.1650228940._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.PressureWitness.1650228940._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall (positive : Bool),
+  Not
+    (Exists
+      (fun (x : Disk.PressureWitness.Weights R) =>
+      Disk.PressureWitness.balanced r
+        (Disk.PressureWitness.firstForce r (HSub.hSub (HMul.hMul (OfNat.ofNat 3) r) (OfNat.ofNat 4)) positive) x))) :=
+  _
+
+theorem Disk.PressureWitness.weights_unique :
+  forall {R : Type 0} [inst._@.PressureWitness.884662009._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.PressureWitness.884662009._hygCtx._hyg.6 : LE R] [inst._@.PressureWitness.884662009._hygCtx._hyg.9 : LT R]
+    [inst._@.PressureWitness.884662009._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.PressureWitness.884662009._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.PressureWitness.884662009._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall {x : Disk.PressureWitness.Weights R}
+    {a : R},
+  Disk.PressureWitness.balanced r a x → Eq x (Disk.PressureWitness.solution r)) :=
+  _
+
+theorem Disk.PressureWitness.Mixture.valid :
+  And
+    (Eq
+      (Prod.mk (List.length Disk.PressureWitness.Mixture.special)
+        (Prod.mk (List.length Disk.PressureWitness.Mixture.groupA)
+          (Prod.mk (List.length Disk.PressureWitness.Mixture.groupB)
+            (List.length Disk.PressureWitness.Mixture.groupC))))
+      (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 8)))))
+    (And (List.Nodup (List.map Disk.PressureWitness.Mixture.code Disk.PressureWitness.Mixture.trees))
+      (Eq
+        (List.all Disk.PressureWitness.Mixture.trees
+          (fun (t : Disk.PressureWitness.Mixture.Tree) =>
+          Bool.and (Disk.PressureWitness.Mixture.grows (List.cons (OfNat.ofNat 1) List.nil) t)
+            (List.all t
+              (fun (x._@.Mixture.4157271064._hygCtx._hyg.54 : Disk.PressureWitness.Mixture.Edge) =>
+              Disk.PressureWitness.Mixture.has x._@.Mixture.4157271064._hygCtx._hyg.54
+                Disk.PressureWitness.Mixture.contact)))) Bool.true)) :=
+  _
+
+theorem Disk.PressureWitness.Mixture.positive :
+  forall {R : Type 0} [inst._@.Mixture.803789783._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Mixture.803789783._hygCtx._hyg.6 : LE R] [inst._@.Mixture.803789783._hygCtx._hyg.9 : LT R]
+    [inst._@.Mixture.803789783._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Mixture.803789783._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Mixture.803789783._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → And
+    (LT.lt (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 24) (HMul.hMul (OfNat.ofNat 8) r)))
+    (And (LT.lt (OfNat.ofNat 0) (HAdd.hAdd (OfNat.ofNat 4) (HMul.hMul (OfNat.ofNat 2) r)))
+      (And (LT.lt (OfNat.ofNat 0) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) r) (OfNat.ofNat 1)))
+        (LT.lt (OfNat.ofNat 0) (HSub.hSub (OfNat.ofNat 3) r)))) :=
+  _
+
+theorem Disk.PressureWitness.Mixture.balanced_mixture :
+  forall {R : Type 0} [inst._@.Mixture.2124049410._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Mixture.2124049410._hygCtx._hyg.6 : LE R] [inst._@.Mixture.2124049410._hygCtx._hyg.9 : LT R]
+    [inst._@.Mixture.2124049410._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Mixture.2124049410._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Mixture.2124049410._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r a : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall {x : Disk.PressureWitness.Weights R},
+  Disk.PressureWitness.balanced r a x → And (Eq a (OfNat.ofNat 0))
+    (And (Eq (Disk.PressureWitness.Mixture.total r) (HMul.hMul (OfNat.ofNat 8) (HAdd.hAdd (OfNat.ofNat 7) r)))
+      (Eq (Disk.PressureWitness.Mixture.loads r) (Disk.PressureWitness.Mixture.scale (OfNat.ofNat 20) x)))) :=
+  _
+
+theorem Disk.ContactFrame.turn_rule :
+  forall {R : Type 0} [inst._@.ContactFrame.64438467._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.ContactFrame.64438467._hygCtx._hyg.6 : LE R] [inst._@.ContactFrame.64438467._hygCtx._hyg.9 : LT R]
+    [inst._@.ContactFrame.64438467._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.ContactFrame.64438467._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.ContactFrame.64438467._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → (forall (k : Nat) (z : Disk.Site) (t : R),
+  Eq (Disk.ContactFrame.read r t (Disk.ContactFrame.turn k z))
+    (Prod.mk
+      (ite (Eq k (OfNat.ofNat 6))
+        (HMul.hMul r (HAdd.hAdd (Disk.eval r t (Disk.Site.x z)) (Disk.eval r t (Disk.Site.y z))))
+        (Neg.neg (HMul.hMul r (HAdd.hAdd (Disk.eval r t (Disk.Site.x z)) (Disk.eval r t (Disk.Site.y z))))))
+      (HMul.hMul r (HSub.hSub (Disk.eval r t (Disk.Site.x z)) (Disk.eval r t (Disk.Site.y z)))))) :=
+  _
+
+theorem Disk.ContactFrame.pressure :
+  forall {R : Type 0} [inst._@.ContactFrame.372073007._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.ContactFrame.372073007._hygCtx._hyg.6 : LE R] [inst._@.ContactFrame.372073007._hygCtx._hyg.9 : LT R]
+    [inst._@.ContactFrame.372073007._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.ContactFrame.372073007._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.ContactFrame.372073007._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r s t u v : R} {k e : Nat}
+    {x y : Disk.Branch},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Disk.Diagram r s t k x y e u v → Disk.Pattern k x
+      y e →
+  (forall (w : Disk.PressureWitness.Weights R),
+  Iff (Disk.ContactFrame.supports r t k x y e w)
+    (And (Eq (HAdd.hAdd t t) (HSub.hSub (OfNat.ofNat 2) r)) (Eq w (Disk.PressureWitness.solution r)))) :=
+  _
+
+theorem Disk.ContactFrame.examples :
+  forall {R : Type 0} [inst._@.ContactFrame.3017750228._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.ContactFrame.3017750228._hygCtx._hyg.6 : LE R] [inst._@.ContactFrame.3017750228._hygCtx._hyg.9 : LT R]
+    [inst._@.ContactFrame.3017750228._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.ContactFrame.3017750228._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.ContactFrame.3017750228._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r t : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Eq (HAdd.hAdd t t)
+      (HSub.hSub (OfNat.ofNat 2) r) →
+  And
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And (Disk.Diagram r (OfNat.ofNat 1) t (OfNat.ofNat 6) x y (OfNat.ofNat 0) u v)
+              (And
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 6) x y (OfNat.ofNat 0) u v) (Disk.allowance r x y))
+                (Disk.ContactFrame.supports r t (OfNat.ofNat 6) x y (OfNat.ofNat 0)
+                  (Disk.PressureWitness.solution r))))))))
+    (Exists
+      (fun (x : Disk.Branch) =>
+      Exists
+        (fun (y : Disk.Branch) =>
+        Exists
+          (fun (u : R) =>
+          Exists
+            (fun (v : R) =>
+            And (Disk.Diagram r (OfNat.ofNat 1) t (OfNat.ofNat 7) x y (OfNat.ofNat 2) u v)
+              (And
+                (Eq (Disk.buildCost r (OfNat.ofNat 1) (OfNat.ofNat 7) x y (OfNat.ofNat 2) u v) (Disk.allowance r x y))
+                (Disk.ContactFrame.supports r t (OfNat.ofNat 7) x y (OfNat.ofNat 2)
+                  (Disk.PressureWitness.solution r)))))))) :=
+  _
+
+theorem Disk.Band.exact_range :
+  forall {R : Type 0} [inst._@.Band.2188393338._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Band.2188393338._hygCtx._hyg.6 : LE R] [inst._@.Band.2188393338._hygCtx._hyg.9 : LT R]
+    [inst._@.Band.2188393338._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Band.2188393338._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Band.2188393338._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r s t t₀ u v : R} {k e : Nat}
+    {x y : Disk.Branch},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Disk.Diagram r s t₀ k x y e u v → Disk.Pattern
+      k x y e →
+  Iff (Disk.Diagram r s t k x y e u v) (Disk.Band.interval r t k) :=
+  _
+
+theorem Disk.ContactEdges.metric :
+  forall {R : Type 0} [inst._@.ContactEdges.4039563342._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.ContactEdges.4039563342._hygCtx._hyg.6 : LE R] [inst._@.ContactEdges.4039563342._hygCtx._hyg.9 : LT R]
+    [inst._@.ContactEdges.4039563342._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.ContactEdges.4039563342._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.ContactEdges.4039563342._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R} {i j : Nat},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → LT.lt i j → LT.lt j (OfNat.ofNat 6) → ite
+    (LE.le j (HAdd.hAdd i (OfNat.ofNat 2)))
+    (And (Eq (List.contains Disk.PressureWitness.Mixture.contact (Prod.mk i j)) Bool.true)
+      (And (LT.lt (Disk.ContactEdges.sector i j) (OfNat.ofNat 8))
+        (And (Eq (Disk.ContactEdges.gain r i j (Disk.ContactEdges.sector i j)) (OfNat.ofNat 80))
+          (forall (d : Nat),
+          LT.lt d (OfNat.ofNat 8) → Ne d (Disk.ContactEdges.sector i j) → LT.lt (Disk.ContactEdges.gain r i j d)
+            (OfNat.ofNat 80)))))
+    (And (Eq (List.contains Disk.PressureWitness.Mixture.contact (Prod.mk i j)) Bool.false)
+      (Exists
+        (fun (d : Nat) => And (LT.lt d (OfNat.ofNat 8)) (LT.lt (OfNat.ofNat 80) (Disk.ContactEdges.gain r i j d))))) :=
+  _
+
+theorem Disk.ContactEdges.force_law :
+  forall {R : Type 0} [inst._@.ContactEdges.1054324985._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.ContactEdges.1054324985._hygCtx._hyg.6 : LE R] [inst._@.ContactEdges.1054324985._hygCtx._hyg.9 : LT R]
+    [inst._@.ContactEdges.1054324985._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.ContactEdges.1054324985._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.ContactEdges.1054324985._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall {s t u v : R} {k e : Nat}
+    {x y : Disk.Branch},
+  Disk.Diagram r s t k x y e u v → Disk.Pattern k x y e → (forall (w : Disk.PressureWitness.Weights R),
+  Iff (Disk.ContactEdges.fullSystem r t k x y e w)
+    (And (Eq (HAdd.hAdd t t) (HSub.hSub (OfNat.ofNat 2) r)) (Eq w (Disk.PressureWitness.solution r))))) :=
+  _
+
+theorem Disk.Laws.lower :
+  forall {R : Type 0} [inst._@.Sparse.3510535531._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Sparse.3510535531._hygCtx._hyg.6 : LE R] [inst._@.Sparse.3510535531._hygCtx._hyg.9 : LT R]
+    [inst._@.Sparse.3510535531._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Sparse.3510535531._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Sparse.3510535531._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R} {xs : Disk.Laws.Law R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Disk.Laws.OK r xs → LE.le (OfNat.ofNat 5)
+    (List.length xs) :=
+  _
+
+theorem Disk.Laws.unique :
+  forall {R : Type 0} [inst._@.Sparse.607357091._hygCtx._hyg.3 : Lean.Grind.CommRing R] (r : R) {i j l s : Bool},
+  List.Perm (Disk.Laws.canonicalLaw r i j) (Disk.Laws.canonicalLaw r l s) → And (Eq i l) (Eq j s) :=
+  _
+
+theorem Disk.Laws.iff_minimal :
+  forall {R : Type 0} [inst._@.Sparse.3195948628._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Sparse.3195948628._hygCtx._hyg.6 : LE R] [inst._@.Sparse.3195948628._hygCtx._hyg.9 : LT R]
+    [inst._@.Sparse.3195948628._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Sparse.3195948628._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Sparse.3195948628._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R} {xs : Disk.Laws.Law R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Iff
+    (And (Disk.Laws.OK r xs) (Eq (List.length xs) (OfNat.ofNat 5)))
+    (Exists (fun (l : Bool) => Exists (fun (s : Bool) => List.Perm xs (Disk.Laws.canonicalLaw r l s)))) :=
+  _
+
+theorem Disk.Laws.graph_agreement (t : Disk.Laws.Tree) :
+  Eq (Disk.Laws.spanning (Disk.Laws.codes t)) (Disk.Laws.valid t) :=
+  _
+
+theorem Disk.Laws.all_masks :
+  forall (a b c d e f g h i : Bool),
+  Eq
+    (Disk.Laws.spanning
+      (List.cons a
+        (List.cons b
+          (List.cons c (List.cons d (List.cons e (List.cons f (List.cons g (List.cons h (List.cons i List.nil))))))))))
+    (Disk.Laws.present
+      (List.cons a
+        (List.cons b
+          (List.cons c
+            (List.cons d (List.cons e (List.cons f (List.cons g (List.cons h (List.cons i List.nil)))))))))) :=
+  _
+
+theorem Disk.complete_pressure :
+  forall {R : Type 0} [inst._@.Equilibrium.2336499595._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Equilibrium.2336499595._hygCtx._hyg.6 : LE R] [inst._@.Equilibrium.2336499595._hygCtx._hyg.9 : LT R]
+    [inst._@.Equilibrium.2336499595._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Equilibrium.2336499595._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Equilibrium.2336499595._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r s t u v : R} {k e : Nat}
+    {x y : Disk.Branch},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → LT.lt k (OfNat.ofNat 8) → Disk.Diagram r s t k x
+      y e u v →
+  Eq (Disk.buildCost r s k x y e u v) (Disk.allowance r x y) → And (Eq s (OfNat.ofNat 1))
+    (And (Disk.Pattern k x y e)
+      (And (forall (z : R), Iff (Disk.Diagram r s z k x y e u v) (Disk.Band.interval r z k))
+        (forall (z : R) (w : Disk.PressureWitness.Weights R),
+        Iff (And (Disk.Diagram r s z k x y e u v) (Disk.ContactEdges.fullSystem r z k x y e w))
+          (And (Eq (HAdd.hAdd z z) (HSub.hSub (OfNat.ofNat 2) r)) (Eq w (Disk.PressureWitness.solution r)))))) :=
+  _
+
+theorem Disk.sparse_pressure :
+  forall {R : Type 0} [inst._@.Equilibrium.2445746958._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Equilibrium.2445746958._hygCtx._hyg.6 : LE R] [inst._@.Equilibrium.2445746958._hygCtx._hyg.9 : LT R]
+    [inst._@.Equilibrium.2445746958._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Equilibrium.2445746958._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Equilibrium.2445746958._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r s t u v : R} {k e : Nat}
+    {x y : Disk.Branch},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → LT.lt k (OfNat.ofNat 8) → Disk.Diagram r s t k x
+      y e u v →
+  Eq (Disk.buildCost r s k x y e u v) (Disk.allowance r x y) → (forall (z : R) (l : Disk.Laws.Law R),
+  Iff
+    (And (Disk.Diagram r s z k x y e u v)
+      (And (LE.le (List.length l) (OfNat.ofNat 5))
+        (Exists
+          (fun (w : Disk.PressureWitness.Weights R) =>
+          And (Disk.ContactEdges.fullSystem r z k x y e w) (Disk.treeLaw r w l)))))
+    (And (Eq (HAdd.hAdd z z) (HSub.hSub (OfNat.ofNat 2) r))
+      (Exists (fun (i : Bool) => Exists (fun (j : Bool) => List.Perm l (Disk.Laws.canonicalLaw r i j)))))) :=
+  _
+
+theorem Disk.Laws.fifty_five : Eq (List.length Disk.Laws.allTrees) (OfNat.ofNat 55) := _
+
+theorem Disk.Laws.roundtrip (t : Disk.Laws.Tree) : Eq (Disk.Laws.decode (Disk.Laws.codes t)) t := _
+
+theorem Disk.Laws.classify :
+  forall {R : Type 0} [inst._@.Sparse.2220853789._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Sparse.2220853789._hygCtx._hyg.6 : LE R] [inst._@.Sparse.2220853789._hygCtx._hyg.9 : LT R]
+    [inst._@.Sparse.2220853789._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Sparse.2220853789._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Sparse.2220853789._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R} {xs : Disk.Laws.Law R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → Disk.Laws.OK r xs → LE.le (List.length xs)
+      (OfNat.ofNat 5) →
+  Exists (fun (l : Bool) => Exists (fun (s : Bool) => List.Perm xs (Disk.Laws.canonicalLaw r l s))) :=
+  _
+
+theorem Disk.Laws.feasible :
+  forall {R : Type 0} [inst._@.Sparse.1123128523._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Sparse.1123128523._hygCtx._hyg.6 : LE R] [inst._@.Sparse.1123128523._hygCtx._hyg.9 : LT R]
+    [inst._@.Sparse.1123128523._hygCtx._hyg.12 : Std.LawfulOrderLT R]
+    [inst._@.Sparse.1123128523._hygCtx._hyg.15 : Std.IsLinearOrder R]
+    [inst._@.Sparse.1123128523._hygCtx._hyg.18 : Lean.Grind.OrderedRing R] {r : R},
+  Eq (HMul.hMul r r) (OfNat.ofNat 2) → LE.le (OfNat.ofNat 0) r → (forall (l s : Bool),
+  Disk.Laws.OK r (Disk.Laws.canonicalLaw r l s)) :=
+  _
+
+theorem Disk.law_iff :
+  forall {R : Type 0} [inst._@.Equilibrium.1225757907._hygCtx._hyg.3 : Lean.Grind.CommRing R]
+    [inst._@.Equilibrium.1225757907._hygCtx._hyg.9 : LT R] {r : R} {l : Disk.Laws.Law R},
+  Iff (Disk.treeLaw r (Disk.PressureWitness.solution r) l) (Disk.Laws.OK r l) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

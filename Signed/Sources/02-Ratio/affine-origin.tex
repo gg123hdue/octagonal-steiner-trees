@@ -1,0 +1,141 @@
+\paragraph{The origin test for \(n_X=2,\ n_A=1\).}
+Here is the remaining exclusion. We use row indices \(0,\ldots,20\)
+of the augmented contact column \(v\), starting with the total.
+Within each block, local indices \(1,\ldots,9\) stand for
+\(01,02,12,13,23,24,34,35,45\) in that order.
+Call row 10 the second \(01\). The two \(X\) trees have
+mass \(x/2\) each. Let \(a\) denote the unique \(A\) column,
+of mass \(d=b_0-b_1\), and put \(B=b-da\).
+
+At \(O\) the remaining mass is \(1/2\), and
+\(d=\alpha-1/2>1/4\). In both blocks \(a\) must use
+\(12,34\) and omit \(13,24\), by the individual pressures.
+Thus it uses \(23\), one of \(01,02\) and one of \(35,45\)
+in each block. In the first it must use \(02\).
+If it used \(01\) in the second, then
+\(B_0(H)-B_{11}(H)<x_H/2\), where \(x_H\) is the first
+coordinate of \(H\). Both \(X\) trees would contain the
+second \(02\), the global edge \(27\). The one with five
+edges in the first block would have a cycle through \(27,47\).
+Hence the local strings of \(a\) are both in
+\(\{23578,23579\}\).
+
+Call a tree \emph{active} if it is of type \(G\) or \(T\)
+and has positive mass at \(O\). All \(T\) trees are active,
+since their masses are positive multiples of the slack
+of the triangle cut. Every active tree uses the second \(01\)
+and, in each block, the outer edge among \(35,45\) omitted by
+\(a\). Indeed all these rows of \(B(O)\) equals its total.
+At \(Y\) the total mass of types \(G,T\) is
+\(\alpha-y_Y>b_{10}(Y)=b_9(Y)=b_{18}(Y)\).
+Consequently at least one inactive \(G\) omits the second \(01\)
+and each forced outer edge of local index 9 must be missing
+from some inactive \(G\). Write \(k\ge1\) for the number of inactive \(G\)'s.
+The two block deficits at \(Y\) are positive, so \(n_Y\ge2\).
+The number of active trees is \(9-n_Y-k\le6\).
+
+\paragraph{Small local lists.}
+For the check at \(O\) interchange local indices 8 and 9
+where needed so that \(a\) has string \(23578\) in each block.
+This preserves the local tree test, since the two edges at
+vertex 5 are either both present or one joins a leaf.
+Every active local tree uses indices 1 and 9. There are just
+21 possibilities. Include a leading one in each column.
+For either block the local target is the corresponding part of
+\(B(O)\). Solve for positive masses on all independent sets
+of at most six of the 21 columns. There are no solutions
+below size five, then 11 and 193 supports at sizes five and six.
+Include also the six-element unions of two five-element
+supports, bringing the latter count to 199. This covers
+dependent supports since a positive solution is a convex
+combination of solutions with independent supports and their
+union must contain all its positive coordinates. Thus there
+are at least five active trees and \(k\le2\).
+
+A second filter uses the integral vector
+\[
+    F= \frac{4U+5V}{28},\qquad 280 B(H)=U+rV
+             \quad(U,V\ \text{rational}).
+\]
+It lies in the rational span of the \(G\) columns since
+\(280 x_H/2=-140+112r\) disappears under this operation
+and all \(T,Y\) masses vanish at \(H\). Equivalently apply
+each rational annihilator before splitting the two parts.
+A \(G\) with zero mass at \(H\) may also be discarded.
+In the original, unswapped indices
+\[
+ F_0=F_{10}=27,\qquad
+ F_0-F_i=\begin{cases}
+ 0&\text{if the forced outer edge has local index 9},\\
+ 14&\text{if it has local index 8},
+ \end{cases}
+\]
+where \(i\) is its row. A forced edge of index 9 occurs in
+every \(G\) of positive mass at \(H\), since already
+\(B_i(H)=B_0(H)\).
+
+\paragraph{Joining the two local lists.}
+Let \(W\) be the span of the active \(G\) columns.
+When \(k=1\), the sole extra \(G\) omits the second \(01\),
+so comparing rows 0 and 10 gives \(F\in W\). Both forced
+outer indices are then 9. Check the local projections of \(F\)
+for membership in the local spans, retaining on the first
+side only columns using two edges of \(345\) for this span.
+No five-element support passes on either side. Of the 199
+six-element supports, respectively 16 and 22 pass, all
+independent. Match their masses at \(O\) in every possible
+way and retest \(F\in W\) globally. There remain 16 lists,
+each with exactly one \(T\) tree.
+
+When \(k=2\) there are five active trees, so match the
+11 five-element supports on the two sides by equal masses.
+Each first support has exactly one \(T\) projection.
+Undo the two optional interchanges independently.
+In every case \(F\notin W\).
+\begin{itemize}
+\item If exactly one inactive \(G\) omits the second \(01\),
+its coefficient in \(F\) is zero. The other, say \(v\),
+must be in \(\operatorname{span}(W,F)\setminus W\).
+Enumerate its binary entries on pivot rows as in
+Theorem~\ref{rp:corners}. This leaves 44 cases. This \(v\)
+must have positive mass at \(H\), so it uses each forced
+edge of index 9.
+\item If both omit the second \(01\), their coefficients in
+\(F\) are opposite and nonzero. Both must have positive mass
+at \(H\), since deleting either would force \(F\in W\).
+Thus neither forced outer index can be 9, by the test at
+\(Y\). The two row differences of 14 now require
+\(F-14(v-v')\in W\), where \(v\) omits both forced edges
+and \(v'\) uses both. Comparing residues in the quotient
+leaves 80 cases.
+\end{itemize}
+
+\paragraph{The test at \(Y\).}
+All surviving cases have \(n_T=1,\ n_Y=2\).
+Use masses multiplied by 280. Subtract from \(280b(Y)\)
+the unique \(T\) column times the scaled triangle slack.
+The two \(Y\) trees have masses
+\(8+12r,\ 32+20r\), by the deficits in the two blocks.
+Their possible columns number 495 and 816, respectively.
+If one \(G\) omitting the second \(01\) is still unspecified,
+try its possible columns, requiring it to omit every forced
+outer edge of index 9. Guess the two indicators of the
+\(Y\) trees on row 10. The unspecified mass is now determined
+by row 0 minus row 10, since every other \(G\) uses row 10.
+Subtract this contribution too. Split the residual in the
+rational basis \(8+12r,32+20r\) and reduce each part modulo
+the span of the known \(G\) columns. Each result must be
+the residue of an allowed \(Y\) column of the corresponding
+type with the guessed indicator, if any. No case passes.
+
+The counts can be reproduced by \texttt{affine\_origin.py}.
+The local positive solutions and their mass matchings use
+exact rationals in both parts. For the span and quotient
+tests one may work modulo 1009. Every space of tree columns
+used for these tests has at most six generators, so an
+independent minor stays nonzero by the bound \(6!<1009\).
+The nonmembership needed for \(F\notin W\) is tested after
+reduction. In the binary enumeration the search includes every
+possible \(v\), since \(F\in\operatorname{span}(W,v)\)
+and \(F\notin W\) still hold after reduction. The final
+basis determinant is \(-224\), also invertible.

@@ -1,0 +1,13 @@
+The formal archive uses this circle.py.
+mode 0 rows 9 readings 0 failed readings 0 wind/ok []
+mode 1 rows 3 readings 0 failed readings 0 wind/ok []
+mode 2 rows 9 readings 0 failed readings 0 wind/ok []
+mode 3 rows 6 readings 0 failed readings 0 wind/ok []
+mode 4 rows 16 readings 16 failed readings 3 wind/ok [((0, 0), 3), ((0, 1), 13)]
+mode 5 rows 3 readings 0 failed readings 0 wind/ok []
+join 6 (3, 8, (1, -1)) -> (4, 11, (1, -1))
+mode 6 rows 50 readings 150 failed readings 103 wind/ok [((0, 0), 51), ((0, 1), 47), ((1, 0), 52)]
+join 7 (5, 19, (-2, 3)) -> (3, 11, (-1, 2))
+mode 7 rows 302 readings 2094 failed readings 1795 wind/ok [((0, 0), 955), ((0, 1), 299), ((1, 0), 840)]
+PASS. All 398 Lean cells decoded and compared, including specs and intervals.
+PASS. Matched rows, individual readings, failed readings: (398, 2260, 1901)

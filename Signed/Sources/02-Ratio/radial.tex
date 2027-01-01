@@ -1,0 +1,207 @@
+\paragraph{A contact graph criterion at every budget.}
+Join two distinct marks by an edge if they are tight for the path test
+and no single block contains both. Call this the nonlocal contact graph.
+For any positive number of blocks the following condition suffices
+for approximation at every larger budget. There is a leaf block
+\(a\), of scale \(l\) and joint \(z\), such that all graph edges
+leaving \(a\setminus\{z\}\) have the same endpoint on the old side.
+An empty cut is allowed. The notation \(a\) in this cut denotes its
+six marks.
+
+In particular, the test succeeds if all edges of the graph share one
+vertex \(x\), even when several end at different marks of one block.
+Root the incidence tree at \(x\) and take a block farthest from \(x\).
+Its only joint with the remaining tree is the preceding mark on the
+root path. The removed marks therefore omit \(x\), and each edge
+leaving them must go to \(x\). The one-block case already has an outlet.
+This also proves the assertion for any layout with at most one nonlocal
+contact. See \texttt{Oct.Fill.choose\_leaf}, \texttt{Oct.Fill.fan}
+and \texttt{Oct.Fill.one\_extra}.
+
+\paragraph{Proof at a leaf.}
+Let \(S\) be the marks of the remaining layout, including \(z\).
+The relevant equalities are
+\[
+       N(v-w)=\max\{\lambda_S(v,z),l\},
+       \qquad v\in S\setminus\{z\},\quad w\in a\setminus\{z\}.
+\]
+They are exactly the graph edges across the cut. Write \(y\) for
+their common old endpoint. Use the model frame with origin \(p_0\).
+A free acute corner with no such equality is an outlet. More generally
+\(p_5\), when free of incidence, admits attachment if \(y\) lies at
+or below its height. Indeed either the original or the reflected sector
+in the preceding release argument contains \(l p_5-y\).
+The opposite statement holds at \(p_0\) by central symmetry. Hence if
+the joint is at neither acute corner one of them always works.
+
+It remains to take the joint at \(p_0\), with a tight pair at the outer
+\(p_5\) and \(y_2>l(p_5)_2\). Shorten the block about \(p_0\).
+The point requiring care is that the same \(y\) can have several
+tight pairs. Put \(d=l p_i-y\), \(v=l p_5-y\) for any other tight
+leaf mark \(p_i\). Then
+\[
+      d_2\le v_2<0,\qquad N(d)=N(v),\qquad v=d+l(p_5-p_i).
+\]
+We show \(N(d-e p_i)>N(d)\) for every \(e>0\).
+For the support with larger coefficient on the vertical coordinate
+the gain is at least \(e((p_i)_2-q|(p_i)_1|)>0\).
+This suffices if \(|d_1|\le |d_2|\).
+Otherwise the horizontal support gains at least
+\(e(q(p_i)_2-\operatorname{sgn}(d_1)(p_i)_1)\).
+The model coordinates give strict positivity except possibly on the
+west side at \(i=2,4\), or on the east side at \(i=1\).
+
+For a west exception set \(w=p_5-p_i\), so \(w=c+b\) or \(b\).
+We have \(d_1<d_2\), \(w_2>|w_1|\) and \(w_1+qw_2>0\).
+Both components of \(d+lw=v\) are negative. The two candidate forms
+\(-X-qY,-qX-Y\) decrease strictly along \(w\), contradicting
+\(N(v)=N(d)\). For the east exception reflect the first coordinate
+and repeat with \(w\) the reflection of \(2c\). This proves strict
+release of all the old equalities at once. The remaining cross-tests
+have finite slack. The path charges do not increase. Thus arbitrarily small shortening followed by
+attachment suffices. See \texttt{Oct.Fill.shared\_gain} and
+\texttt{Oct.Fill.hub\_cut}.
+
+In particular a failure of approximation requires at least two distinct
+old endpoints across every leaf cut. This test can be applied to two
+networks with independently chosen leaves. If each passes the test
+or already has \(k\) blocks, the defining inequality for \(K_k^{=}\)
+holds for the pair as soon as both have at most \(k\) blocks.
+The Lean statements are \texttt{Oct.Fill.obstruction\_graph} and
+\texttt{Oct.Fill.fixed\_to\_amenable}.
+
+\paragraph{Counting obstructions.}
+If there are \(L\) leaf blocks and fewer than \(L\) nonlocal contacts,
+one such block necessarily works. Indeed failure would require two
+different old endpoints across every leaf cut. Charge the two edges
+to their respective incidences with that leaf. Each mark away from
+its leaf joint belongs to that leaf alone, so each undirected edge
+can receive at most two charges. In Lean
+\texttt{Oct.Fill.leaf\_majority} compares \(2L\) with the number of
+ordered contacts, counting the two orientations of every edge.
+Any specified subfamily of distinct leaves may be used.
+
+\paragraph{Moving several blocks.}
+There is also a finite test allowing independent changes of all block
+scales. Give each mark \(x\) a velocity \(V_x\) and each block \(a\)
+a scale rate \(\sigma_a\). In the old frame \(T_a\), require
+\[
+ V_{a(p_i)}=V_{a(p_0)}+\sigma_a T_a p_i \qquad(0\le i\le5).
+\]
+Use a free \(p_5\) of one block as the prospective attachment site.
+Here free means that the mark belongs to this block alone.
+For each nonlocal contact \(xy\), choose a norming form \(f_{xy}\)
+of \(x-y\) and a bottleneck route between the marks. For every block
+\(b\) on this route of scale \(N(x-y)\) impose the inequality
+\[
+ f_{xy}(V_x-V_y)-\sigma_b\ \ge\ 0,
+\]
+strict for contacts involving the prospective attachment site.
+These are homogeneous linear tests after the finite choices.
+An extreme norming form may be used. At a tie it suffices to find one
+successful choice.
+
+Indeed, translate each base mark by \(eV_{a(p_0)}\) and replace each
+scale \(l_a\) by \(l_a+e\sigma_a\). For small \(e>0\) the marks are
+still distinct, shared incidences agree and the scales are positive.
+Any chosen support gives a lower bound on the new distance, with
+exactly the displayed linear change. Cheaper blocks on the old route
+have strict slack, as do all previously loose pairs. Pairs internal
+to a block use that block directly. Thus all route tests hold for
+small positive \(e\) and the designated corner is an outlet. The
+finite drawing converges on each rod. This proves approximability at
+every larger budget, as in \texttt{Oct.Fill.Motion.simultaneous}.
+
+For fixed choices, a necessary condition for failure is a nonnegative
+combination of these rows, of total weight one, vanishing on \emph{all}
+compatible velocities. To see this, separate their linear image from
+the open positive orthant. A separating form annihilates the image by
+rescaling in both directions. Its coefficients have a common weak
+sign by testing large positive changes in a single coordinate, and
+its value on the all-ones vector is nonzero. Normalizing gives the
+claimed weights. The alternative is a velocity making even the weak
+rows strict. See \texttt{Oct.Fill.Motion.pressure\_or\_open}.
+
+In fact, a failed approximation forces a specific contact at the
+prospective attachment site to remain tight to first order. More
+precisely, for each fixed choice of routes and supports one row at
+this site must vanish on every velocity satisfying all the weak
+inequalities. Otherwise choose for each required row a feasible
+velocity making just that row positive, with the others nonnegative.
+Their sum opens all required rows at once.
+See \texttt{Oct.Fill.Motion.locked\_or\_open}.
+
+\paragraph{Reduction of the recovery estimate.}
+Call a layout exceptional if it has at least three blocks, has no
+outlet, passes neither the common-vertex nor any leaf-cut release
+test, meets the counting obstruction for every family of leaves,
+and has a free acute end at which both linear obstructions above hold
+for every choice of supports and bottleneck routes. The choices exist
+by the finite norm formula and the incidence paths. A nonapproximable
+layout can be represented in this form. Choose an end block, taking
+its free acute mark to \(p_5\) by central symmetry if necessary.
+Reordering and this change of frame preserve all marks and rods.
+
+Consequently a proposed nonnegative coefficient works for \(K_k\)
+if and only if it works for \(K_k^{=}\) and for pairs of layouts of at
+most \(k\) blocks in which at least one has fewer than \(k\) blocks
+and is exceptional. Indeed any violating pair with an exact-budget
+bound has a shorter member that fails approximation, by the limit
+argument. Use its exceptional representation in that pair. The Lean
+statements are \texttt{Oct.Fill.Motion.needed\_rows} and
+\texttt{Oct.Fill.Motion.final\_test}.
+Equivalently, the absence of exceptional layouts below \(k\) suffices
+for \(K_k=K_k^{=}\), by \texttt{Oct.Fill.Motion.freeze\_gap}.
+
+\paragraph{Scale coordinates.}
+There is one independent real rate per block. At a joint translate the
+second velocity field by the discrepancy of the two fields there and
+continue recursively. The unique shared mark makes all rates admissible.
+Two velocity fields with identical rates differ by one translation
+on every block and hence everywhere on the incidence tree. For each
+\(a\), let \(V^a\) be a motion with just rate \(a\) equal to one
+and the others zero. Each pressure row thus has the explicit form
+\[
+  D_{xyb,a}=f_{xy}(V_x^a-V_y^a)-{\bf1}_{a=b},\qquad
+  \sum_a l_a D_{xyb,a}=0 ,
+\]
+the last identity following by common dilation. Hence the test needs
+only one scale column per block, and one may fix one scale outright.
+The Lean statements are \texttt{Oct.Fill.Motion.expand\_delta},
+\texttt{matrix\_open}, \texttt{row\_zero} and \texttt{pressure\_iff}.
+
+\paragraph{A pressure at the required end.}
+There is a sharper test than strict positivity in every row. For the
+chosen supports and routes exactly one of the following holds.
+Either the displayed matrix has a nonnegative response with all rows
+at the designated end positive, or a nonnegative normalized balance
+\(w^{\mathsf T}D=0\) gives positive weight to a row at that very end.
+Indeed a balance of this type rules out the proposed response by
+taking its scalar product with \(w\). For the converse, call a row
+locked if it vanishes on every feasible weak response. Add a witness
+for each unlocked row to obtain a weak response positive on all
+unlocked rows. Project the column space onto the locked coordinates.
+This projection has no nonzero nonnegative vector, since adding a
+small positive multiple of a lift to the preceding response would
+open a locked row. Separate the projected subspace from the compact
+probability simplex. The separating form can be taken positive on
+every locked coordinate and zero on the projected subspace. Extend
+its coefficients by zero on the other coordinates and normalize.
+Failure of the opening test forces a locked row at the specified end.
+See \texttt{Oct.Fill.Motion.full\_pressure} and
+\texttt{Oct.Fill.Motion.affine\_theorem}.
+
+For large lists, a sign check can eliminate many rows. Assign integer
+priorities starting at zero to the required rows. For each required
+row and each positive-priority row find a column, with either sign,
+that increases it and can decrease only rows of strictly higher
+priority. A balance touching a required row is then impossible.
+Indeed take a positive-weight row of maximal priority among these
+rows. Its chosen signed column gives a strictly positive weighted
+sum. This proves the opening criterion
+\texttt{Oct.Fill.Motion.staged}. Equivalently one can process the
+required rows first and then the rows harmed by the chosen moves.
+Thus the recovery reduction above remains valid with the stronger
+requirement of positive pressure on an end row for every choice of
+supports, paths and unit-rate bases. This is
+\texttt{Oct.Fill.Motion.matrix\_reduction}.

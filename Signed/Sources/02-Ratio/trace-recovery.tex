@@ -1,0 +1,33 @@
+For completeness we give an intrinsic way to recover the
+decomposition. Consider any join of two subassemblies at
+a mark \(v\). Their compact images meet only at \(v\),
+by minimality. Induction over joins shows that the marks
+of the whole set on the image of any one block are exactly
+its six sites.
+
+Suppose a block from a second decomposition lies in the
+same optimal image. It lies wholly on one side of this join.
+Otherwise its intersections with the two sides are compact,
+meet at \(v\) and are connected. Indeed any separation of
+one intersection extends to the entire block by putting
+the other intersection on the side containing \(v\).
+In particular \(v\) is one of its six sites.
+If one intersection contains only this site among the six,
+the other already spans them all, which is impossible since
+each branch of the block tree is needed. Otherwise let
+\(P_1,P_2\) be the two sets of sites in the intersections.
+The Hausdorff lengths of the pieces add, so
+\[
+\begin{aligned}
+ \alpha M(P_1\cup P_2)
+  &\ge S(P_1)+S(P_2)\\
+  &\ge\alpha\bigl(M(P_1)+M(P_2)\bigr)
+  \ge\alpha M(P_1\cup P_2).
+\end{aligned}
+\]
+Both smaller sets would attain equality and hence have at
+least six sites each. This would require at least eleven
+distinct sites. Following the block through successive joins
+therefore places it inside a single block of the first
+decomposition. Their sets of six sites coincide, giving
+the same family of blocks in either description.

@@ -1,0 +1,99 @@
+\subsection{Globally affine selectors}
+
+\begin{theorem}\label{rp:affine-reduction}
+Among all labelled MSTs, the least width of an affine selector
+on \(\mathcal Q\) is thirteen.
+\end{theorem}
+
+\begin{proof}
+The construction in Theorem~\ref{rp:polynomial} gives thirteen.
+Every nonzero affine mass is strictly positive in the interior,
+so the width equals the list size. By Theorem~\ref{rp:corners}
+it remains to exclude a list of twelve, each with a mass
+that is not identically zero.
+
+\paragraph{The four sides.}
+Write \(v\) for a tree column and \(b=b(x,y)\) for the target
+column of Theorem~\ref{rp:corners}, with rows \(0,\ldots,20\)
+starting with the total. As before, a tree with positive
+slack on a side has mass zero along that side. This mass
+is a positive multiple of the side's slack, so a single
+tree cannot have positive slack on two sides.
+Group the trees by the following four tests and denote
+their counts by \(n_X,n_Y,n_A,n_T\).
+\[
+\begin{array}{c|l|c|c}
+ \text{type}&\text{test on the tree}&\text{side}&\text{slack at }(x,y)\\ \hline
+ X&47\text{ present}&OY&x\\
+ Y&06\text{ present}&OH&y\\
+ A&01\text{ absent in block one}&CY&\alpha-b_1\\
+ T&\text{fewer than two edges of }345\text{ in block one}
+    &HC&2\alpha-b_7-b_8-b_9
+\end{array}
+\]
+The other \(n_G\) trees have type \(G\).
+We use \(x_J,y_J\) for the coordinates of a point \(J\).
+
+Every external tree has exactly one block with four contacts,
+the other having five. The first block's total deficit is
+\(x/2+(1-u)y\) by \eqref{rp:mass-split}, and the second's
+is \(x/2+uy\). Comparing coefficients, the \(X\) trees with
+four contacts in each specified block have total mass \(x/2\).
+The corresponding totals for \(Y\) trees are \((1-u)y,uy\).
+Consequently \(n_X,n_Y\ge2\), and \(n_A,n_T\ge1\) since
+the respective slacks are positive in the interior.
+All \(X,A\) masses vanish at the vertex \(Y\).
+Its eight-tree minimum gives \(3\le n_X+n_A\le4\).
+
+\paragraph{Four vanishing trees at \(Y\).}
+Suppose \(n_X+n_A=4\). The other eight trees form a minimizing
+support \(S\) there. Exactly \(1{,}318\) of the supports from
+Theorem~\ref{rp:corners} meet the side restrictions.
+Write \(W\subset S\) for the compatible trees, of types \(G,T\).
+
+First let \(n_X=n_A=2\). The two \(X\) masses are \(x/2\).
+Define
+\[
+       D=\frac{2}{x_C}\bigl(b(C)-(y_C/y_Y)b(Y)\bigr).
+\]
+The \(Y\) contributions cancel and the \(A\) contributions
+vanish at both vertices. Hence \(D\) is the sum of two binary
+columns plus a real linear combination of the columns in \(W\).
+If two sums of rows agree on \(W\), their values on \(D\)
+must differ by an integer. In \(1{,}296\) cases a pair of
+individual rows agrees on \(W\) but has different coefficients
+of \(r\) in \(D\). In the other 22 cases the same holds for
+two sums of two rows. This check uses only rows \(0,\ldots,18\),
+allowing repetitions in a sum.
+
+Next let \(n_X=3,\ n_A=1\). At \(O\) only \(W\) and the single
+\(A\) tree can occur. The origin test in Theorem~\ref{rp:corners}
+thus leaves 24 supports \(S\). In all of them the \(A\) column
+\(a\) has block strings \(23579,13579\), and every tree in \(S\)
+has equal indicators in rows 7 and 16. One block deficit is
+assigned to a single \(X\) tree, so the three \(X\) masses in
+units of \(x/2\) are \(1,\lambda,1-\lambda\), where
+\(0<\lambda\le1/2\). At \(C\) the \(A\) mass is zero, while
+\(b_7-b_{16}=rx_C/2\). Thus
+\[
+ r=e_1+\lambda e_2+(1-\lambda)e_3,\qquad
+                  e_i\in\{-1,0,1\}.
+\]
+This forces \(e_1=1\), then \(\lambda=q\) or \(1-u\).
+
+At \(H\) the \(Y,T\) masses vanish. After subtracting
+\((\alpha-b_1(H))a\) from \(b(H)\) and dividing by \(x_H/2\),
+the result must be a nonnegative combination of the \(G\)
+columns plus a vector of subset sums of \(1,\lambda,1-\lambda\).
+There are five \(G\) columns in each surviving \(S\), independent
+by minimality at \(Y\). Choose five pivot rows starting with
+row zero. The subset sum on that row is two. Try the seven
+possible sums on each of the other four rows, solve for the
+five coefficients and test nonnegativity and all remaining
+subset sums. None of the \(24\cdot2\cdot7^4=115{,}248\)
+assignments passes. The row comparisons and these pivot tests
+are reproduced by \texttt{affine\_reduction.py}, called on the
+regenerated corner list by \texttt{verify\_corners.py}.
+
+\input{affine-origin}
+\end{proof}

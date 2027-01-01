@@ -1,0 +1,101 @@
+\section{The principal topology}\label{ss:basis}
+\subsection{Coordinates adapted to the tree}
+Cycles and unnecessary leaves may be deleted. Suppress free degree-two vertices, give internal terminals a zero leaf edge and resolve higher degrees into degree three by zero edges. This never increases cost. For six labels there are four free vertices and nine edges in each binary resolution. A cost bound confines all vertices to a compact set once one terminal is fixed. Thus every fixed topology has a minimum and \(S=\min_T\cost_T\).
+
+Each edge determines a split of the leaves. Represent it by its smaller side \(U\), choosing the side containing \(A\) in case of a tie. A topology is specified by its three internal splits in addition to the six singleton splits. For instance \(\X=\topo{AB.ABC.EF}\). Work with the ten coordinates
+\[
+             b(X)=(X_A-X_F,\ldots,X_E-X_F),
+\]
+listing horizontal then vertical coordinate in each pair. We also write \(X_i=(x_i,y_i)\) after this translation when using scalar formulas. Let \(v_0,\ldots,v_7\) be the integer directions
+\[
+ (1,0),\ (1,1),\ (0,1),\ (-1,1),\ (-1,0),\ (-1,-1),\ (0,-1),\ (1,-1).
+\]
+For a split \(U\) its column at direction \(v_j\) is the vector
+\begin{equation}\label{se:column}
+                   C_{U,j}=\big(({\bf1}_{i\in U}-{\bf1}_{F\in U})v_j\big)_{i=A}^E .
+\end{equation}
+Order the edges from index 0 through 8 by \(A,B,C,D,E,F\), then the three internal splits as displayed. Use the single column index \(8i+j\) for edge \(i\), direction \(j\). Denote the resulting \(10\) by \(72\) matrix by \(C_T\). The cost \(c_l\) of column \(l\) is 1 for even \(l\) and \(r\) for odd \(l\).
+
+\begin{lemma}[Split coordinates]\label{sl:split}
+One has
+\[
+             \cost_T(X)=\min\{c\cdot z:C_T z=b(X),\ z\ge0\}.
+\]
+A vector of leaf forces \(Y=(Y_i)_{i=A}^F\), with \(\sum_iY_i=0\), gives a lower bound \(\sum_iY_i\cdot X_i\) on this minimum if \(N^*(\sum_{i\in U}Y_i)\le1\) on all nine splits. At equality only columns attaining their dual bounds may have positive coefficients.
+\end{lemma}
+\begin{proof}
+Orient each edge toward the side \(U\). Its displacement contributes to the difference \(X_i-X_F\) with exactly the sign in \eqref{se:column}. Conversely any column solution gives edge displacements, which integrate uniquely from \(F\) on the tree. The norm is the minimum ray cost for each displacement. For the force assertion, drop \(Y_F\) in relative coordinates and pair \(Y\) with the column equations. Each column contributes at most its cost. This proves all claims directly. The same argument works for any number of labels, designating one reference leaf in place of \(F\).
+\end{proof}
+
+\subsection{A kink in the optimum value}
+For the principal topology put \(C=C_{\X}\), and let \(R\) have the following nine columns of \(C\) in order.
+\[
+                    I=(3,14,18,30,34,47,52,59,64).
+\]
+The corresponding amplitudes at \(P\) are \((u,1,1/2,1/2,1,u,h,u,h)\). Use the following covectors on all six leaves, or drop their final pair in relative coordinates.
+\begin{align}
+ g&=\big((-u,u),(-w,-1),(w,1),(-w,-1),(w,1),(u,-u)\big),\notag\\
+ K&=\big((1,1),(-1,0),(1,0),(-1,0),(1,0),(-1,-1)\big),\label{se:gk}\\
+ g_\pm&=g\pm mK,\qquad m=3u-2>0.\notag
+\end{align}
+Here \(K\cdot P=0,\ g\cdot P=7+r\). In particular \(K\) annihilates the columns of \(R\).
+
+\begin{lemma}[Principal value]\label{sl:basis}
+For \(\varepsilon\le1/2\),
+\begin{equation}\label{se:basis}
+              \cost_{\X}(X)=g\cdot X+m|K\cdot X|.
+\end{equation}
+For \(\varepsilon<r/8\) the set of minimizing junction placements is a point if \(K\cdot X=0\), a tetrahedron if \(K\cdot X>0\), and a segment if \(K\cdot X<0\).
+\end{lemma}
+\begin{proof}
+For either sign the nine force tests of \cref{sl:split} hold. The tight columns are \(I\) and the following extras, each with \(K\cdot C_j\) equal to the indicated sign.
+\[
+\begin{array}{ccl}
+ \toprule
+ \text{Sign}&\text{Extra indices}&\text{Edge and direction}\\\midrule
+ +&13,17,29,33&B\text{ SW},\ C\text{ NE},\ D\text{ SW},\ E\text{ NE}\\
+ -&53,65& AB\text{ SW},\ EF\text{ NE}\\\bottomrule
+\end{array}
+\]
+These entries follow by pairing the two components of each split force with \(v_0,\ldots,v_7\). They prove the lower bound in \eqref{se:basis}. To prove attainability write \(k=K\cdot X\). For each displayed index \(j\), the matrix \([R,C_j]\) is invertible. Its solution has last coordinate \(k\) on the first line and \(-k\) on the second. Denote the other nine coordinates by \(z_j(X)\).
+
+\step{The section \(k=0\)}
+Here is an explicit inverse for the needed rows. In coordinates relative to \(F\), put \(d=x_C-x_D+x_E\). Then
+\[
+ z_{13}=\left(\begin{array}{c}
+ y_A+d\\-x_A-y_A+x_B-y_B-2d\\y_C+d\\-y_D-x_E\\
+ x_E+y_E\\-x_E\\-x_A-y_A+x_D-x_E\\x_D-x_C\\x_E-x_D
+ \end{array}\right).
+\]
+Together with the row \(k\) this gives a left inverse by multiplication.
+In particular the coefficient of \(x_B\) in row 2 is \(+1\).
+The product of this row with \(C_{13}\) is \(-1+1=0\). Thus \(R\) has rank nine, and \(K\cdot C_j=\pm1\) proves the other invertibility claims. Every relative row \(\ell\) has an implied force at \(F\) making its sum zero. Write \(\|\ell\|_*=\max_i N^*(\ell_i)\). Add to the nine rows of \(z_{13}\) the corresponding multiples of \(K\) in
+\[
+                        (0,u,-u,w,0,0,0,0,0).
+\]
+Each resulting row satisfies \(\|\ell\|_*\le2\ell(P)\) by substitution. The rows are unchanged on the section and consequently are nonnegative there for \(\varepsilon\le1/2\).
+
+\step{The two halves}
+The radius \(1/2\) ball is the convex hull of the 48 moves of one terminal by \(v_j/(2N(v_j))\). Cutting it at \(k=0\) adds vertices only on the section just checked. To verify each old vertex, for \(k>0\) use column 13 except when \(F\) moves southwest, when we use 33. For \(k<0\) use column 53 except when \(C\) moves southwest or \(F\) northeast, when we use 65. The nonnegativity checks at these vertices follow by adding the following multiples of \(k\) to \(z_{13}\).
+\[
+\begin{array}{c|rrrrrrrrr}
+ j&1&2&3&4&5&6&7&8&9\\\hline
+33&-1&2&-1&1&-2&1&1&0&-1\\
+53&-1&2&0&0&0&0&2&0&0\\
+65&-1&2&-1&1&0&0&1&0&1
+\end{array}
+\]
+For example, the move of \(F\) southwest adds \(u/2\) to every relative coordinate. Then \(k=u\), and row 4 of \(z_{13}\) is \(1/2-u<0\). Row 4 of \(z_{33}\) recovers \(1/2\). Convex combinations within each half preserve attainability by tight columns.
+
+\step{Placement dimensions}
+For \(j=13,17,29,33,53,65\) the minima of \(\ell(P)/\|\ell\|_*\) over the nine rows of \(z_j\) are respectively
+\[
+                     r/4,\quad r/8,\quad r/8,\quad r/4,\quad r/4,\quad r/4.
+\]
+These numbers can be checked by inverting the six indicated matrices. For clarity, \(z_{17}-z_{13}\) and \(z_{29}-z_{13}\) are \(k\) times
+\[
+      (-1,2,-2,0,0,0,0,1,0),\qquad
+      (-1,2,-1,-1,0,0,1,1,-1).
+\]
+Thus for \(\varepsilon<r/8\) one may distribute \(|k|\) arbitrarily among the extra columns of the appropriate sign, with all nine principal coefficients positive. Conversely the extra coefficients must sum to \(|k|\), and the remaining coefficients are uniquely determined. At \(k=0\) use \(g\) itself, which exposes only \(I\). For nonzero \(k\), a tight pair of directions on any one edge consists of independent neighboring rays. Consequently different distributions give different edge displacements and placements. The claimed simplex dimensions follow.
+\end{proof}

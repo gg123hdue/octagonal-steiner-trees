@@ -1,0 +1,246 @@
+\subsection{The full pressure region and fixed lists}
+Retain \(O,H,V\) from Theorem~\ref{rp:dimension} and put
+\[
+ C=\left(\frac{15r-17}{70},\frac{34+5r}{140}\right),\qquad
+ Y=\left(0,\frac{5+4r}{35}\right),\qquad P=(q/5,1/5).
+\]
+Here capital letters denote points in the pressure plane. Let
+\(\mathcal Q\) and \(\mathcal R\) be the closed quadrilaterals
+\(OHCY\) and \(OHPV\), respectively. We distinguish a support
+chosen for a given pressure pair from a fixed list of trees that
+must serve every pair.
+
+\begin{theorem}\label{rp:corners}
+The attainable region is \(\mathcal Q=\mathcal P_{11}\).
+The minimum support equals eight at \(C\) and \(Y\), with
+101 and \(1{,}482\) minimizing labelled laws, respectively.
+In a relative neighbourhood of each of these vertices, almost
+every pair requires eleven trees. Almost every pair in \(\mathcal R\)
+requires exactly ten. The areas are
+\[
+ |\mathcal Q|=(113r-120)/1400,\qquad |\mathcal R|=(8r-9)/100.
+\]
+The smallest fixed list serving every point of \(\mathcal Q\)
+has twelve trees.
+\end{theorem}
+
+See Figure~\ref{rp:dimensions} for the two regions.
+\input{pressure-region}
+
+\begin{proof}
+For each MST \(T\) let \(v_T\) consist of a leading one followed
+by its twenty edge indicators, in contact-table order with
+\(47,06\) last. The required sum of columns weighted by the
+atom masses is
+\[
+ b(x,y)=b_*+x b_x+y b_y .
+\]
+The first entry is \(\alpha\) and the rest are the contact and
+external pressures. As before no further arm inequalities are needed.
+The necessary cuts \eqref{rp:xy} intersect in \(\mathcal Q\).
+
+\paragraph{Two lists of twelve trees.}
+In the following tables the first two columns give block edges,
+the third the external edge as in Theorem~\ref{rp:dimension}. The last four columns give masses
+after multiplication by the factors in the headings. For the
+full quadrilateral take
+\[
+\begin{array}{ccc|rrrr}
+ 1&2&\text{external}&20m_O&10m_H&140m_C&140m_Y\\\hline
+ 12568&12468&-&3-r&0&0&19-10r\\
+ 13478&23478&-&2r-1&12r-16&58-31r&15r-11\\
+ 13678&23678&-&2+r&7r-8&60r-82&4-r\\
+ 13579&13579&-&0&44-31r&16+11r&24+8r\\
+ 23579&13579&-&4+2r&19r-24&0&0\\
+ 12489&12589&-&3-r&8-5r&30-17r&19-10r\\
+ 14589&24589&-&3-r&13-9r&76-44r&23-4r\\
+ 2478&23468&47&0&13-9r&0&0\\
+ 12579&3569&47&0&4r-5&30-17r&0\\
+ 1489&24589&47&0&13r-18&47r-64&0\\
+ 12478&3478&06&0&0&49r-42&16+10r\\
+ 1678&13678&06&0&0&76-44r&4+6r\\
+\end{array}
+\]
+All entries are nonnegative and the indicated sums of \(v_T\)
+give \(b\) at the four vertices. The columns satisfy the relation
+with coefficients
+\[
+        (0,2,-1,-2,1,0,0,-1,1,0,-1,1)
+\]
+in table order. Interpolating the four laws gives a law at every
+point. If all twelve masses are positive, move along this relation
+until the first one vanishes. This proves the bound of eleven.
+
+For the inner quadrilateral use
+\[
+\begin{array}{ccc|rrrr}
+ 1&2&\text{external}&20m_O&10m_H&10m_P&40m_V\\\hline
+ 12478&23478&-&0&4r-5&2-r&2+2r\\
+ 23478&23478&-&2+r&2-r&0&0\\
+ 12678&23678&-&0&0&r&2+2r\\
+ 23678&23678&-&2+r&7r-8&0&0\\
+ 14579&13569&-&3-r&13-9r&2-r&6-3r\\
+ 13579&13579&-&4r-2&7-3r&1+r&8r-4\\
+ 13569&14579&-&3-r&0&0&6-3r\\
+ 12589&12589&-&6-2r&8-5r&2-r&12-6r\\
+ 13479&3569&47&0&4r-5&0&0\\
+ 2489&24589&47&0&4r-5&2r-2&0\\
+ 13478&3478&06&0&0&2r-1&4+2r\\
+ 4589&14589&06&0&0&3-2r&2r\\
+\end{array}
+\]
+The same summation check applies, now with two independent relations
+\[
+ (1,-1,-1,1,0,0,0,0,0,0,0,0),\qquad
+ (1,0,0,0,-1,0,0,0,1,-1,-1,1).
+\]
+After deleting one tree, a nonzero combination of the relations
+still vanishes at its coordinate. Thus ten trees suffice on
+\(\mathcal R\). Theorem~\ref{rp:dimension} gives sharpness
+almost everywhere. The two area formulas follow by determinants.
+These constructions can be checked directly with
+\texttt{verify\_corners.py} using the option \texttt{--tables-only}.
+
+\paragraph{The two upper vertices.}
+Neither \(C\) nor \(Y\) occurs in the seven-tree catalogue.
+To find all laws of size eight, fix the prescribed \(x,y,h\)
+and repeat the four-class construction of Theorem~\ref{rp:global-five}.
+There are four free masses. Assigning the users of \(79\)
+and imposing its mass leaves three parameters in each consistent
+case. There are 666 such cases at each vertex before testing positivity.
+Assign the subsets for \(47,06\), using the empty set for \(47\)
+at \(Y\). The subset for \(06\) cannot contain the whole \(J,P\)
+class since \(U-D>y\) at both vertices, in the notation of that
+construction.
+
+If there are still free parameters, impose \eqref{rp:mass-split}
+by trying all submasks. An identity suffices in this step.
+Next take a contact with no identity representation and impose
+each possible subset equation. At each dimension drop repeat
+the test. If every contact has an identity representation, try
+\emph{all} nonidentical equations on the remaining contacts.
+Indeed, if every actual membership were an identity, the same
+trees would realize the target on an open set of mass parameters.
+Moving to the boundary of positive masses would then give at
+most seven trees. The parameters are free atom masses and their sum is bounded
+by the fixed total.
+
+All eliminations use integer coefficients on the free variables
+and constants in \(\mathbb Q(r)\). Empty slices may be discarded
+by the one- and two-variable positivity tests already described.
+At points, check all contact subset sums and retain the distinct
+multisets of masses. For each multiset branch on edge memberships
+as in Theorem~\ref{rp:law-count}. Every tree must contain \(01\).
+At \(C\) it must use two edges of the first triangle \(345\),
+and at \(Y\) it cannot use \(47\). One can propagate the
+intersection and union of all remaining trees on each atom
+before branching. The results from \texttt{pressure\_corners.cpp}
+are
+\[
+\begin{array}{c|rrrr}
+ &\text{eligible trees}&\text{candidate multisets}&
+ \text{realized multisets}&\text{laws}\\\hline
+ C&4{,}905&4{,}897&31&101\\
+ Y&3{,}741&105{,}124&107&1{,}482
+\end{array}
+\]
+The two tables of twelve trees above need only supply upper
+bounds. Their columns need not minimize at the vertices.
+
+\paragraph{Integer sizes in the corner calculation.}
+Here is also an elementary size bound for the corner elimination.
+Use masses scaled by 140. Before elimination, a free mass contributes
+at most twice with each sign to the eight masses, and each residual
+constant has both integer components bounded by 51. Thus the original
+subset and deficit rows have slopes at most four in modulus and
+constant components below \(2^{10}\), including the target.
+After \(j\) eliminations the numerators are signed minors of order
+\(j+1\), by Cramer's rule with a positive common denominator.
+Their slope entries are bounded by \((j+1)!4^{j+1}\), and constant
+components by \((j+1)!4^j2^{10}\). For \(j\le3\) a cross product
+difference before exact division is below \(2^{35}\) in modulus.
+The two-variable positivity test at \(j=2\) uses slopes below \(2^9\)
+and constants below \(2^{17}\). One elimination gives bounds
+\(2^{19},2^{27}\), and the last comparison is below \(2^{47}\).
+Thus all these integer entries fit in signed 64 bits, with sign
+comparisons by squaring in signed 128 bits.
+
+\paragraph{The obstruction to ten trees.}
+Let \(I\) be any fixed list whose attainable pressure pairs have
+nonempty interior. The real span of its columns then contains
+\(b_*,b_x,b_y\). As the columns are rational, the span also
+contains the rational and \(r\) parts of each of these vectors.
+Indeed every rational annihilator kills both parts separately.
+
+Suppose the image contains \(C\) or \(Y\). At this vertex
+two independent cuts are tight. The slack of each cut is a
+nonnegative linear combination of the masses. The two slack
+vectors are independent because the image has interior.
+At least two trees of \(I\) therefore have zero mass at the
+vertex. If \(|I|\le10\), the remaining eight form one of the
+supports \(S\) just counted.
+
+Form a matrix from \(v_T\) for \(T\in S\) and the six rational
+parts above, scaling \(b_*\) by 20 and \(b_x,b_y\) by four before
+splitting. Reduce modulo \(1009\). At \(Y\) all these matrices
+have rank eleven, already a contradiction. At \(C\) all have
+rank ten, giving 29 distinct spaces. Each would have to span
+all columns of \(I\) modulo \(1009\), since a rational rank
+bound of ten also holds after reduction. Enumerate the binary
+columns of the modular space by choosing ten independent
+coordinates starting with the leading one and trying the
+\(2^9\) choices on the rest. Keep only tree columns.
+In every case their \emph{rational} rank is nine, contradicting
+the required rank ten. All rank comparisons therefore use
+reduction in the lower-bound direction only.
+
+There are finitely many lists of ten or fewer trees. Their
+images are compact. All two-dimensional images avoid a
+neighbourhood of each upper vertex, and the remaining images
+are contained in finitely many lines. This proves the local
+almost-everywhere assertion.
+
+\paragraph{Why no single list of eleven suffices.}
+Suppose one did. Its columns would be independent, since otherwise
+every law could be reduced to at most ten trees. Thus its masses
+are affine functions of \((x,y)\), nonnegative on \(\mathcal Q\).
+No mass vanishes identically. A tree having positive slack in
+one of the four defining inequalities has zero mass along the
+whole corresponding side. Consequently no tree has positive
+slack in two of them.
+
+In particular no tree uses both external edges. Trees taking
+\(47\) have masses proportional to \(x\). Along \(OH\)
+their total mass is \(x\) and the first block has deficit
+\(x/2\). There must be at least two such trees, one contributing
+to each block. At least one other tree must omit \(01\).
+All three vanish at \(Y\). Since eight are required there,
+these are exactly the three vanishing trees. The two taking
+\(47\) have mass \(x/2\) each throughout the region. The one
+omitting \(01\) has mass \(\alpha-b_{01}(x,y)\).
+
+There is a short final obstruction using the two local edges \(34\).
+Of the \(1{,}482\) supports \(S\) at \(Y\), exactly \(1{,}318\)
+have no tree with slack on two sides. Write \(W\) for the compatible
+trees of \(S\). Its size is four, five or six, in respectively
+133, 500 or 685 cases. At \(O\) the only possible trees are those
+in \(W\) and the one omitting \(01\). Thus we need
+\[
+ b(O)-(\alpha-1/2)v\ \in\
+ \operatorname{cone}\{v_T:T\in W\}.
+\]
+Allow \emph{any} binary column \(v\) with leading entry one.
+Choose \(|W|\) independent coordinates on the columns of \(W\),
+starting with that entry. Such a choice exists by minimality at
+\(Y\). Try the at most \(2^{|W|-1}\) assignments to \(v\) there.
+They determine the masses on \(W\) and hence the remaining entries
+of \(v\). Test nonnegativity and binarity.
+
+Only 24 supports \(S\) pass this relaxed test. In each, every
+tree of \(S\) has equal indicators on the two local edges \(34\),
+as checked by \texttt{verify\_corners.py}. At \(C\) the tree
+omitting \(01\) has mass zero. Consequently the pressure difference
+on those edges must be an integer multiple of \(x/2\), from the
+two trees using \(47\). Yet the contact table gives \(rx/2\),
+with \(x>0\). This contradiction proves the fixed-list assertion.
+\end{proof}

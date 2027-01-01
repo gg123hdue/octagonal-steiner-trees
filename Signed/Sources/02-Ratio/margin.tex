@@ -1,0 +1,77 @@
+\subsection{A uniform gap below six marks}\label{ord:small-gap}
+
+The first attaining cardinality can be determined without a
+classification of equality sets. We give the argument since it
+also proves a uniform statement for disks with an arbitrary number
+of auxiliary labels.
+
+\begin{theorem}\label{ord:uniform}
+For an integer \(k\ge 2\), there is a constant \(b>\alpha\) such that
+\[
+                S_X(A)\ge b\,M_N(X,A),\qquad |A|\le k
+\]
+on all valid marked disks if and only if \(k\le5\).
+The same equivalence holds in the plane.
+\end{theorem}
+\begin{proof}
+The example \(P_6\) and the transfer following
+Lemma~\ref{ord:lift} exclude \(k\ge6\) in both settings.
+Let \(m\) be the first cardinality bound at which the indicated
+uniform improvement on disks fails. Then \(3\le m\le6\).
+Fix a coefficient \(b>\alpha\) valid up to \(m-1\) marks.
+
+Take \(R_j=1-1/(j+1)\), with \(j\ge1\) indexing the smoothing.
+For every \(j\) a disk with at most \(m\) marks satisfies
+\[
+           R_j S_X(A)<\alpha M_N(X,A)\le\alpha M_{G_j}(X,A),
+\]
+since otherwise \(\alpha/R_j\) would be a uniform improvement.
+For all sufficiently large \(j\),
+\[
+ \alpha\kappa_j\le R_j\min\{b,17/20\},\qquad
+ \alpha<17/20<(4-r)/3 .
+\]
+We can therefore repeat the extremum argument of
+Section~\ref{eq:reduce} with \(R_j\) in place of \(R\).
+To check this explicitly, on every smaller marking \(C\)
+we have
+\[
+       \alpha M_{G_j}(X,C)\le \alpha\kappa_j M_N(X,C)
+                 \le R_j S_X(C).
+\]
+The comparison coefficient \(\alpha/R_j\) times \(\kappa_j\)
+is less than one, as needed for the segment case of the metric
+reduction. Minimize the number of labels, then maximize the
+smoothed comparison at network cost one with the same secondary
+objective. The winning value is strictly above \(R_j\), so the
+preceding bound is strict relative to the winner whenever
+\(C\) contains two or more marks. The two splitting arguments
+still exclude a mark or a free label inside the minimizing tree.
+At this winner,
+\[
+              S_X(A)<(17/20)M_N(X,A).
+\]
+Lemma~\ref{eq:cross} therefore excludes a bare cross during selection.
+The motion and rank arguments give a pure tree and an equilateral
+triangulation with all \(m\) labels marked.
+
+After rescaling each common comparison length to one the costs
+are below \(\alpha(m-1)/R_j\). Pass to the unit limit as before.
+The limiting tree costs at most \(\alpha(m-1)\), so the disk
+inequality gives equality and minimality. A split at any mark
+is impossible. Its two parts would have total cost at least
+\(b(m-1)\) by the smaller-cardinality bound and
+\eqref{ds:split}. Hence the limiting tree remains regular
+by Lemmas~\ref{ord:select} and~\ref{eq:cross}.
+The triangle calculation \(1+u>2\alpha\) rules out \(m=3\).
+For \(m\ge4\) the disk inequality supplies both the proper
+subtree bounds and local minimality of the ratio. The equality
+case of Lemma~\ref{eq:unit} forces \(m=6\). This proves the uniform
+claim on disks. The transfer to the plane preserves the number
+of marks and the coefficient, as required.
+\end{proof}
+
+In particular the smallest number of terminals attaining the
+ratio is six. The argument provides the existence of a better
+coefficient up to five terminals without evaluating that
+coefficient.

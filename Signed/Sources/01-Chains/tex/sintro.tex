@@ -1,0 +1,111 @@
+\noindent{\sffamily\small\bfseries\color{orange}PREPRINT\hspace{.8em}\textcolor{rulecol}{/}\hspace{.8em}DISCRETE GEOMETRY}\par
+\vspace{.7em}
+{\noindent\sffamily\bfseries\color{deep}\fontsize{23}{26}\selectfont
+Octagonal Steiner trees and the\\four-point conjecture\par}
+\bylineBlock
+\vspace{.65em}
+\hruleline
+\smallskip
+\noindent\textbf{Abstract.}
+In the regular octagonal norm the least ratio of Steiner length to
+spanning length on at most four points is \((15+2\sqrt2)/21\).
+Six points give \((7+\sqrt2)/10\). This strict inequality refutes
+Conjecture~4 of Du, Gao, Graham, Liu and Wan and the corresponding
+fixed-orientation conjecture of Lee and Shen. The obstruction persists
+for norms with analytic unit circles of positive curvature.
+Below the three-point value, labelled four-point sets form 192 open
+polyhedral cones. We determine their optimal networks and the full
+range of distances to equality at each ratio. At the six-point example
+we obtain sharp two-sided stability through the first change of optimal
+topology. We also determine the exact length of a family of strips.
+The six-point ratio is sharp when the unit contacts of a unit-separated
+set contain the square of a spanning path. Finite certificates use
+exact arithmetic in \(\mathbb Q(\sqrt2)\).
+
+\section{A six-point obstruction}\label{ss:intro}
+Put \(r=\sqrt2,\ q=r-1,\ u=r/2,\ w=1-u,\ h=1/2+u\). The metric and dual norm are
+\[
+ N(x,y)=\max(|x|,|y|)+q\min(|x|,|y|),\qquad
+ N^*(x,y)=\max\{|x|,|y|,(|x|+|y|)/r\}.
+\]
+The vertices of the unit ball of \(N\) are the eight Euclidean unit vectors at multiples of \(45^\circ\). Each displacement can be realized at cost \(N\) by combining two neighboring directions. On labelled terminals \(X\), let \(S(X)\) be the least network length allowing unrestricted additional vertices and \(M(X)\) the minimum spanning tree length on the terminals. For a fixed labelled binary tree \(T\), let \(\cost_T(X)\) be its minimum length over junction placements, allowing zero edges. The following configuration \(P\) will serve as centre.
+\begin{equation}\label{se:coords}
+\begin{aligned}
+ A&=(-u,u),& B&=(0,-1),& C&=(h,1/2),\\
+ D&=(h+u,-h),& E&=(2h+u,1-u),& F&=(2h+2u,-2u).
+\end{aligned}
+\end{equation}
+\begin{center}\CellFigures\end{center}
+\noindent{\small\color{grey}The nine pairs at distance 2 and the proposed optimal tree \(\X\). Its internal vertices \(O,U,V,W\) are \((0,0),(h,0),(h+u,-u),(2h+u,-u)\), in that order.}\par
+
+
+\subsection{The four-point conjectures and the octolinear value}
+For the norm \(N\), put \(\sigma_N=\inf_{|X|\ge2} S(X)/M(X)\) over finite
+sets of distinct terminals. Let \(\sigma_N^{\le4}\) denote the corresponding
+infimum restricted to at most four points. For the configuration in
+\eqref{se:coords}, the contact graph \(H\) consists of the nine pairs one
+or two places apart in the order \(A,\ldots,F\). These pairs have length 2.
+Every remaining distance is at least \(2+r\). Hence \(M(P)=10\).
+The six leaf arms of the displayed tree cost 5 in total, its two horizontal
+bridges cost \(2h\), and the diagonal costs 1. We obtain
+\begin{equation}\label{eq:headline}
+ \boxed{\quad\sigma_N\le\frac{7+r}{10}=:\alpha
+     <\frac{15+2r}{21}=:\eta=\sigma_N^{\le4}<\frac{2+r}{4}.\quad}
+\end{equation}
+Indeed \(\eta-\alpha=(3-r)/210\). The sole missing step in this comparison,
+the four-terminal identity, is proved directly in \cref{ss:four}. It uses
+the elementary split test of \cref{sl:split}. The proof needs only the
+\emph{feasibility} of the six-point tree.
+
+Du, Gao, Graham, Liu and Wan \cite[\S5, p.~364, Conjecture~4]{Du}
+proposed attainment on at most four points in every normed plane.
+Lee and Shen \cite[abstract]{LeeShen} conjectured that the ratios for
+at most four terminals extend to arbitrary cardinalities in the
+\(\lambda\)-geometry plane. Our norm models \(\lambda=4\) undirected
+orientations. Equation \eqref{eq:headline} disproves both assertions.
+In \cref{ss:smooth} we also give smooth examples for the first.
+
+Cie\'slik \cite[\S4.8, p.~53]{Cieslik} records the last number in
+\eqref{eq:headline} as the octolinear conjecture, attributing it to
+Lee, Shen and Ding \cite{Lee}. The indexed abstract of Shen's dissertation
+\cite{Shen} reports the same value for \(\lambda=4\).
+Schulze \cite[Ch.~2, p.~16]{Schulze} uses the reciprocal convention
+and quotes \(4/(2+r)\), citing Koh and Shen. Already the six-point tree
+gives \(M/S\ge10/(7+r)>4/(2+r)\). The comparison concerns the numerical
+ratio. An algorithm admitting extra vertices could have a separate guarantee.
+We do not assert a matching unrestricted lower bound here.
+
+\subsection{Two different distances}
+Let \(\|Y\|_1=\sum_i N(Y_i)\), the sum being over terminal labels. Use
+\[
+       \varepsilon=\|X-P\|_1,\qquad
+       d_P(X)=\min_{s\in\R,\ t\in\R^2}\sum_i N(X_i-sP_i-t).
+\]
+The latter is the norm on the quotient by translations and the span of \(P\). A minimizer exists by finite dimensionality. When \(\varepsilon<1\) all minimizing scales are positive. Indeed for \(s\le0\) any contact pair gives a residual at least \(2(1-s)-\varepsilon>\varepsilon\). The topology \(\X\) has cherries \(AB,EF\) and middle split \(ABC\mid DEF\).
+
+\begin{theorem}[Sharp topology gap]\label{st:gap}
+Write \(\rho=(4+r)/14\). Whenever \(\varepsilon\le1/2\),
+\begin{equation}\label{se:gap}
+  \min_{T\ne\X}\cost_T(X)-\cost_{\X}(X)
+                     \ \ge\ w-(5-3r)\varepsilon .
+\end{equation}
+At every such radius equality is attained. For \(\varepsilon>0\) it holds precisely when the only moves are
+\[
+           B\mapsto B+(a,-a),\qquad C\mapsto C+(-c,c),
+           \qquad a,c\ge0,\quad r(a+c)=\varepsilon,
+\]
+or their images under the central half-turn with the order of the labels reversed. Thus the nearest tie occurs at \(\rho\). At \(P\) both the optimal topology and its placement are unique.
+\end{theorem}
+
+\begin{theorem}[Sharp local growth]\label{st:shape}
+Whenever \(\varepsilon\le1/2\), one has
+\begin{equation}\label{se:growth}
+ \boxed{\quad\frac{115r-72}{2170}\ d_P(X)
+   \ \le\ S(X)-\alpha M(X)
+   \ \le\ \frac{19-2r}{10}\ d_P(X).\quad}
+\end{equation}
+Both constants are best possible in every neighborhood of \(P\). Hence \(S/M\) has a strict local minimum modulo translations and positive scalings. The nontrivial equality directions are described in \cref{ss:growth}.
+\end{theorem}
+
+\noindent
+At \(P\) the improvement \(1-S/M\) is \(15.857864\ldots\%\). The first theorem controls a change of topology. Even when the topology is unchanged the placement can cease to be unique. The second theorem concerns the shape of the terminals. Theorems \ref{st:gap} and \ref{st:shape} require only finite arithmetic given below. The wider parameter calculation in \cref{ss:family} uses separate machine-readable certificates.

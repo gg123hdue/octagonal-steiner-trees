@@ -1,0 +1,6 @@
+anchored models 48 compatible pairs 120 compatible triples 0
+maximum dual norm 0 + 1/2 * sqrt(2)
+unit directions 6 admissible linear maps 4
+periodic array forced pairs verified
+26 sites 12 candidate blocks 2 admissible decompositions
+chains k=1..8 verified, last site count 131 decompositions 256

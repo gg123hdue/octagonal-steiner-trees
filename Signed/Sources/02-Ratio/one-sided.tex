@@ -1,0 +1,117 @@
+\subsection{A comparison using the spacing on one side}
+\label{rec:one}
+
+For a nontrivial equality network let $\sigma_X$ be the
+least distance between distinct terminals of $P_X$. This
+is also the least block scale. Each block has a pair
+at its scale, and the path inequality bounds a terminal
+distance below by every scale used on the incidence path.
+
+\begin{theorem}\label{rec:paired}
+Let $X,Y$ be nontrivial equality networks with $k,l$
+blocks respectively. Write $d=d_H(X,Y)$.
+\begin{enumerate}
+\item If $\min(\sigma_X,\sigma_Y)\ge80d$, then $k=l$.
+There is a unique bijection between the site sets with
+displacements at most $3d$. It preserves the family of
+six-site blocks and is the nearest-site map in both
+directions. With $j=\min(4,\lfloor k/2\rfloor)$,
+\[
+       d\ \le\ d_H(P_X,P_Y)\ \le\ \kappa_j d .
+\]
+Both coefficients are best possible.
+\item If $\sigma_X\ge1024d$, then $l\ge k$. If also
+$l\le k$, all the conclusions of the first part follow
+without any assumption on $\sigma_Y$.
+\item For fixed sharp terminals with least spacing
+$\sigma$, any two distinct minimizing images have
+Hausdorff distance strictly greater than $\sigma/80$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $d=0$ recovery and uniqueness of the block family give
+the claims. Assume $d>0$. The matching in the proof of
+Theorem~\ref{rec:main} gives corresponding model sites
+at distance at most $3d$. The spacing bound makes every
+such correspondence unique, even on a shared site, and
+the two maps inverse. Write $E=d_H(P_X,P_Y)$. All paired
+terminal displacements are bounded by $E$.
+
+The corresponding junctions move by at most $E$ as well.
+Indeed $J_0$ and $J_1$ belong to the triangle with
+vertices $p_0,p_1,p_4$. Their coefficients at $p_1,p_4$
+respectively are
+\[
+      ((4+r)/14,(3-r)/14),\qquad
+      ((10-r)/28,(11+r)/28).
+\]
+The remaining two junctions follow by central inversion.
+The corresponding placements are affine on the model
+so the same convex combinations apply to displacements.
+Matching each pair of rods at equal parameters proves
+$d\le E$. Translation gives equality, since for any
+nonempty compact set its Hausdorff distance to a translate
+equals the norm of the translation, as seen by maximizing
+a norming functional. The other inequality and its sharpness
+are from Theorem~\ref{rec:main}. This proves the first and
+third parts.
+
+For the second part normalize $d=1$. We claim that
+every junction $x$ of $X$ has a junction of $Y$ within
+$80$. Suppose otherwise. Let $a\ge1024$ be its block
+scale. No junction of $Y$ in a block of scale greater
+than $64$ can be within $a/4-9$ of $x$. Indeed its nearest
+point in $X$ would be on one of the three rays, at least
+eight from either end of the rod. A step of length four on
+a nonparallel incident rod of $Y$ gives a contradiction
+by transverse projection, as in the proof of
+\eqref{rec:near}.
+
+Probe an ordinary ray with unit direction $v$ at $x+8v$.
+Choose a point $w$ in $Y$ within one of this probe and
+a rod through $w$, with a junction $y$ at one end. Since
+$N(w-x)\le9$ and $N(y-x)>80$, the rod has length
+greater than $71$. Its block scale $b$ exceeds $64$.
+By the preceding exclusion $N(y-x)>a/4-9$. Consequently
+\[
+        N(y-w)>a/4-18\ge238,\qquad
+        3b/4\ge N(y-w),\qquad b>308 .
+\]
+A step of four from $w$ toward $y$ lies within one of
+$X$. The nearest point is within six of the probe and
+therefore on the probed rod. This forces the step to be
+parallel to $v$.
+
+The direction toward $y$ must be $v$. Otherwise after
+twelve units one would find a point of $X$ within two of
+$x-4v$. This is impossible in the three-ray star, since
+the opposite ray is absent and a nonparallel line has
+transverse separation at least $4u>2$. The same argument
+limits the distance from $w$ to the other endpoint to
+less than twelve. This endpoint lies within nine of $x$
+by comparison with the segment from $x-4v$ to $x+8v$.
+It must be a terminal, with inward arm in direction $v$.
+
+Apply this argument to both ordinary rays. It gives
+perpendicular inward arms on two sites at distance at
+most $18$, each in a block of scale above $308$.
+In a single block this is impossible by spacing and
+uniqueness of the incident terminal rod. For different
+blocks it contradicts \eqref{rec:joint}, since
+$18<(1-2q)308$. This proves the claim.
+
+Distinct junctions of $X$ are at least $256$ apart.
+Their chosen partners are distinct and at least $96$
+apart. Counting gives $4k\le4l$. At equality every
+junction of $Y$ occurs. Two consecutive middle junctions
+in a block of $Y$ are at distance half its scale, so
+$\sigma_Y\ge192$. The first part applies.
+\end{proof}
+
+For the Lean proofs see
+\texttt{Oct.\allowbreak LocalBound.\allowbreak Window.comparison},
+\texttt{Oct.\allowbreak LocalBound.\allowbreak retain\_blocks},
+\texttt{Oct.\allowbreak LocalBound.\allowbreak resolved\_order},
+\texttt{Oct.\allowbreak LocalBound.\allowbreak one\_input} and
+\texttt{Oct.\allowbreak LocalBound.\allowbreak image\_gap}.

@@ -1,0 +1,117 @@
+In a mixed system a direct chord argument suffices. Write
+\(v=e_2(0)\) and \(w=e_2(1)\). The three short chords are
+\[
+ N(e_0+e_1)=N(w+e_0)=N(v+e_1)=2q<1.
+\]
+Since \(e_2(\lambda)=(1-\lambda)v+\lambda w\), convexity gives
+\[
+\begin{split}
+ N(e_2(\lambda)+\lambda e_0)&\le 1-\lambda+2q\lambda,\\
+ N(e_2(\lambda)+(1-\lambda)e_1)&\le
+       \lambda+2q(1-\lambda).
+\end{split}
+\]
+A strict bound below one is impossible for two arms
+\(z,-z'\) when the chord is \(z+\rho z'\) with
+\(0<\rho\le1\). Indeed, for sufficiently small \(\epsilon>0\)
+replace the first \(\epsilon\) of the arm along \(z\)
+by the chord to distance \(\rho\epsilon\) on the other arm.
+Simultaneous reversal preserves the test.
+
+At \(0<\lambda<1\) this excludes all opposite signs of
+different colours. There can be at most three arms of
+a single sign, and if both signs occur all arms must have
+the same colour. At \(\lambda=0\) an arm of colour one
+cannot coexist with any arm of a different colour and
+opposite sign, so its presence again limits the total to
+three. Thus at least four arms force exactly the two signs
+of colours zero and two. At \(\lambda=1\) the same proof
+excludes colour zero. Rotation through \(135^\circ\) and
+cyclic relabelling take this second possibility to the
+first. In both cases the contracted component is a cross
+on two perpendicular axes and contains exactly two junctions.
+A cross is interior. The same holds for a trivalent junction
+since its three rays lie in no closed half-plane.
+Straight edges between these vertices are interior by
+the boundary contact argument above.
+
+We next exclude an adjacent pair of junctions when at
+least one is a cross. Use the pure frame with \(\lambda=0\).
+The half-turn and reflection in \(y=-x\) preserve the
+six signed directions and take the connecting arm to
+the east. Put the cross at \(O=(0,0)\) and its neighbour
+at \(E=(e,0)\), \(e>0\). The latter is either a cross
+or a tripod directed west, north and southeast.
+Keep the whole connecting segment and truncate the two
+north arms at lengths \(a,b>0\), respectively. At a
+tripod truncate its southeast arm at length \(h>0\).
+At a second cross put \(h=0\).
+
+Put \(P=(\delta,\delta)\) and \(Q=(e-\delta,\delta)\).
+At the first cross move the east and north arms together
+to \(P\), adding the segment \(OP\). At a tripod move its
+junction to \(Q\). At a second cross move the west and north
+arms together to \(Q\), adding \(EQ\). Leave all other
+arms fixed. These motions lift for sufficiently small
+\(\delta>0\). Indeed one may subdivide the compact interior
+segment into finitely many pieces in overlapping charts,
+then lift the perturbed segment using the same overlaps.
+The truncated arms and new segments are in endpoint charts.
+For \(2\delta<\min(a,b,e)\), the two north arms change by
+\((q-1)\delta\) each and the connecting segment by
+\(-2\delta\). The new segment \(OP\) costs \(r\delta\).
+In both cases the segment from \(Q\) to
+\((e+hu,-hu)\) has length \(h+r\delta\). The net change is
+\((4r-6)\delta<0\), contrary to minimality.
+Consequently a cross has only leaves as neighbours and
+the contracted tree is a single four-terminal cross.
+This proves both assertions.
+\end{proof}
+
+\begin{lemma}[Sharp bound for a bare cross]\label{eq:cross}
+A cross as in Lemma~\ref{ord:select} of total length \(L\)
+with no label on its open arms satisfies
+\[
+   \frac{4-r}{3} M_N(X,A)\le L,\qquad\alpha M_N(X,A)<L
+\]
+for four distinct tips in a positive disk, even with
+auxiliary labels on the disk boundary. The coefficient
+\((4-r)/3\) is sharp for the comparison of the cost of
+this cross with the four-tip bottleneck weight.
+\end{lemma}
+\begin{proof}
+Write \(M=M_N(X,A)\). Between the tips of adjacent arms
+of lengths \(p\le t\) the bottleneck is at most \(t+qp\)
+by Lemma~\ref{eq:radial} in their right-angle sector.
+Write \(x\) for a shortest arm, \(c\) for its opposite,
+and \(a\le b\) for the other two. Connect the shortest
+tip to the two adjacent tips. Connect the opposite tip
+to either the shortest one or the tip at distance \(a\).
+This gives
+\[
+ M\le a+b+2qx+\min\{x+c,\max(c,a)+q\min(c,a)\}.
+\]
+The second entry of the minimum is at most
+\(a+qx+(c-x)\), by considering \(c\le a\) and \(c\ge a\).
+Put \(D=a-(2-q)x\) and \(T=(b-a)+(c-x)\). Then
+\[
+ M\le 6x+T+\min\{2D,3D\},\qquad
+ L=2(3-q)x+T+2D .
+\]
+Since \(4-r=3-q\), it follows that
+\[
+ 3L-(4-r)M\ \ge\
+ qT+\max\{2qD,3(q-1)D\}\ \ge0.
+\]
+Here \(4-r>3\alpha\) and \(L>0\). Equality in the sharp comparison
+requires \(c=x\) and \(a=b=(2-q)x\). At these lengths
+all bottlenecks are at most \(2x\), by the connections
+through the shortest tip. If one were smaller, a
+spanning tree containing that pair would cost less than
+\(6x\). Hence equality is equivalent to these arm lengths
+and all six bottlenecks being \(2x\).
+In the plane take the four tips
+\((\pm1,0),(0,\pm(2-q))\), without auxiliary labels.
+Five distances are two and the sixth is larger,
+so all six bottlenecks are two.
+\end{proof}

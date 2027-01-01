@@ -1,0 +1,41 @@
+\paragraph{Sharp displacement bounds for the cross.}
+Let \(E=(x,0),\ W=(-c,0),\ U=(0,a),\
+D=(0,-b)\) with \(x,c,a,b>0\), and put \(L=x+c+a+b\).
+Resolve a tree on these tips into two pairs meeting at \(P,Q\),
+respectively, with an edge between \(P,Q\), allowing zero lengths.
+If \(T\) is the resulting cost, then
+\[
+ T-L\ \ge\ 
+ \begin{cases}
+ q\bigl(N(P)+N(Q)\bigr)&\text{for the pairing }EW\mid UD,\\[2pt]
+ \dfrac{3r-4}{2}\bigl(N(P)+N(Q)\bigr)&\text{for either adjacent pairing}.
+ \end{cases}
+\]
+Both constants are best possible. In particular the four-tip cross
+is minimal, and equality forces \(P=Q=0\).
+\begin{proof}
+A finite connecting network may be pruned and its paths
+straightened, adding zero edges at marked or higher-degree
+vertices to obtain one of the three pairings. Write
+\(J(v)=|v_1|+|v_2|\), so \(uJ\le N\le J\).
+At a horizontal tip use the support estimate
+\(N((x,0)-P)\ge x-P_1+q|P_2|\), and use the corresponding
+estimates for the other three tips. For \(EW\mid UD\) they give
+\[
+ T-L\ge 2q(|P_2|+|Q_1|)+N(P-Q)
+       \ge q(J(P)+J(Q)),
+\]
+by \(J(P)+J(Q)\le J(P-Q)+2(|P_2|+|Q_1|)\).
+For \(EU\mid WD\) the same estimates give
+\[
+\begin{aligned}
+ T-L&\ge q(J(P)+J(Q))
+       +N(P-Q)-(P_1-Q_1)-(P_2-Q_2)\\
+    &\ge (q+u-1)(J(P)+J(Q)).
+\end{aligned}
+\]
+Reflect in the horizontal axis for the remaining pairing.
+Here \(q+u-1=(3r-4)/2>0\).
+For unit arms and \(0<d\le1\) the first bound is attained
+at \(P=Q=(d,0)\), and the second at \(P=(d,0), Q=(0,-d)\).
+\end{proof}

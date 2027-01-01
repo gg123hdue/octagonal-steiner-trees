@@ -1,0 +1,197 @@
+\subsection{Continuous and differentiable choices of a law}
+\label{rp:selectors}
+A selector assigns a pressure law to each point of \(\mathcal Q\).
+View it as a vector of masses indexed by all the labelled MSTs,
+filling in zeros. Its width is the largest number of positive
+entries at any one point. Its list is the union of its supports.
+These two sizes behave differently under regularity restrictions.
+
+\begin{theorem}\label{rp:regular}
+The least width of a continuous selector is eleven. The least
+width of a selector differentiable throughout the interior is
+twelve. In fact every continuous selector of width eleven fails to be
+differentiable along a nontrivial segment in the interior.
+Both optima can use the same list of twelve. The first
+can be piecewise affine and Lipschitz, the second rational with
+no pole on the closed quadrilateral.
+\end{theorem}
+
+\begin{proof}
+Number the rows of the first table in Theorem~\ref{rp:corners}
+from one to twelve and let \(z\) be its displayed relation.
+The matrix of columns has rank eleven. For example the rank
+modulo \(1009\) is eleven and we have one exact relation.
+For each pair there is a unique signed solution \(w\) with
+\(w_8=0\), affine in the pair. At any corner with tabulated
+mass vector \(g\), it is \(w=g+g_8z\).
+All solutions have the form \(m=w-tz\) with \(t=m_8\).
+Nonnegativity is equivalent to
+\[
+ t_-=\max\{0,-w_4/2,-w_{11}\}
+ \ \le t\le\
+ t_+=\min\{w_2/2,w_5,w_9,w_{12}\}.
+\]
+Here \(w_3>0\) by its four corner values. The interval
+is nonempty by convexity. Either endpoint gives a Lipschitz
+selector of width at most eleven. Theorem~\ref{rp:corners}
+makes this sharp.
+
+In fact these are the only continuous selectors of width
+eleven on this list. Each interior point is a strictly positive convex
+combination of the four corners. The corresponding average
+of the four laws has all twelve entries positive, hence
+\(t_-<t_+\). Only an endpoint can have a zero entry. Continuity
+on the connected interior fixes the choice everywhere.
+The lower choice has exactly three affine regions of positive
+area and the upper choice has four. In the indicated order
+of terms, strict attainment is witnessed by
+\[
+ \begin{array}{ll}
+ t_-:&C,\ (6H+C)/7,\ H,\\
+ t_+:&(H+2C)/3,\ C,\ (O+C)/2,\ H .
+ \end{array}
+\]
+Strictness persists into the interior, and each region is convex.
+
+\paragraph{Why differentiability costs a tree.}
+Suppose a selector of width eleven is continuous in the
+interior. Choose an interior pair requiring eleven trees.
+Its active columns are independent, since a dependence would
+allow a mass to be eliminated. In a neighbourhood all eleven
+masses remain positive. No other mass can enter, so the
+selector there is the unique affine solution on those columns.
+Let \(D\) be the relatively open polygon in the interior where
+these eleven affine functions are all positive. The selector
+agrees with the affine law everywhere on \(D\). Indeed the
+agreement set there is closed by continuity and open by
+positivity, and \(D\) is convex.
+
+If the closure of \(D\) were \(\mathcal Q\), this same list
+of eleven would serve the whole region by taking limits,
+contrary to Theorem~\ref{rp:corners}. Thus \(D\) has a side
+with a nontrivial segment in the interior of \(\mathcal Q\).
+Along it one of the eleven affine masses vanishes. Approaching
+from the chosen pair gives a nonzero one-sided derivative
+of this mass at each point of the segment. A differentiable
+nonnegative function at an interior zero has derivative zero.
+This proves the obstruction, without using continuity on
+the boundary.
+
+\paragraph{A smooth choice with one affine denominator.}
+In the pressure plane let \(x_H,y_Y\) be the nonzero
+coordinates of \(H,Y\). The line \(CY\) meets the horizontal
+axis at \(x_*=(4+3r)/5\). Write
+\[
+ \xi=x/x_H,\quad \eta=y/y_Y,\quad
+ \beta=x_H/x_*,\quad h=(13-9r)/10,\quad
+ s=1-\beta\xi-\eta .
+\]
+On \(\mathcal Q\), \(0\le\xi\le1\) and \(s\ge0\).
+Use the mass vector \(w-tz\) with
+\begin{equation}\label{rp:selector-pole}
+              t=\frac{h\xi\,s}{1-\beta\xi}.
+\end{equation}
+Indeed \(0<h/(1-\beta)<1/30\). The corner values give
+\[
+ \begin{aligned}
+ w_5&=(2+r)s/10,&
+ \min\{w_2/2,w_9,w_{12}\}&\ge h\xi,\\
+ w_{11}+h\xi&\ge\eta/10,&
+ w_4/2+h\xi&\ge\eta/10 .
+ \end{aligned}
+\]
+All comparisons here are affine, so the corner checks
+suffice. We have \(0\le t\le h\xi\), \(t\le s/30\) and
+\(h\xi-t\le\eta/30\). This proves both bounds on \(t\).
+The formula is real analytic throughout \(x<x_*\) if we
+allow signed values off \(\mathcal Q\).
+\end{proof}
+
+\paragraph{Polynomial versus rational masses.}
+Let \(E\) be the span of the twelve columns just used.
+Restrict the available trees to those with columns in \(E\).
+In this model we can sharpen the distinction further.
+
+\begin{theorem}\label{rp:polynomial}
+Among trees with columns in \(E\) there are exactly two
+twelve-tree lists serving \(\mathcal Q\). Neither permits
+polynomial masses of any degree. Thirteen trees in \(E\)
+suffice even for affine masses.
+\end{theorem}
+
+\begin{proof}
+The two lists differ only in row eight. Its alternative
+is \(24578,23468,-\). In terms of the original columns
+\(v_i\) this is \(v'_8=v_8+v_7-v_{10}\).
+Replacing the column preserves the span. At mass \(t\)
+in that row one subtracts \(t\) from mass seven and adds
+it to mass ten, which is feasible at all four tabulated
+corners. The affine particular solution \(w\) is unchanged.
+
+Here are the details proving completeness of the two lists.
+Using the modular pivots as in the preceding proof, enumerate
+the \(2^{10}\) possible remaining binary pivot entries with
+leading entry one. Keep binary tree columns and test their
+membership by rational rank. This gives 23 trees.
+For each corner keep only trees respecting zero and saturated
+marginals and any tight bound of two edges on the first local
+triangle \(34,35,45\). Enumerate the vertices of the polytope
+of nonnegative masses at that corner. The counts are
+\[
+\begin{array}{c|rrrr}
+ &O&H&C&Y\\\hline
+ \text{remaining columns}&12&18&14&11\\
+ \text{rank}&8&9&9&9\\
+ \text{vertex supports}&8&199&32&5
+\end{array}
+\]
+To reproduce them take all bases of the remaining columns,
+solve in pivot coordinates, check the full equations and
+discard negative solutions. Keep the distinct positive supports.
+This suffices because the support of a vertex is independent and
+can be extended to a basis. Every feasible sublist contains
+such a support, by elimination of dependences.
+Take successive unions of one support per corner, in the order
+\(Y,O,C,H\), discarding unions of size greater than twelve
+and removing duplicates at each step. The counts are
+\(5,38,62,2\), with precisely the two stated lists at the end.
+
+On either list, along \(OH\) the masses of rows eleven and
+twelve must vanish because \(y=0\). Thus \(t=w_{12}\) there,
+a nonzero multiple of \(x\) by the first table. Along \(CY\),
+row five must vanish because \(01\) is saturated. Hence
+\(t=w_5=0\) there, the last equality following at both
+endpoints. If \(t\) were polynomial these two identities
+would extend to the whole supporting lines, which meet at a
+point with nonzero \(x\). This is impossible. For a polynomial
+selector of width at most twelve, all nonzero polynomials
+would be positive simultaneously on a dense open set. Its
+list would therefore have at most twelve trees.
+
+For the upper bound the following rows have mass
+\((a+5bx+5cy)/20\). Direct substitution at the four corners
+checks nonnegativity and the required pressures.
+\[
+\begin{array}{ccc|rrr}
+ 1&2&\text{external}&a&b&c\\\hline
+12478&3478&06&0&0&2r\\
+12489&12589&-&3-r&r-1&r-2\\
+12568&12468&-&3-r&-1-r&r-2\\
+12579&3569&47&0&2&0\\
+13478&23478&-&2r-1&3-2r&4-3r\\
+13579&13579&-&2+r&5r-9&5r-6\\
+13678&23678&-&0&1&3r-4\\
+1379&13579&47&0&4-2r&0\\
+14589&24589&-&3-r&1-r&2-r\\
+1478&23468&47&0&2r-2&0\\
+1678&13678&06&0&0&4-2r\\
+23579&13579&-&2+r&1-r&2-3r\\
+23678&23678&-&2+r&1-r&2-3r
+\end{array}
+\]
+The file \texttt{pressure\_selector.py} checks the calculations
+and evaluates all four selectors over \(\mathbb Q(r)\).
+\end{proof}
+
+We next remove the restriction to \(E\), first for affine
+masses and then for real analytic continuation.

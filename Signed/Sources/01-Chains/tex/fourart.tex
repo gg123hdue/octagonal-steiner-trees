@@ -1,0 +1,18 @@
+\newcommand{\FourCell}{%
+\begin{tikzpicture}[scale=2.25,line join=round]
+\pgfmathsetmacro{\rv}{(1+2*sqrt(2))/7}
+\pgfmathsetmacro{\ruu}{(5*sqrt(2)-1)/14}
+\pgfmathsetmacro{\ruv}{(4+sqrt(2))/14}
+\coordinate (A) at (\ruu,{\rv+\ruu});
+\coordinate (B) at (-\ruv,\rv);
+\coordinate (C) at (-\ruu,-\ruu);
+\coordinate (D) at (\ruv,0);
+\coordinate (T) at (0,\rv);\coordinate (Q) at (0,0);
+\fill[paper] (A)--(B)--(C)--(D)--cycle;
+\draw[contact,line width=.75pt] (A)--(B)--(C)--(D)--cycle (B)--(D);
+\draw[branch] (A)--(T)--(B) (T)--(Q) (C)--(Q)--(D);
+\foreach \a in {A,B,C,D}{\node[term] at (\a){};}
+\node[tlabel,above=2pt] at (A){0};\node[tlabel,left=2pt] at (B){1};
+\node[tlabel,below=2pt] at (C){2};\node[tlabel,right=2pt] at (D){3};
+\foreach \a in {T,Q}{\node[jun] at (\a){};}
+\end{tikzpicture}}

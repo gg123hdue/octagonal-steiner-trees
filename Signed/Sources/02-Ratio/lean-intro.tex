@@ -1,0 +1,419 @@
+\section{Formal proof of the ratio and equality criterion}\label{eq:lean}
+
+The Lean 4 proof covers the sharp ratio in
+Theorem~\ref{rp:main}, the uniform improvement in
+Theorem~\ref{ord:uniform} and the classification of the
+terminal sets in Theorem~\ref{eq:assembly}. It also
+identifies the minimum in the connected-set formulation
+and settles the infimum at each fixed order from six on.
+The formal proof also classifies the image of every
+minimizer on a sharp terminal set, including arbitrary
+connected competitors, and proves the fixed-topology
+estimate below, the decomposition bijection and the
+binomial upper bound as well as the construction of
+Theorem~\ref{sn:rigid}. The formal results on terminal
+recovery include two-sided linear growth, a uniform
+neighborhood specified by one input and all five sharp
+local constants. In the one-block case it proves the global
+sharp estimate, attainment and both characterizations of
+equality in Theorem~\ref{rec:sharpone}. The pressure counts
+have separate proofs and exact checks in this article.
+
+\paragraph{Statements.}
+The definition \texttt{Oct.MST.TreeCost} grows a spanning tree by
+adjoining one new vertex to a previous vertex. The predicate
+\texttt{IsLeast} is applied first to costs of spanning trees on the
+terminal set \(P\), then to costs of spanning trees on arbitrary
+finite supersets of \(P\). Theorem \texttt{Oct.Lattice.finite\_sharp}
+says that
+\[
+ \min\{S/M:\ |P|\ge2,\ M\text{ and } S\text{ are these two minima}\}
+ = (7+\sqrt2)/10.
+\]
+The exact example is \texttt{Oct.Lattice.finite\_six}.
+Theorem \texttt{Oct.Margin.finite\_first\_six} proves minimality of
+the number of terminals. The disk versions are \texttt{Oct.marked\_disk}
+and \texttt{Oct.Margin.gap\_iff}.
+
+\input{FiniteTrees}
+
+\paragraph{From a plane network to a comparison extremum.}
+The terminal bottleneck is computed on the finite subtype of actual
+terminals. Allowing arbitrary plane points at this step would give
+a different comparison. The transfer in Section~\ref{ord:sec}
+is implemented by the translation \(v_t=(t,t^2)\), followed by
+triangulation and lifting. On a disk the paths use every label.
+In particular the main theorem is uniform in the number of
+auxiliary labels. The disk hypothesis allows collapsed faces.
+The inductive polygon starts with a triangle. For an
+isolated point both costs vanish. On a single edge the
+two costs agree for every nonempty marking.
+
+For an extremum the proof takes two limits. The first one fixes
+the disk and recovers a signed frame of three directions. The
+second one lets the comparison norm approach \(N\) and produces
+an extremal unit disk. The Lean index \(n\) starts at zero, so
+the exponent of the comparison norm is \(2(n+1)\). The filter
+\texttt{Oct.commonLimit} is a single ultrafilter finer than the
+tail filter on the natural numbers. A finite choice is constant
+along this filter. Compactness supplies simultaneous limits of
+all the geometric data, including values on lifted paths.
+
+\paragraph{The two limits.}
+Theorem \texttt{Oct.Arbor.Passage.weak} keeps the lengths and the
+signed frame even on a vanishing arm. A displacement is the product
+of an arm length and a direction throughout the passage to the
+limit. The closed statement permits a zero first factor.
+Theorem \texttt{Oct.Bridge.Rooted.Limit.regular} excludes the
+resulting degeneracies using the minimality and split tests.
+Theorem \texttt{Oct.Motion.Layout.unit\_forward} gives a pure
+tree and a new triangulation on the same vertices, along with
+a map preserving labels and developed coordinates and not
+increasing octagonal path lengths.
+The theorem \texttt{Oct.Extremal.Sequence.apex} passes to the
+second limit and proves minimality on the resulting unit disk.
+The same regularity criterion applies again. The angular and
+cyclic order arguments enter the proof of
+\texttt{Oct.Bridge.Rooted.Source.six\_or\_strict}. In particular
+the application of the finite test includes a proof that the
+two subtrees at the chosen cut supply an admissible diagram.
+For the strict gap up to five marks the modified thresholds in
+Theorem~\ref{ord:uniform} enter at the comparison extremum.
+Here \texttt{Oct.Bridge.Rooted.Limit.regular\_wide} uses the
+larger coefficient \(17/20\) in the first limit.
+
+\paragraph{Equality with no bound on the number of sites.}
+The theorem \texttt{Oct.finite\_incidence} takes the two
+ordinary tree minima and states the equality criterion
+using a list of blocks covering the terminals. The
+incidence edge count is \(6b=m+b-1\). For each pair
+\(x,y\) there must be an incidence walk using only
+blocks of scale at most \(N(x-y)\). These walks give
+connectivity, so the edge count forces a tree, and
+deleting backtracking gives exactly the path test.
+Repetitions of a block are impossible. The equivalent
+recursive criterion in \texttt{Oct.finite\_equality}
+glues two smaller assemblies at a single site, testing
+all pairs across the join. Conversely, cutting the
+incidence tree at a shared site and grouping the
+incident branches gives such a join.
+
+The induction uses the strong hypothesis for smaller
+signed trees. At a collision with a mark, each of two
+exposed components would have the six-terminal
+incidence and metric data of a normalized block.
+The formal argument only needs the individual contact
+distances and two short pieces of the incident arms.
+In particular it does not require an isometric lifting
+of the whole convex hull of a block. The theorem
+\texttt{Pivot.sector} in \texttt{BridgeGuardSector.lean}
+takes a short chord in the approximating positive
+disks and passes its two endpoints and its strictly
+convex distance equality to the limit. Positivity on
+the tested boundary pairs keeps the chosen length
+away from zero along this passage. The resulting chord
+joins two paths in the same open half-plane. The weak
+disk separation lemma gives a strict bottleneck
+improvement between the two selected contacts, in
+contradiction to the cut identity. See
+\texttt{OctGermContradiction.lean} and
+\texttt{OctSectors.lean}. This proves the irreducible
+case needed for the recursion. The consequences for
+cardinalities and length multisets are
+\texttt{Oct.sizes} and \texttt{Oct.spectrum}.
+
+\paragraph{Hausdorff length.}
+The formal proof identifies the minimum without
+assuming a path decomposition for the competing set.
+For a connected set \(C\) in a metric space take a
+countable open cover \((U_i)\) of diameter at most
+\(\delta\) per set. Starting at a point of \(C\), reach
+the prescribed sites one at a time. Keep a vertex of
+the current finite network in each cover set already
+charged. To reach a new site, use a finite chain of
+overlapping sets from the starting point. Such chains
+reach all of \(C\) by relative openness on both sides.
+Delete repetitions, and if an old set occurs start
+again at its stored vertex in the last such set.
+Edges through consecutive intersection points now cost
+at most one diameter per new set and at most \(\delta\)
+on the old set. For \(m\) prescribed sites this proves
+\[
+             S(P)\le \sum_i\operatorname{diam} U_i+m\delta .
+\]
+The edges are metric connections, so the network used
+for this estimate need not lie in \(C\). Enlarge an
+arbitrary cover at scale \(\delta\) by positive radii
+summing to at most \(\delta\). The resulting total
+error is at most \((2+3m)\delta\). Taking the infimum
+over covers and then letting \(\delta\) decrease to
+zero proves the lower bound. For the reverse inequality
+the straight segments of a minimizing tree supply a
+compact connected competitor. The precise statements
+are \texttt{Oct.compact\_minimum} and
+\texttt{Oct.connected\_minimum}. Thus the constant
+and the equality criterion apply also to the minimum
+under this convention.
+
+\paragraph{Fixed-topology rigidity.}
+The proof of Lemma~\ref{sn:fixed} gives a little more.
+Resolve a standard assembly by a zero leaf at each shared
+terminal. Write \(d_z\) for the displacement of the free
+junction there, zero at unshared sites, and \(L\) for
+the length of a new placement, including the new terminal
+leaves. For each block \(B\), let \(e_B\) be the sum,
+over its nine rods, of the new norm length minus the work
+of its original support on the new displacement vector.
+Then \(e_B\ge0\) and
+\[
+     L-S(P)\ \ge\ \sum_B e_B+(1-u)\sum_z N(d_z).
+\]
+Indeed the work terms at each displaced shared junction
+sum to at least \(-uN(d_z)\), while the new terminal leaf
+has length \(N(d_z)\). This is
+\texttt{Joint.assembly\_bound} in the namespace
+\texttt{Oct.Lattice.Assembly}. The auxiliary variables range
+over all placements of the four junctions of each copy and
+a single common endpoint displacement for each shared site.
+No signs or injectivity are imposed on the new rods. The
+zero case fixes all placed vertices by
+\texttt{Joint.assembly\_rigid}.
+
+\paragraph{Selecting a planar tree.}
+In the plane we first minimize octagonal length, and then
+minimize the sum of Euclidean chord lengths. We can prune
+the resulting drawing while keeping both minima.
+If the marked sites are all leaves and there are at least
+three, either the tree is a single four-arm cross, or it
+has trivalent junctions in a common direction frame.
+The formal statements are
+\texttt{Oct.Direct.pruned\_choice} and
+\texttt{Oct.Direct.secondary\_selection}.
+The latter conclusion retains the vertices and edges of
+the selected drawing. This statement concerns a global
+secondary minimum for Euclidean length.
+
+The local form of Theorem~\ref{sn:secondary} is
+\texttt{Oct.Direct.Tie.local\_selection}. Its hypothesis
+\texttt{StrictCost} uses absolute homogeneity, subadditivity
+and strictness of the triangle inequality on linearly
+independent vectors. No invariance of this cost under
+octagonal symmetries is required. In changing frames we
+transport the cost as well.
+The predicate \texttt{Nearby} allows movement of both
+endpoints of each edge by less than a common tolerance,
+with the option of first inserting one zero link at
+an old vertex. It permits reordering and reversal:
+a presentation has the same total for every symmetric
+pair cost, which counts each unoriented pair with its
+multiplicity by taking indicator costs.
+The proof uses only motions of the labelled trivalent
+tree and a single resolution at a fourfold junction.
+
+In an equality case the four-arm
+alternative is excluded by the lower bound on the number
+of terminals. Once each reduced secondary minimizer is
+known to use only compass directions, the two costs coincide
+there. Every primary minimizer then has that same secondary
+cost, since no Euclidean chord is longer than its octagonal
+counterpart. This last implication is
+\texttt{Oct.Direct.all\_primary}.
+
+\paragraph{The image of every minimum.}
+The hinge between the planar and disk arguments is
+\texttt{Oct.Unfold.full\_rule}. Re-root the selected full
+tree at a free junction just to order its edges.
+At every step the new edge starts at an old vertex and
+ends at a new one. No marked vertex occurs before the
+end of any edge. In a triangulation of the plane drawing,
+keep the chosen lifted face support of every vertex
+already reached. The next segment admits a subdivision
+across faces that extends that particular lift.
+The previous supports are preserved when new faces
+are attached. Developing the resulting points gives
+the original positions. Within every tile the smooth
+gauge distance equals the gauge of the chord, and the
+successive chord vectors point in the same direction.
+Thus the intrinsic gauge distance of the endpoints is
+at most the gauge of the entire chord. The opposite
+inequality follows by development.
+
+This constructs a lift of the prescribed abstract tree
+with all its junctions and incidences.
+See \texttt{Oct.Unfold.grow}, \texttt{Oct.Unfold.draw}
+and \texttt{Oct.Unfold.carry}. The frame map sends
+auxiliary vertices back to a marked vertex and bounds
+the terminal spanning price by the disk price.
+After normalizing to total length one, the developed
+marks and forks are distinct. The barrier for separated
+placements and the six-site rigidity result now apply.
+Undoing the normalization restores the original rods
+with their multiplicities. Splitting at internal marks
+and applying the secondary comparison above yields
+\texttt{Oct.every\_reduced}. Subdivision of a minimizing
+edge cannot change its direction, by equality in the
+Euclidean triangle inequality. The more general theorem
+\texttt{Oct.every\_drawing} also permits repeated vertices
+and ignores isolated zero loops.
+
+For the final passage to connected sets, the finite family
+in \texttt{Oct.Direct.finite\_images} consists of the
+traces of admissible layouts. Each possible block is
+determined by a finite choice of marked sites and a
+symmetry. Finite augmentation captures the competitor
+in one of these images. The cut at a putatively missing
+point is formalized in
+\texttt{Oct.Direct.CutImage.trace\_forced}.
+The statement \texttt{Oct.sharp\_hausdorff\_images}
+uses the ordinary spanning-tree minimum on the given
+terminal set and characterizes equality for a specified
+connected set. It includes automatic compactness.
+Finiteness for a fixed equality set is
+\texttt{Oct.finitely\_many\_connected}.
+
+The image determines the unordered collection of six-site
+sets. To locate a given block, cut a competing description
+at a marked joint. A block straddling the cut would split
+into two smaller equality sets. This would require eleven
+sites by \texttt{Oct.Images.force\_both}. The full
+bijection and count bound are \texttt{Oct.Images.bijection}
+and \texttt{Oct.Images.upper}. The coding argument counts
+possible blocks by an end site and eight symmetries, using
+central inversion to identify the two descriptions.
+
+The construction with $15k+11$ sites also has a formal
+proof for every natural number $k$, including zero.
+Theorem \texttt{Oct.Switch.choices\_card} counts the
+distinct families indexed by binary words, and
+\texttt{Oct.Switch.choices\_complete} proves that every
+admissible family has such a word. Using the bijection
+above, \texttt{Oct.Switch.multiplicity} gives exactly
+$2^k$ minimizing connected sets.
+
+\paragraph{Erasing the markings.}
+The qualitative inverse theorem takes two independent
+terminal sets as inputs. The equivalence
+\texttt{Oct.Recover.unmarked\_iff} recovers the terminal
+set and the unordered block family from the same image.
+In particular \texttt{Oct.Recover.exact\_terminals}
+applies to any two sharp sets with a common connected
+minimizer.
+
+The terminal recovery estimates have a common formal
+domain. In \texttt{Oct.LocalBound.Eligible} either both
+the site set and its image are the same singleton, or
+the site set is sharp with between two and $5k+1$ sites
+and the image is an arbitrary connected minimizer.
+For $k\ge1$ the all-scale theorem
+\texttt{Oct.LocalBound.global\_images} improves the
+upper estimate depending only on $k$ to
+\[
+                  d_H(P_X,P_Y)\le 2^{16} k\,d_H(X,Y).
+\]
+The local theorem \texttt{Oct.LocalBound.optimal}
+identifies the \emph{least} constant on the separated
+domain as $\kappa_{\min(4,\lfloor k/2\rfloor)}$.
+One can specify this domain without knowing either
+decomposition. On each side require that the distance
+between any two distinct sites is at least $80d_H(X,Y)$.
+Every block has a pair realizing its scale. Conversely
+a pair closer than the threshold has a route through
+blocks of smaller scale, proving equivalence.
+
+\paragraph{Exact local certificates.}
+Write $D=d_H(X,Y)>0$. On a matched block the
+displacements in the original frame have the form
+$w_i=(x,y)+t p_i$, where $t$ is the signed change
+of scale. The two junctions $J_0,J_3$ each give three
+absolute linear inequalities by projecting transversely
+to their incident rods. Each unshared terminal gives
+four, from $N(w_i)\le D$. If $p_2$ is shared, the
+relative frame and the equal scales on both sides
+follow from the separation test. In the frame of the
+first block an incident rod at the last junction of
+the other block is vertical. This gives
+$|x-(3+5r)t/4|\le D$.
+In \texttt{OctLocalRays} and \texttt{OctLocalCosts},
+each of the four support forms for a target displacement
+is expressed using at most three available forms.
+The proof checks all 32 identities and bounds the sum
+of the absolute coefficients in $\mathbb Q(r)$.
+
+If a terminal is farther from every partner than
+$\kappa_jD$, then every incident block must have at
+least $j+1$ shared sites. For $j=4$ the estimate is
+unconditional. For smaller $j$, two incident blocks
+supply at least $2j+2$ shared sites counted with
+multiplicity. Their total cannot exceed the number of
+blocks by the incidence tree property
+(\texttt{Oct.Firm.count\_pair}). The lower certificates
+in \texttt{Oct.Example.attaining} use $2j$ blocks on
+each side for $1\le j\le4$. With $\varepsilon=10^{-4}$
+the two distances are exactly $\varepsilon$ and
+$\kappa_j\varepsilon$. For coverage, each rod is divided
+into two halves. Convexity extends endpoint checks on
+each subsegment, using a neighboring rod when the
+projection goes beyond an endpoint. The arithmetic checks
+are reduced inside the Lean kernel.
+
+\paragraph{An all-scale estimate.}
+Theorem~\ref{rec:probes} gives a bound in terms of the
+number of sufficiently small blocks or the largest
+diameter of a short-edge component. The formal proof
+uses the sharp coefficient $2+\sqrt2$ for perpendicular
+terminal arms in Lemma~\ref{rec:perpendicular},
+including its exact three-block example. It compares
+the interiors of the long rods before matching their
+ends. This works even if the two drawings have different
+numbers of blocks. The main all-scale conclusion is
+\texttt{Oct.LocalBound.probe\_rate}.
+
+\paragraph{Linear growth.}
+Let $K_k^{=}$ denote the least recovery constant when both
+cardinalities equal $5k+1$. The shifted-grid construction
+in Section~\ref{rec:section} is formalized in
+\texttt{Oct.LocalBound.fine\_bound}. In place of random
+translations the proof uses finite averaging on the
+subintervals cut out by the fractional parts of all
+endpoint projections. The rule is $\lceil x-1/2\rceil$.
+When two coordinates change at the same time, use two
+successive unit steps. Both intermediate rounding choices
+are in the same closed square about the crossing.
+Adding a block and a joining midpoint only on the first
+visit to a grid vertex constructs a subdivided spanning
+tree directly. The argument counts distinct vertices
+even if different rods retrace part of a path.
+
+The two padded drawings give the affine lower bound
+below, stronger than $k/30-17/20$. For $8\le k\le82$
+use also the local example with $j=4$ and for $k<8$
+use the lower bound one. This gives
+\[
+ \max\{k/44,\, k/30-17/20\}<K_k^{=}\le K_k\le\min\{424k,(1365+165k)/2\}
+ \qquad (k\ge1).
+\]
+For the lower estimates see \texttt{Oct.LocalBound.shifted\_grid\_rate}.
+The local examples for every exact cardinality are in
+\texttt{Oct.LocalBound.fixed\_witness}, with network
+distance $1/10000$. The least local constant follows in
+\texttt{Oct.LocalBound.fixed\_local\_least}.
+Theorem~\ref{rec:paired} gives the corresponding
+two-sided local estimate and the one-sided spacing test.
+
+\paragraph{Reproduction.}
+The accompanying archive \texttt{Lean-Octagonal-Ratio} contains
+the source files, a version pin for mathlib and a verifier for
+Lean 4.37.1. Its aggregate file lists the statements to check.
+The proof uses only the standard axioms of propositional
+extensionality, classical choice and quotient soundness.
+One can also export the dependencies of the named theorems
+with \texttt{leanexport} and check the export with
+\texttt{nanoda\_bin}. This separate check concerns the formal
+statements and proofs. The definitions identifying the lengths
+with the two geometric costs can be read directly in the
+finite-tree formulations above.
+
+\subsection{The finite proof by induction}
+We now describe the finite part in detail. It is independent
+of the searches in \texttt{proof.py} and \texttt{check.py}.
+

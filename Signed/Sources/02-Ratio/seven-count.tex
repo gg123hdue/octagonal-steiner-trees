@@ -1,0 +1,120 @@
+\subsection{Enumeration of the seven-tree laws with external pressure}
+We keep the labelling and the pressure units of
+Theorem~\ref{rp:global-five}. In particular \(x\) is the pressure
+on \(47\) and \(y\) that on \(06\).
+
+\begin{theorem}\label{rp:law-count}
+There are exactly \(16{,}116\) labelled laws of minimum support
+among those with \(x+y>0\). They realize 22 pressure pairs
+and 198 different multisets of seven masses. Each such law
+is determined by its support and is an extreme point of the
+set of all pressure laws. The sharp bounds at this support size
+are
+\[
+            \frac{14-9r}{170}\le x+y\le\frac r5 .
+\]
+The lower bound is attained by one law. Exactly 812 laws
+attain the upper value, all at \((x,y)=(q/5,1/5)\).
+\end{theorem}
+
+\begin{proof}
+Here \(m\) counts mass multisets and \(n\) counts laws at each pair. Some multisets recur.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{ccrr|ccrr}
+ x&y&m&n&x&y&m&n\\\hline
+0&(14-9r)/170&1&1&(2-r)/10&1/10&11&654\\
+0&(8-5r)/70&1&4&(2-r)/10&(2r-1)/10&11&419\\
+0&(2-r)/10&4&25&(11-6r)/35&0&4&32\\
+0&(2+3r)/70&1&1&q/5&1/5&24&812\\
+0&(8-5r)/10&3&5&(4-r)/30&(3+r)/30&6&45\\
+0&(16+3r)/170&1&1&(2+3r)/70&(5+4r)/70&3&36\\
+0&r/10&53&8617&(8-5r)/10&(3-r)/10&45&1426\\
+0&(10+r)/70&2&3&1/10&(4-r)/20&11&1112\\
+0&(6+5r)/70&3&18&(3r-2)/20&(3-r)/20&8&752\\
+0&(1+r)/10&2&3&(2-r)/5&(2-r)/10&4&50\\
+q/10&(6-3r)/20&1&4&(4r-5)/5&0&14&2096
+\end{array}
+\]
+
+\paragraph{Cutting the parameter planes.}
+Repeat the mass construction with seven atoms. There are
+289 choices of class sizes, \(j\) and the three counts for
+\(79\). Now there are three free atom masses besides \(h\).
+Of \(1{,}332{,}447\) cases including \(I_x,I_y\), the equations
+for \(R\) and \(h\) give \(1{,}330{,}862\) planes, the rest
+being inconsistent. Exactly \(198{,}161\) planes pass positivity
+and \eqref{rp:xy}. For this two-dimensional feasibility
+test, eliminate one coordinate by comparing every lower bound
+with every upper bound and retaining inequalities independent
+of that coordinate. A comparison is strict if either bound
+is strict. This gives the one-variable test used above.
+
+First impose \eqref{rp:mass-split}. Both deficits are positive,
+so omit the simultaneously empty and simultaneously full choices.
+If any choice works
+identically on the plane, move on to the eight contact
+expressions of the previous proof. For the counts below move
+\(R-ux+y\) just after \(R+y\). Skip any expression with an identity. At the first test with no identity take all
+solution lines, dropping inconsistent equations. This happens
+on every retained plane. Of \(5{,}805{,}060\) lines,
+\(1{,}451{,}990\) pass the same feasibility tests.
+On these lines apply the contact tests again. As before, an
+expression without an identity restricts us to its isolated
+intersections with subset sums.
+
+\paragraph{Exceptional memberships.}
+On \(3{,}026\) lines every test has an identity. Restricting
+edge memberships to these identities, the graph rules below
+reject the generic part of every line. At any isolated
+intersection a further subset may become available, so test
+all such intersections in the permitted interval. For the
+multiplicity count use all twelve distinct expressions from
+the two contact rows, including \(R,P\) even though their
+memberships stay fixed. This adds \(311{,}360\) records with repetitions.
+
+\paragraph{Point tests.}
+Including the exceptional records gives \(8{,}518{,}016\) points
+with multiplicity. At each point retain all possible memberships
+as in the six-atom proof, keeping the same six edges fixed.
+Exactly \(835{,}466\) records have at least one membership for
+every edge. Use the spanning and forest tests above. Whenever
+an atom has only ten possible edges, require them all. Once ten
+are forced, exclude every other edge from that atom. Also
+exclude any edge closing a forced cycle. Delete incompatible
+memberships and repeat until stable or rejected.
+The \(29{,}168\) survivors give 325 distinct combinations
+of pressure pair and mass multiset. The program
+\texttt{seven\_candidates.cpp} projects by minors, verifying
+every exact division with the same integer bounds as before.
+
+\paragraph{Counting the actual laws.}
+For each candidate give each atom a fresh list of all
+\(14{,}184\) spanning trees of the unit-edge graph. For each edge choose a subset of atoms
+of the required total mass, retaining on each atom precisely
+the trees with that membership. Branch over all choices,
+terminating a branch if any list is empty. At completion
+each list contains a single tree. Coincident trees would
+contradict Theorem~\ref{rp:global-five}. Require the chosen
+trees for equal masses to occur in increasing order in the
+initial list. This counts each law once. Conversely any
+completed branch gives a law, since the contact identities
+hold and \(|a|=q^2|h|<q^2\) by the bounds above.
+The script \texttt{count\_seven.py} finds 213 realizable
+pressure-pair and multiset combinations and gives the displayed
+counts. In particular 5,310 laws use both external edges.
+
+Averaging pressures and forces shows that the set of laws
+is convex. By nonnegativity a nontrivial segment with a counted
+law in its relative interior uses only its seven trees. This gives
+infinitely many seven-tree laws with positive external pressure,
+a contradiction. Finiteness likewise gives uniqueness on each support.
+\end{proof}
+
+\paragraph{Certificate.}
+The list \texttt{seven-laws.txt} records the pressure pair,
+seven masses and seven tree masks for every law.
+A separate exact check in \texttt{check\_catalog.py} validates
+the trees, the terminal forces in the original coordinates and
+the distinctness of the supports. Completeness uses the preceding
+exhaustion. Neither count is needed for the ratio bound.

@@ -1,0 +1,257 @@
+\input{lean-intro}
+
+\paragraph{Conventions.}
+Write \(K=k\) for a run with \(s=0\), and \(K=k+4\) for a run with
+\(s>0\). Here \(0\le k<4\). In the recursive test, lengths and edge pressures are
+scaled by \(40\). The two scalars \(s,t\) are common to the whole
+tree. They may belong to any linearly ordered commutative ring
+containing a nonnegative \(r\) with \(r^2=2\). In
+\texttt{Lattice.lean} the children are in cyclic order after the
+missing colour, and \emph{the first leaf} is the anchor. The last
+leaf has lattice index \(a_X\) in a branch \(X\). In a merge
+with middle step \(d\), put the second reflected child at
+\(d-a_X\). At the final join only the second tree is reflected,
+so the shift is \(a_X+d\). These two conventions explain the
+different row numbers and shifts from the preceding search.
+
+\begin{lemma}[Geometric input for the recursive test]\label{eq:geometric-input}
+Under the standing conditions of Section~\ref{eq:reduce}, a choice of
+cherry and a common frame give parameters \(K<8,s,t\) and an instance
+of \texttt{Disk.Diagram} over \(\mathbb R\). Its two leaf counts sum
+to \(m\), its \texttt{buildCost} is \(40S\), and its \texttt{full}
+drawing is the developed tree at scale \(40\), up to a common
+translation and a symmetry of the octagon.
+\end{lemma}
+
+\begin{proof}
+We spell out the passage to the recursive input. Only this direction
+of implication is required.
+
+\paragraph{Frame and parameters.}
+First choose a pure frame. The endpoint \(\lambda=1\) reduces to
+\(\lambda=0\) by rotation through \(135^\circ\) and cyclic relabelling.
+The lattice reduction in Section~\ref{eq:reduce} gives the normalized
+lattice up to a dihedral map. A half-turn can be absorbed by negating
+both lattice indices. If a reflection is needed, apply
+\((x,y)\mapsto(-y,-x)\) to the whole picture and reverse the
+orientation of the abstract disk as well. This swaps colours
+\(0,2\), fixes \(1\), and preserves the positive triple as a set.
+Thus the remaining lattice rotation is clockwise by \(k\pi/4\)
+with \(0\le k<4\). This choice precedes the pressure argument.
+In particular both cyclic orders are read in the new orientation.
+If one transports a previously chosen force assignment under the
+reflection, the new parameter is \(2-r-t\), which interchanges
+the ends of \([q^2,q]\).
+
+Use \(K=k\) at \(s=0\) and \(K=k+4\) otherwise. The routine
+\texttt{halfR} multiplies by \(r/2\) on the coefficients to
+which it is applied. For \(a+br\) with even \(a\) this gives
+\(b+(a/2)r\). The initial coefficients are multiples of ten,
+the rational coefficients after one rotation are still multiples
+of ten, and the second rotation gives \((y,-x)\). Thus all
+divisions through the third rotation are exact. This identifies
+\texttt{point} with \(T\).
+
+For \(s>0\) choose one common \(t\) by Lemma~\ref{rp:loads}.
+The stored demands are \(40F_a(t)\) and the weights are \(40y_e\).
+The supporting normals and \(t\) are unchanged by scaling.
+For \(s=0\) take any \(t\in[q^2,q]\), for example \(q^2\).
+The list of alternatives in \texttt{demandTests} then consists
+of a single empty conjunction. These choices satisfy the seed
+intervals and the common phase test, including \(s=1\).
+
+\paragraph{Components in the disk.}
+Root a proper component at the end of its missing edge.
+The nonleaf part of the embedded tree lies in the open disk.
+An arc in the tree between two leaves separates the disk, so
+disjoint paths joining alternating ends are impossible. The
+two parts of each cut therefore have consecutive leaf blocks.
+At a junction, three disjoint arcs to one leaf of each incident
+branch have the same circular order at the junction and at the
+boundary, by the same separation argument applied to a pair
+of the arcs. The children after the missing arm of colour \(h\)
+thus have colours \(i=h+1,\ j=h+2\) modulo three.
+These conclusions concern the abstract disk and allow several
+marks to have the same development.
+
+Translate the first leaf to zero and apply a half-turn if
+necessary to make the missing arm point along \(U_h\) towards
+the exterior of the component. Half-turns preserve both the
+cyclic order and \(t\). A singleton has its inward direction
+\(3h\), zero cost and credit \(H\). At a merge of children
+\(L,R\), undo the two child half-turns. If \(a_L,a_R\) are
+the stored last indices and \(d\) is the middle boundary step,
+the two first leaves now have indices \(0,v\) with \(v=d-a_L\).
+The new last index is \(v-a_R\). The two old side words are
+shifted by three modulo six, and the directions by four modulo
+eight. These are precisely the updates in \texttt{mix}.
+
+For the arm calculation set
+\[
+ W_0=(1,0),\quad W_1=(-1,1),\quad W_2=(0,-1),\qquad
+ D_i(z)=\det(z,W_i).
+\]
+Then \(\det(W_i,W_j)=1\) in the cyclic order above. Writing
+\(\Delta=J_R-J_L-T(v)=\xi W_i-\eta W_j\), the two raw
+coefficients are \(\xi=D_j(\Delta)\) and \(\eta=D_i(\Delta)\).
+The new root is \(-J_L-\xi W_i\). The actual lengths are
+\(\xi N(W_i),\eta N(W_j)\), giving the factor \(r\) in
+colour one. These are the functions \texttt{diag},
+\texttt{project} and \texttt{cost}. The child bounds in
+\eqref{rp:credit} give the two nonnegative remainders and
+positive lengths in \texttt{Fork.tests}. Their sum is the
+parent credit, in \((0,H]\) by the same bound for the parent.
+
+\paragraph{Actual readings of a rim.}
+In a path from one leaf to its successor each clockwise turn
+is four minus the gap of successive outgoing arms, measured
+in units of \(\pi/4\). Thus the end and middle turns are
+exactly the three additions of \texttt{between} in
+\texttt{mix}. For \(s>0\), the path and boundary side enclose
+a disk. There is no intervening label, and any third arm
+entering this region would have to reach such a label.
+The angle sum counts the full lifted angles. To see this,
+subdivide along the path and the old triangulation and
+triangulate the resulting pieces within the old faces.
+Interior subdivision vertices have total angle eight, and
+extra straight boundary vertices have angle four. Summing
+triangle angles and using Euler's formula gives the ordinary
+polygon angle sum even when its development overlaps itself.
+In particular the two end angles sum to the recorded turn
+\(\tau\).
+
+For a directed gap in sector \(g\) with inward directions \(d,d'\),
+let \(\ell=[d-g-1]_8\) and \(b'=[g+4-d']_8\).
+The actual excess \(p=(\tau-1-\ell-b')/8\) is a nonnegative
+integer. If \(z\) turns occur at the first end, the second
+end contributes \(b'+8(p-z)\) to the next \texttt{carry}.
+All \(0\le z\le p\) are tried. At an interior leaf the number
+of triangles is
+\[
+   \texttt{spikes}(K,g,\texttt{carry}+\ell+1)+6z.
+\]
+Indeed the lifted sweep starts strictly in sector \(g\) and
+ends at the backward spoke. Each intervening occupied sector,
+including that last one, contributes exactly one step in the
+cyclic list of spokes. Returning to the same sector after a
+revolution counts six steps. This proves the formula even
+for repeated rays of the developed fan. Indeed for every nonnegative \(a\),
+\[
+  \texttt{spikes}(K,g,a+8)=\texttt{spikes}(K,g,a)+6,
+\]
+since the eight consecutive residues contain each of the
+six occupied sectors once. The first and last counts
+are never tested. Each actual block therefore supplies an
+alternative of \texttt{readings}. The reading may be chosen
+separately at each node, always with the same \(s,t\).
+
+\paragraph{Why ear tests keep this reading.}
+Keep the two ends of the block and all outside marks. There
+are always at least three surviving vertices. Hence a known
+interior count cannot be zero. If it is one, the neighbours
+\(a,c\) of the ear \(b\) are its two remaining neighbours
+in the triangulation. When the side from \(a\) to \(b\)
+has index \(j\), positive orientation and the elementary
+triangle give \(j+2\) for \(bc\) and \(j+1\) for \(ac\)
+modulo six. Removing the ear subtracts one triangle from
+each neighbour. Only the two ends can have dummy counts.
+
+The residual demand at a vertex is the sum of its incident
+weights times the outward normals on the remaining edges.
+At \(b\) the two normals are independent. If the proposed
+quotients pass the determinant and vector checks in
+\texttt{eraseEar}, evaluation at the actual \(t\) gives the
+two actual weights by uniqueness. Adding their contributions
+at \(a,c\) with the signs shown in that routine preserves
+the residual invariant, since the reverse normals have
+opposite signs. Failure of the quotient check leaves this
+reading with no further restrictions.
+
+For consecutive surviving vertices \(a,b\), the fields
+\texttt{used} and \texttt{count} at \(a\) record the sum
+of deleted weights on the original interval \([a,b]\)
+and the number of deleted vertices in its interior.
+The edge \(ab\) is still present. Adding its weight to the
+stored sum gives at most \(H(\texttt{count}+1)\) by
+\eqref{rp:cap} and nonnegativity. The same holds on
+\([b,c]\). These edge sets are disjoint, and the updated
+count is the sum of the old counts plus one. Each added
+weight also lies in \([0,H]\). Thus the whole conjunction
+for this reading holds. The scan order is immaterial.
+These assertions hold for every scan step, including a
+stop when there is no known ear. Each successful deletion
+reduces the number of surviving leaves, so the initial
+list length suffices as a recursion bound. This supplies
+the existential witness in \texttt{HasForces} and finishes
+the induction for \texttt{Build}.
+
+\paragraph{Joining and projecting.}
+A trivalent tree with \(m\ge4\) leaves has \(m-2\) junctions,
+so some junction has two leaf neighbours. Its third edge
+goes to a junction. Cutting it gives \(X,Y\) with \(2,m-2\)
+leaves of the same missing colour \(h\). Keep \(X\) and
+undo the half-turn on \(Y\) relative to \(X\). The shift
+is \(v=a_X+d\) and the return step is \(a_Y-v\).
+Thus \texttt{Eligible} and \texttt{returns} hold. Put
+\(M=T(v)-J_X-J_Y\). Then \(D_h(M)=0\) and
+\(D_{h+1}(M)N(W_h)\) is the positive bridge length, with
+the index taken modulo three. The two credit bounds give
+\texttt{admissibleBar}. This completes \texttt{Diagram}.
+Its cost is the sum of the scaled arms, since each is
+inserted once. The same induction applies to
+\texttt{Spec.draw} and \texttt{full}, which attach exactly
+the segments just constructed.
+\end{proof}
+
+The cost bound in the standing conditions excludes the strict
+alternative of \texttt{Disk.six\_or\_strict}. In \texttt{IsModel},
+every reference mark and every unoriented reference edge occurs.
+Their coordinates in \(\mathbb Z[r]\) evaluate injectively over
+\(\mathbb R\) by irrationality of \(r\). The six reference marks
+and nine reference edges are separately distinct, so the list
+lengths force equality of the two sets with no repetitions.
+Dividing the comparison by \(80\) cancels the factor \(40\)
+and the extra factor two in \texttt{normalize}. This gives
+Lemma~\ref{eq:unit}.
+
+\paragraph{Why this is exhaustive.}
+A table entry records the entire rooted construction, positions,
+credit, boundary data and two closed intervals. The Python files
+propose these entries and pointers to short proofs. Structural tests check colours, lengths of lists and the
+return step directly. For an arithmetic exclusion,
+\texttt{Warrant.lean} checks an incompatible pair of affine
+inequalities, with strictness retained. To certify an
+interval endpoint, one either reads the corresponding inequality or
+adjoins its strict negation and exhibits such a pair.
+\texttt{Linking.lean} proves closure by induction on the derivation.
+Each leaf is covered. For two covered children, the complete product
+of rows and all six possible steps are tested, with only certified
+incompatibilities omitted. Every admitted parent is covered at its
+actual parameters. This argument does not use the greatest depth or
+size reached in the search. \texttt{Measured.lean} independently sums
+arm lengths and proves the identity between cost and credit by
+induction.
+
+\paragraph{Statement and witnesses.}
+The theorem \texttt{Disk.six\_or\_strict} gives either cost
+strictly greater than \(H(m-1)\) or equality with
+\(m=6\), \(s=1\) and the six marks and nine segments of the model.
+The latter comparison uses twice a compass isometry followed by a
+translation, so its target is \(80P_6\). The two linear maps are
+\((x,y)\mapsto(\pm r(x+y),r(x-y))\) and the translations are \(80b\)
+for \(K=6\) and zero for \(K=7\).
+Theorem \texttt{Disk.both\_examples} gives actual admissible
+derivations in both modes with \(t=3r-4\).
+The checks use ordinary kernel reduction in Lean 4.37.1. See the
+separate \texttt{Lean-Unit-Diagrams} archive for the statements,
+input files, regeneration procedure and axiom reports.
+
+\paragraph{Comparison of the computations.}
+The program \texttt{row\_bridge.py} decodes the 398 stored
+rows in Lean and matches them to two enumerations with
+different conventions for anchoring a subtree. It compares
+the two enumerations on \(2{,}260\) individual readings of
+the ear conditions. Of these, \(1{,}901\) are infeasible.
+The match checks the change of coordinates and the pressure
+intervals. The full formal proof includes both the induction
+for closure and the geometric reduction leading to it.

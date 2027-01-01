@@ -1,0 +1,38 @@
+\begin{lemma}[Sharp separation of nonadjacent vertices]\label{ord:nonedge}
+In a complex of octagonal unit triangles with its intrinsic metric,
+any two distinct vertices in the same component that share no face
+are at distance at least \(3-r\). This is sharp even for an embedded
+four-vertex disk.
+\end{lemma}
+\begin{proof}
+Work in unscaled coordinates and set \(h=1-q/2\). We first show that
+on any triangular face each barycentric coordinate \(\lambda\)
+satisfies
+\[
+ h\,|\lambda(x)-\lambda(y)|\le N(x-y).
+\]
+Normalize this face as above, with \(0\le p\le q/4\), and put
+\(c=1-qp\) and \(\delta=\det(a,b)\). Direct expansion gives
+\[
+ \delta-hc=(1/2-q)p+(1+q^2)p^2\ge0.
+\]
+For each of \(e=a,b,b-a\) one has
+\[
+ \max(|e_1|,|e_2|)\le c,\qquad |e_1|+|e_2|\le r c.
+\]
+Indeed these are linear bounds in \(p\) on this interval and hold
+at both endpoints. Evaluating the determinant on the eight vertices
+of the unit ball thus gives \(|\det(e,z)|\le cN(z)\).
+Taking \(e\) opposite the vertex of \(\lambda\), the absolute
+change of this coordinate equals
+\(|\det(e,x-y)|/\delta\), proving the estimate.
+
+For nonadjacent vertices \(i,j\), use their global piecewise affine
+hat functions \(\lambda_i,\lambda_j\). On each face at most one is
+nonzero. Hence \(h(\lambda_i-\lambda_j)\) is 1-Lipschitz along each
+face and therefore in the intrinsic metric, even when the development
+overlaps itself. Its endpoint values differ by \(2h=3-r\).
+The two unit triangles with common base \((0,0),(1,0)\) and tips
+\((1/2,\pm h)\) achieve equality along the vertical segment joining
+the tips.
+\end{proof}

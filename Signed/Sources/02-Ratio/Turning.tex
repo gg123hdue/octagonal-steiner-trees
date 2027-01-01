@@ -1,0 +1,178 @@
+\section{Turning and leaf order on the abstract disk}\label{app:secants}
+
+Here are details behind the two order and angle tests for a unit disk.
+The argument permits repeated turns in a boundary fan and arbitrary
+overlap of the developed faces. Measure angles in units of \(\pi/4\).
+
+\begin{lemma}\label{lem:secants}
+Triangulate an oriented polygonal disk with every vertex on its
+boundary. Suppose each developed triangle is positive and adjacent
+triangles agree on their common side. Consider an embedded trivalent
+tree on the disk whose leaves are exactly those vertices. Its edges
+are straight in development, have finite subdivisions into face
+segments, and meet vertices only at prescribed endpoints. Suppose the
+three outgoing directions at each junction, in local positive order,
+have successive angular gaps strictly between zero and four.
+Then the following statements hold.
+\begin{enumerate}
+\item The leaf order determined by the junction orders agrees with
+the positive boundary order.
+\item Let \(a,b\) be consecutive vertices in that order. Along the
+tree path from \(a\) to \(b\), let \(\tau\) be the total clockwise
+turn. Let \(s\) be the angle in the fan at \(a\) from the boundary
+side \(ab\) to the first arm, and \(t\) the angle in the fan at \(b\)
+from the final arm pointing back into the tree to \(ba\). Both fan
+angles are read counterclockwise, using the actual incident faces.
+Then \(\tau=s+t\) in \(\mathbb R\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Place the boundary vertices in positive order at \((i,i^2)\),
+\(1\le i\le m\), and extend affinely on each triangular face.
+This gives an injective comparison map. Indeed, deleting an ear and
+then inserting it again glues a triangle on the other side of an
+exposed chord of a convex polygon, with only the chord in common.
+The cyclic order is preserved in every triangle. Equivalently, give
+an oriented side weight \(+1\) for increasing indices and \(-1\)
+otherwise. Interior sides cancel. The boundary has weight \(m-2\),
+so all \(m-2\) triangles have weight \(+1\). At each comparison
+vertex the tangent to the parabola places all other points of the
+closed polygon strictly in one open half-plane.
+
+\paragraph{Counting turns.}
+For a nonzero vector \(x\) let \(\rho(x)\in[0,4)\) be its bearing
+modulo four. Let \(H(x)\) be the indicator of the upper half-plane
+including the positive horizontal ray and excluding the negative one.
+Set
+\[
+ C(x,y)=[H(x)\ne H(y)]\,\operatorname{sgn}\det(x,y).
+\]
+This is antisymmetric, unchanged by reversing both vectors or scaling
+either positively, and additive on any open semicircle. Indeed, if
+\(\det(h,x),\det(h,y)>0\), then
+\(C(x,y)=C(h,y)-C(h,x)\). For nonopposite rays the shorter signed
+turn, positive counterclockwise, equals
+\[
+                   4C(x,y)+\rho(y)-\rho(x).
+\]
+This follows by taking the two bearings in the same interval of
+length less than four and counting the intervening multiples of four
+with the indicated endpoint convention.
+
+Write \(F_T\) for the positive linear part of the passage from
+developed face \(T\) to the comparison face. There are
+integer-valued functions \(g_T\) satisfying \(g_T(-x)=g_T(x)\) and
+\begin{equation}\label{eq:secant-gauge}
+ C(F_Tx,F_Ty)-C(x,y)=g_T(y)-g_T(x).
+\end{equation}
+They can be chosen to agree in the direction of each shared side.
+Indeed, denote the left side by \(\Delta_T(x,y)\).
+The identity \(C(-x,y)=C(x,y)-\operatorname{sgn}\det(x,y)\)
+makes \(\Delta_T\) invariant under reversing either vector.
+Fix \(h\ne0\) and take \(g_T(x)=\Delta_T(h,x)\).
+Reverse \(x,y\) separately to put both strictly to the left of
+\(h\), then use the semicircle formula twice. A vector parallel
+to \(h\) gives the same identity by scaling and reversal.
+Add constants to the \(g_T\) along the dual tree of the triangulation
+to obtain the asserted agreement.
+
+Equation~\eqref{eq:secant-gauge} still holds for an incoming
+vector \(x\) in \(T\) and an outgoing vector \(y\) in \(T'\),
+using \(F_{T'},g_{T'}\) on \(y\), if the path crosses their
+common side. Orient that side by \(h\) so both vectors lie to its left.
+Apply the semicircle formula on both disks and cancel the common
+value on \(h\). If either vector follows the side, it can be assigned
+to either face, with the same image and correction. Subdividing an
+edge at a seam therefore incurs zero developed turn even if its
+comparison image bends.
+
+\paragraph{A rectangle of secants.}
+For a directed comparison chain \(P\) set
+\[
+ V_z(P)=\sum_{[i,j]\in P} C(i-z,j-z),
+\]
+where \(z\) is off the chain. For disjoint chains \(P:a\to b\)
+and \(Q:c\to d\),
+\begin{equation}\label{eq:secant-grid}
+ V_a(Q)+V_d(P)=V_b(Q)+V_c(P).
+\end{equation}
+For two disjoint closed segments strict separation puts all four
+secants from the first segment's endpoints to the second's in an
+open semicircle. The formula follows by additivity, then by summing
+over segment pairs. If \(z\) is a comparison vertex, every chain
+avoiding it has \(V_z\) equal to the single count between its
+endpoint directions, by the tangent half-plane.
+
+\paragraph{Order at a junction.}
+Take the three comparison branches from one junction \(o\) to
+leaves \(a,b,c\), one in each component after deleting \(o\).
+Write the first two as \(P=P_1P'\), \(Q=Q_1Q'\), with initial
+vectors \(u,v\), respectively. Then
+\[
+ C(-u,v)=V_a(Q)-V_b(P)+V_o(P')-V_o(Q').
+\]
+To see this, split the turn from \(-u\) to \(v\) at \(v-u\),
+giving \(V_{o+u}(Q_1)-V_{o+v}(P_1)\). Apply
+\eqref{eq:secant-grid} to \(P',Q\) and to \(P_1,Q'\).
+Cyclic summation cancels the tails. The resulting count is
+\[
+ C(c-a,b-a)+C(a-b,c-b)+C(b-c,a-c).
+\]
+It equals \(-1\) for positive orientation of the three leaves
+and \(+1\) for negative orientation. Indeed for three rays in
+positive cyclic order with all three gaps less than four, the
+three successive counts sum to two, since the rays cannot all
+belong to one half-plane with the stated endpoint convention.
+Negating the first argument of each count subtracts three.
+Apply this to the three consecutive sides of a positive triangle
+and use antisymmetry for the reversed order.
+
+The cyclic sum at \(o\) is unchanged on passing to the comparison
+map by \eqref{eq:secant-gauge}, since \(g_T(-x)=g_T(x)\).
+It is \(-1\) in the positive order of the developed junction rays.
+The three leaves thus have that same order. Every triple of
+distinct leaves has a unique such median junction, and its order
+in the recursive traversal of the tree is the order of the three
+branches there. This proves the first assertion.
+
+\paragraph{A path between leaves.}
+At every junction of the path between consecutive leaves \(a,b\),
+the outgoing rays toward \(a,b\) occur in that positive order
+before the third branch. Otherwise a leaf of the third branch
+would intervene. Thus the developed path turns clockwise there by
+four minus the angle between those rays.
+
+Let a simple comparison path from \(a\) to \(b\) have successive
+edge vectors \(e_1,\ldots,e_k\). Let \(E,F\) omit respectively
+the first and the last edge. Then
+\[
+ \sum_{i<k}C(e_i,e_{i+1})=V_a(E)+V_b(F).
+\]
+For one edge both sides vanish. For the induction step, split
+\(C(e_1,e_2)\) at \(e_1+e_2\), obtaining the view of the second
+edge from \(a\) plus that of the first edge from the end of the
+second. Apply \eqref{eq:secant-grid} to the first edge and the
+chain starting after the second, and use induction on \(E\).
+The endpoint half-planes now give
+\[
+ C(b-a,e_1)+\sum_{i<k}C(e_i,e_{i+1})+C(-e_k,a-b)=0.
+\]
+Set \(\psi_T(x)=\rho(x)-4g_T(x)\).
+By \eqref{eq:secant-gauge} every local developed turn is four
+times the corresponding comparison count plus the final
+\(\psi\) minus the initial \(\psi\). The same formula gives a
+whole endpoint fan angle. Sum over its successive triangle corners,
+including the part of the actual first or last triangle cut by the
+tree arm. The comparison counts telescope by the tangent half-plane,
+while the corrections agree on all shared rays. Since \(\psi\)
+is even, the three terms of the displayed identity, multiplied by
+four and corrected in this way, give \(s,-\tau,t\), respectively.
+All corrections cancel, proving the real equality.
+\end{proof}
+
+In particular, in the generic lattice case the two endpoint angles
+\(1+A-\epsilon\) and \(B+\epsilon\) give
+\(\tau=1+A+B\), including any complete turns. No assumption on the
+number of vertices or on the number of sides crossed by the path
+enters this argument.

@@ -1,0 +1,403 @@
+\subsection{Pressures for an entire equality network}\label{rp:joint}
+
+Fix an admissible assembly of \(s\) blocks as in
+Theorem~\ref{eq:assembly}. An MST is \emph{compatible} with it if
+it is a union of spanning trees of the individual contact graphs.
+A \emph{pressure law} for its network is a probability measure on
+terminal MSTs for which the following equilibrium is possible.
+Choose supporting covectors on the arms of every block tree,
+oppositely on reversal, balancing at the free junctions.
+At each terminal the sum of the supports pointing into its blocks
+must equal
+\[
+       \sum_{a b} y_{ab} g_{ab},\qquad
+ y_{ab}=\alpha\Pr(ab\text{ belongs to the MST}),\qquad
+       g_{ab}\in\partial N(p_b-p_a)
+\]
+at \(a\), with \(g_{ba}=-g_{ab}\). The sum is over edges at \(a\).
+The definition concerns the specified network, even when the same
+terminal set admits several networks.
+
+\begin{theorem}[The law on a prescribed assembly]\label{rp:couple}
+Among pressure laws supported on compatible MSTs, the
+marginal on each block must be a law for its six-point
+equilibrium. Conversely any
+joint distribution with these marginals works. The minimum number of
+trees in the support is five for every \(s\).
+There are \(4^s2^{s-1}\) such minimum laws on labelled terminals.
+\end{theorem}
+
+\begin{proof}
+For each incidence of a block \(B\) and a terminal \(a\), subtract
+the weighted sum of contact normals within \(B\) from its inward
+arm support at \(a\). These vector differences sum to zero at
+each terminal by assumption. They sum to zero on each block too,
+by balance at its junctions and cancellation along each edge.
+A function on the edges of a finite tree with zero sum at every
+vertex vanishes, by successively removing leaves. Apply this to the
+incidence tree. Thus each block separately satisfies the six-point
+equations. Conversely the block equations add at each terminal.
+
+Projection onto a single block requires at least five atoms.
+The five masses of Theorem~\ref{rp:sparse} are the same on every
+block after division by \(20\alpha\), regardless of scale. Couple
+them by using one common row for all blocks. The union in each row
+is an MST by Theorem~\ref{eq:assembly}. In any five-atom coupling
+the projection onto each block is bijective on the support, so none
+of these five masses can be subdivided. Choose one of the four local
+laws on each block. Three masses are distinct and occur once, while
+\(d/(20\alpha)\) occurs twice. Match those two rows to the rows of
+the first block in either order independently on the remaining
+\(s-1\) blocks. Each choice is recovered from the joint law.
+\end{proof}
+
+\subsection{When an edge outside the assembly can carry pressure}
+\label{rp:cross}
+
+The contact graphs of a prescribed assembly may omit edges
+that can occur in an MST. We give a finite linear test that determines whether
+the terminal forces can use any of the extra pairs. It also
+determines every possible direction of their pressures at zero.
+
+Call a pair \(e=ab\) \emph{external} if its incidence path
+\(\mathcal B_e\) visits at least two blocks and
+\[
+                 N(p_b-p_a)=l_e:=\max_{B\in\mathcal B_e} l_B ,
+\]
+where \(l_B\) is the scale of \(B\). In this notation
+\(\mathcal B_e\) records just the blocks on the path.
+These are precisely the possible noncontact edges of MSTs, by the cycle exchange
+criterion applied to a compatible MST. A pair in a single block that is not a contact is too
+long. Orient each external pair once. In a path block \(B\)
+write \(v_{eB}\) for the displacement from its entry to its exit.
+Set \(v_{eB}=0\) off that path.
+
+Let \(\mu_e\ge0\) be a proposed external pressure, and let
+\(f_e\) be its force at the initial terminal. Thus
+\[
+      f_e\in\mu_e\,\partial N(p_b-p_a).
+\]
+This is a linear condition by splitting \(\mu_e\) between the
+endpoints of the supporting face, which may be a singleton.
+For \(B\) put
+\[
+              X_B=\frac1{l_B}\sum_e f_e\cdot v_{eB}.
+\]
+
+\begin{theorem}[External pressures]\label{rp:cone}
+There is a pressure law with external pressures and forces
+\((\epsilon\mu_e,\epsilon f_e)\) for some \(\epsilon>0\)
+if and only if there are numbers \(z_{eB}\) with
+\begin{equation}\label{rp:route}
+\begin{split}
+ &z_{eB}\ge0,\qquad
+ z_{eB}=0\quad\text{unless }B\in\mathcal B_e\text{ and }l_B=l_e,\\
+ &\sum_B z_{eB}=\mu_e,\qquad \sum_e z_{eB}=X_B .
+\end{split}
+\end{equation}
+If feasible, every sufficiently small positive \(\epsilon\)
+works. The individual contact pressures and inward arm supports
+are unique given these external data and \(\epsilon\).
+\end{theorem}
+
+\begin{proof}
+For the linear balance calculation first set \(\epsilon=1\).
+Distribute an external force along its path, adding \(f_e\) at
+the entry to each block and \(-f_e\) at its exit. Intermediate
+contributions cancel. As in Theorem~\ref{rp:couple}, the incidence
+tree then forces the equations to hold on each block separately
+with these additional terms.
+
+On one block the nine internal pressures and the scalar \(a\)
+in \(A=(a,1)\) in the model frame give ten scalar unknowns.
+The six vector differences of arm supports and internal demands
+have zero sum and thus range in a ten-dimensional space.
+This affine map is bijective. Indeed the work calculation and
+successive substitutions for the six-point model gave a unique
+zero even without any interval restrictions. Its linear part is
+therefore invertible. For any prescribed external forces the
+internal data are unique and depend affinely on the forces.
+For small perturbations the arm supports remain admissible.
+At zero they are in the relative interiors of their supporting
+sides, as in Lemma~\ref{sn:fixed}.
+
+Pair the block equations with the negatives of the terminal
+positions and sum. The arm terms give the block length by internal
+balance and the defining support equalities. Each contact
+contributes \(l_B\) times its pressure. Consequently
+\begin{equation}\label{rp:deficit}
+       \sum_{ab\text{ contact in }B}y_{ab}=5\alpha-X_B .
+\end{equation}
+With forces scaled by \(\epsilon\) the deficit becomes
+\(\epsilon X_B\).
+
+To see necessity, fix a compatible MST \(T_0\). For each MST \(T\)
+there is a bijection matching its edges to edges of \(T_0\) on
+their corresponding paths. This is the graphic case of
+Brualdi's one-sided basis exchange theorem
+\cite[Corollary~2, p.~165]{rp:Brualdi}. Indeed, the union of the paths for
+any \(k\) edges has at least \(k\) edges. It connects the endpoints
+of a forest of rank \(k\), so the marriage theorem applies.
+For completeness, the finite matching principle follows by induction.
+A proper nonempty family with equality can be matched first and
+its neighbours removed, since the remaining subfamilies still
+satisfy the inequalities by taking unions. In the absence of such
+a family any one pair can be selected and removed.
+The matched lengths are at most the original lengths and the two
+totals agree, so every match preserves length.
+Every contact is matched in its own block, and an external edge
+is matched to a maximum-scale block on its path.
+Average these matches with mass \(\alpha\) times the probability
+of \(T\). By \eqref{rp:deficit} the mass supplied by external
+edges to \(B\) is \(\epsilon X_B\). Divide their match masses by
+\(\epsilon\) to get \eqref{rp:route}.
+
+For sufficiency we need room to adjust the contact marginals.
+The six-point vector \(y/\alpha\) lies in the interior of the
+convex hull of contact trees relative to the hyperplane of sum
+five. To see this, for a proper vertex set of size \(j\ge2\)
+the largest sum of internal masses \(20y_e\) is
+\[
+\begin{array}{c|cccc}
+ j&2&3&4&5\\ \hline
+ \max&5+5r&25+5r&40+5r&50+10r .
+\end{array}
+\]
+These values follow by grouping the subsets of the six labels
+by size in the displayed nine-edge table. Each is strictly less
+than \(20\alpha(j-1)\), and every contact has positive pressure.
+If a nonconstant linear objective on the edges were maximized
+there, each maximizing tree would span every component of the
+maximum-coefficient edges using such edges, by exchange.
+A proper nonsingleton component would force equality in one
+of the strict bounds. A connected maximum-coefficient graph
+would force zero mass on every smaller edge. Both are impossible,
+which proves interiority by separation.
+
+For each \(z_{eB}>0\), put mass \(\epsilon z_{eB}\) on an MST
+obtained from \(T_0\) by inserting \(e\) and removing one edge
+of its path in \(B\). Such an edge exists and has length \(l_e\).
+Put \(Z=\sum_e\mu_e\). The residual total mass available is
+\(\alpha-\epsilon Z\). Subtract the contact contributions of
+the trees just used from the unique internal solution. In each
+block the remaining vector has sum \(5(\alpha-\epsilon Z)\)
+by \eqref{rp:route} and \eqref{rp:deficit}. Dividing it by
+\(\alpha-\epsilon Z\) gives a vector converging to the interior
+point just established. For sufficiently small \(\epsilon>0\)
+each vector can therefore be realized on its block. Take the
+product of these laws to distribute the residual mass on
+compatible trees. Dividing the whole measure by \(\alpha\)
+completes the construction.
+\end{proof}
+
+\paragraph{Two consequences.}
+Normalize \(\sum_e\mu_e=1\) in the test to decide whether
+any law can use an external edge. If the system is infeasible,
+all contact pressures are fixed and every law is supported on
+compatible trees. Indeed an MST consisting only of contacts must
+use five edges in each block, by acyclicity and the total count.
+For just one proposed edge with unit pressure and support \(g\),
+the test says that \(g\cdot v_{eB}\) must be nonnegative on
+maximum-scale blocks and zero on smaller blocks. The required
+sum is automatic by telescoping.
+
+
+\subsection{All magnitudes, and a two-block example}\label{rp:quad}
+There is a complementary test at a \emph{specified} magnitude.
+Compute the internal variables by the affine equations in the
+proof of Theorem~\ref{rp:cone}. Check all arm intervals, all
+pressure signs and
+\begin{equation}\label{rp:poly}
+ \sum_e y_e=\alpha(|P|-1),\qquad
+ \sum_{e\subset U}y_e\le\alpha(|U|-1)
+             \quad(\varnothing\ne U\subset P),
+\end{equation}
+where now \(e\) runs over contacts and external pairs together
+and \(y_e\) includes their proposed external masses.
+
+These tests are necessary and sufficient. Indeed, Edmonds' graphic base
+inequalities~\cite[pp.~129, 132]{rp:Edmonds} give a convex combination of spanning trees after
+division by \(\alpha\). To recall the proof, for any linear
+objective sort the edges by decreasing coefficient. On every
+prefix, summing the inequalities over the connected components
+bounds the normalized mass by the rank of that prefix, the
+number of edges in a maximal forest. The greedy tree reaches
+all these bounds simultaneously. Summing by parts and using the
+total mass shows that no linear objective separates the vector
+from the tree polytope. Moreover summing the work identities
+\eqref{rp:deficit}, using
+\(\sum_B f_e\cdot v_{eB}=y_e l_e\), gives
+\[
+                   \sum_e y_e l_e=\alpha M(P),
+\]
+with \(l_e=l_B\) on contacts. Thus every tree used with positive
+mass is an MST.
+
+One may replace all subset inequalities by a polynomial number
+of linear constraints by Martin's extended formulation
+\cite{rp:Martin}. See also~\cite[\S2.1]{rp:Kaibel}
+and~\cite[\S5.2]{rp:FFGT}.
+For each possible root separately, split
+each mass \(y_e\) nonnegatively between its endpoints so that
+the root receives zero and every other vertex receives
+\(\alpha\). A tree law yields such splits by orientation away
+from the root. Conversely, rooting in \(U\) bounds the mass
+of all edges inside \(U\) by the total received there.
+This recovers \eqref{rp:poly}. Consequently the complete
+feasible set, including the external forces, is the projection
+of a polytope described by \(O(|P|^3)\) linear constraints.
+
+
+\begin{theorem}[Two independent external pressures]\label{rp:eleven}
+Take \(P_6-c\), with labels \(0,\ldots,5\), and the reflected
+block \(\phi(P_6)\), with labels \(2,6,7,8,9,10\) in this order,
+where
+\[
+            \phi(x,y)=(u(x-y),-u(x+y)).
+\]
+The two blocks share label \(2\) at zero. There are two external
+pairs \(47,06\). The possible values \(x=y_{47}\), \(y=y_{06}\)
+are exactly the quadrilateral
+\begin{equation}\label{rp:xy}
+\begin{split}
+ x,y&\ge0,\\
+ (2r-2)x+(6r-4)y &\le 4\alpha-2,\\
+ (1+r)x+(2-r)y &\le (3-r)/5.
+\end{split}
+\end{equation}
+In particular the greatest possible expected number of
+external edges in a pressure law is \(r/(4\alpha)\).
+\end{theorem}
+
+\begin{proof}
+Since \(\phi(b)=-b\), \(\phi(c)=c-b\), direct substitution
+in \(N\) gives separation one and precisely the two indicated
+cross pairs at distance one. Figure~\ref{rp:pic} shows the
+contacts. From \(4\) to \(7\) the displacement is \(-b\).
+Its supporting covector \((-q,-1)\) takes value \(1/2\) on
+both parts of the incidence path. From \(0\) to \(6\) the
+displacement is \(c-b\), and \((-1,-q)\) takes values
+\(1-u,u\). Thus all nonnegative directions pass the small
+pressure test.
+
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.55cm,y=1.55cm]
+\foreach \i/\x/\y in {0/.60355/-.75,1/.95711/.10355,2/0/0,
+3/.35355/.85355,4/-.60355/.75,5/-.25/1.60355,6/-.35355/-.85355,
+7/-.95711/-.10355,8/-1.31066/-.95711,9/-1.91421/-.20711,10/-2.26777/-1.06066}{
+ \coordinate (v\i) at (\x,\y);
+}
+\draw[thick,black!60] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)
+(v0)--(v2)--(v4) (v1)--(v3)--(v5)
+(v2)--(v6)--(v7)--(v8)--(v9)--(v10)
+(v2)--(v7)--(v9) (v6)--(v8)--(v10);
+\draw[very thick,red!67!black,densely dashed]
+ (v4)--node[left=1pt] {\(x\)}(v7)
+ (v0)--node[below=1pt] {\(y\)}(v6);
+\foreach \i in {0,...,10}
+ \node[circle,draw=black!70,fill=white,inner sep=0.9pt,
+ minimum size=11.5pt,font=\footnotesize] at (v\i) {\(\i\)};
+\end{scope}
+\begin{scope}[shift={(3.9cm,-1.46cm)},x=22cm,y=13cm]
+\draw[->] (0,0)--(.169,0) node[right] {\(x\)};
+\draw[->] (0,0)--(0,.353) node[above] {\(y\)};
+\filldraw[fill=blue!8,draw=blue!58!black,thick] (0,0)--(.131371,0)
+ --(.060189,.293365)--(0,.304482)--cycle;
+\draw[red!67!black,densely dashed] (.018,.33555)--(.153,.20055);
+\foreach \x/\y/\i/\side in {0/0/O/below left,.131371/0/X/below,
+.060189/.293365/C/above right,0/.304482/Y/left}
+ \fill (\x,\y) circle (1.5pt) node[\side] {\(\i\)};
+\node[font=\footnotesize] at (.05,.126) {feasible};
+\end{scope}
+\end{tikzpicture}
+\caption{A wheel with four added vertices. The dashed edges
+carry pressures \(x,y\). At right the dashed supporting line
+\(x+y=r/4\) meets the feasible region only at \(C\).
+The axes use different scales.}\label{rp:pic}
+\end{figure}
+
+
+For either block, write a contact pressure as its value at
+zero plus \((U x+V y)/4\). The coefficients in local label
+order are as follows. Each column is checked by substitution
+in the six equations, moving the extra forces along their
+paths as in Theorem~\ref{rp:cone}. In both frames the arm
+parameter is \(a=(3-2r)x+(4-3r)y\).
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{P_6-c}&\multicolumn{2}{c}{\phi(P_6)}\\
+ ij& U&V&U&V\\ \hline
+ 01& 2r-2&6r-4&2r-6&2r-4\\
+ 02& 2-2r&-2r&2-2r&-2r\\
+ 12& 1-r&-2-r&1+r&2-r\\
+ 13& 1&4-r&1-2r&4-r\\
+ 23& 2r-6&2r-4&2r-2&2r-4\\
+ 24& 1-2r&-r&1&-r\\
+ 34& 1+r&2-r&1-r&2-r\\
+ 35& 2-2r&4-2r&2-2r&4-2r\\
+ 45& 2r-2&2r-4&2r-2&2r-4
+\end{array}
+\]
+The constraints on \(\{0,1\}\) and \(\{3,4,5\}\) in
+\eqref{rp:poly} give exactly the two sloping sides of
+\eqref{rp:xy}. Their two intercepts on the boundary of the
+feasible region, together with their intersection, are
+\[
+ X=(4r/5-1,0),\quad Y=(0,(5+4r)/35),\quad
+ C=\left((15r-17)/70,(34+5r)/140\right).
+\]
+
+It suffices to check the origin \(O\) and these three points.
+The table gives nonnegative pressures, total \(10\alpha\)
+and \(|a|\le q^2\) at each. The following short certificate
+verifies all subset inequalities without scanning subsets.
+
+Remove a vertex of degree two with incident masses \(s,t\),
+adding \(s+t-\alpha\) to the edge between its neighbours.
+Whenever \(s,t\le\alpha\le s+t\) this is a valid sufficient
+test. Indeed a subset omitting the removed vertex can only
+gain mass in the smaller graph. A subset containing it and
+both neighbours loses exactly \(\alpha\). With at most one
+neighbour it loses at most \(\alpha\), and the singleton
+case is immediate. Delete \(5,10,9,8\) successively.
+This leaves the wheel with hub \(2\) and cyclic rim
+\((0,1,3,4,7,6)\).
+
+Number the rim positions from \(0\) to \(5\), and call their
+spoke masses \(s_i\) and their masses to the next position
+\(b_i\). Assign \(p_i\) of \(b_i\) to its initial vertex and
+the rest to the next one, taking
+\[
+ p_5=u y,\qquad
+ p_i=\alpha-s_i-b_{i-1}+p_{i-1}\quad(0\le i\le4).
+\]
+The sixth equation follows by the total mass. In particular
+\(p_3=x/2\). The following extrema over \(O,X,Y,C\) follow by
+the indicated additions from the table.
+\[
+\begin{array}{c|cc}
+ &\min&\max\\ \hline
+ s,t,s+t-\alpha\ \text{at deletion}& 2r/5-1/2 & (79+24r)/140\\
+ s_i &(8r-3)/70 &(1+r)/4\\
+ b_i&0&\alpha\\
+ p_i&0&(11+6r)/35\\
+ b_i-p_i&0&(71+19r)/140\\
+ \sum_i s_i-\alpha&(6-r)/5&(36+3r)/20
+\end{array}
+\]
+Thus subsets containing the hub satisfy the bounds by the
+assignment with every spoke going to its rim endpoint.
+A proper subset of the rim induces a forest with each edge
+mass at most \(\alpha\). The entire rim has mass at most
+\(5\alpha\) by the last row. This proves sufficiency.
+Finally \(x+y\) is maximized uniquely at \(C\) with value
+\(r/4\). Dividing by \(\alpha\) gives the expectation.
+\end{proof}
+
+The script \texttt{assembly\_check.py} independently recovers
+the affine table by elimination. It checks both the wheel
+certificate and the inequalities over all subsets of the
+eleven labels.

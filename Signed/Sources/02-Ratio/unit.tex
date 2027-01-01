@@ -1,0 +1,587 @@
+\section{Reduction to a unit disk}\label{eq:reduce}
+
+Suppose \eqref{eq:all-disks} fails and let \(m\) be the
+least mark count admitting a strict violation. Necessarily
+\(m\ge3\), since the two-mark bottleneck never exceeds
+the distance between the two marks. Choose \(R>1\) with \(\alpha M_N>R S_X\)
+on a fixed witness. At every sufficiently large \(j\)
+we have \(\kappa_j<R\). Take \(G=G_j\) only for comparing
+labels. Since \(G\ge N\), the same witness has
+\begin{equation}\label{eq:failure}
+                      \alpha M_G(X,A)>R S_X(A).
+\end{equation}
+For this fixed \(j\), choose the smallest label count
+\(n=n_j\) admitting this inequality with at most \(m\)
+marks. Every such violation
+has exactly \(m\) marks, distinct in the quotient.
+Indeed \(M_G\le\kappa_j M_N\), and unmarking a duplicate
+retains both sides.
+
+\paragraph{A positive representative.}
+At this \(n\), metric reduction gives a positive disk
+without changing the labels, up to flips. Otherwise
+cut into smaller pieces as in Section~\ref{ord:sec}.
+Discard unused pieces, or when a cut has marks on both
+sides away from the joint, mark the joint and apply
+\eqref{ds:split}. The comparison costs of the parts sum
+to at least the original one, and their total network
+cost is no larger. Each side uses at most \(m\) marks
+since the other side has at least one mark away from
+the joint. One smaller piece would still violate
+\eqref{eq:failure}. In the resulting reduction a lone segment or point has
+at most two labels, so cannot carry the required distinct
+marks. The same reasoning after
+fan retraction excludes a free label at an extreme
+point of the developed hull. All labels thus develop
+inside the convex hull of the marks.
+
+\paragraph{The extremum.}
+At this \(n\) use all diagrams with \(m\) marks,
+including collapsed faces, with \(S_X(A)\le1\),
+one fixed mark at zero and all Euclidean label radii
+at most two. Maximize \(\alpha M_G(X,A)\) and then the
+sum of squared Euclidean label radii.
+Compactness gives a maximum \(R'>R\), since normalizing
+a violation to cost one puts all radii at most one.
+Every maximizer is itself a violation, so admits a
+positive representation at full label count, has slack
+radii, and has
+\(S_X(A)=1\) by scaling. On this disk every subset \(C\)
+of two through \(m\) labels satisfies
+\[
+                    \alpha M_G(X,C)\le R'S_X(C),
+\]
+strictly for fewer than \(m\) labels. For a smaller set
+use minimality of \(m\) and \(\kappa_j<R\). A better
+set of \(m\) would satisfy \eqref{eq:failure}, so by
+the same radius argument it could be normalized and
+used in the maximization.
+
+An optimal tree cannot pass through a mark in its
+interior. Splitting there gives the two smaller strict
+inequalities contradicting \eqref{ds:split}. If it passes
+through a free label, first mark that label, which
+strictly increases the comparison, then split. Each
+part has at most \(m\) labels in its marked set, again
+a contradiction. By Lemma~\ref{ord:select} select a
+regular uniform minimum, since a cross would give
+\(\alpha M_G<\kappa_j S_X\) by Lemma~\ref{eq:cross}.
+Every motion of Lemma~\ref{ord:motion} gives a
+competitor of cost one. Apply Lemma~\ref{eq:rank} with
+\(\epsilon=0\). The tree is pure and \(n=m\). The active
+arcs triangulate the disk with one common length.
+All this holds for each sufficiently large \(j\).
+In particular \(n_j=m\) before we take a subsequence in
+the comparison index.
+
+\paragraph{The limit.}
+Rescale to common comparison length one. The network
+cost \(S_j\) in \(N\) satisfies
+\[
+                 S_j<\alpha(m-1)/R .
+\]
+The coordinates are bounded by this cost with one mark
+at zero. Pass to a subsequence with fixed triangulation
+and signed tree type. The limiting \(N\)-triangles have
+unit sides and hence positive area. All intrinsic
+bottlenecks in \(N\) are one by continuity and
+\(N\le G_j\le\kappa_j N\). To retain the lifted tree
+choose fixed face itineraries for its arms. There are
+finitely many choices since a straight arm avoiding labels
+crosses a transversal diagonal at most once, and if it
+follows a diagonal it stays on it until an arm endpoint.
+An arm cannot pass a diagonal endpoint in its open part.
+The dual graph of triangles is a tree, so an itinerary
+uses a simple path of faces. Limit the interface points.
+The limiting straight steps on each arm are collinear
+and consistently directed, with the prescribed total
+length, allowing a zero arm for now. The change of
+triangulation used here preserves \(S_X\) because it
+preserves the intrinsic metric in \(N\), independently
+of the comparison norm.
+
+By continuity this tree minimizes on the limiting disk.
+No interior mark is possible since splitting would
+contradict minimality of \(m\) and \eqref{ds:split}.
+Indeed the limit still costs strictly less than
+\(\alpha(m-1)\). A zero terminal arm would contract a
+cluster into its leaf, leaving at least two branches
+there. No two marks coincide. Thus terminal arms are
+positive, and Lemmas~\ref{ord:select} and \ref{eq:cross}
+exclude every remaining collapse. The minimum is regular
+and pure. Every connected subtree spanning \(j<m\) leaves
+costs at least \(\alpha(j-1)\) by minimality and the
+ambient marked bottlenecks.
+
+The limit also minimizes \(S_X(A)/M_N(X,A)\)
+locally under motions of its \(m\) labels. Indeed any nearby
+positive diagram \(Y\) on the same marked labels is a
+competitor for the finite comparisons. Translate and divide
+by its minimum cost \(S_Y\). All normalized radii are at most
+one since all labels are marks. These diagrams are available
+in the maximization, hence
+\(M_{G_j}(Y,A)/S_Y\le(m-1)/S_j\). Here \(Y\) is fixed,
+and \(S_j\) tends to the positive minimum on the limiting
+disk. The norm comparisons on \(Y\) give the desired
+inequality on passing to the limit.
+
+\paragraph{Standing conditions for the finite check.}
+In addition to strict violations we will need equality.
+Consider a positive disk triangulated with unit sides,
+all \(m\ge4\) labels marked, all bottlenecks one, and a
+regular pure minimum. Assume
+\begin{enumerate}
+\item \(S\le\alpha(m-1)\), and \(S_X(B)\ge\alpha M_N(X,B)\)
+      for every proper subset \(B\) of the labels. In particular
+      every connected subtree spanning \(j<m\) leaves, \(j\ge1\),
+      costs at least \(\alpha(j-1)\), since the bottlenecks
+      of distinct labels on this disk are one.
+\item \(S_X(A)/M_N(X,A)\) has a local minimum at this diagram.
+\end{enumerate}
+For the selected strict violation the conditions hold
+when \(m\ge4\). Once that possibility is excluded, they
+hold on every such equality diagram by the disk inequality
+itself.
+
+\subsection{The lattice and the cyclic order}
+
+In a unit triangle, by an isometry and relabeling take
+\(a=(1-qp,p)\), \(0\le p\le r/4\), and write its vertices
+as \(0,a,b\) in positive order. The third point is
+\[
+ b=\begin{cases}
+ (1/2-rp,\,1-q/2+(1-q)p)&0\le p\le q/2,\\
+ (u/2-up,\,(2+r)/4+(1-u)p)&q/2\le p\le r/4.
+ \end{cases}
+\]
+Indeed substitution gives the two unit lengths.
+The width of the unit ball along lines parallel to \(a\),
+in units of \(a\), is even and concave in transverse
+height, by interpolating endpoints of sections. It is
+two centrally and less than one at an extreme side,
+since each whole side has length \(2q<1\). There cannot
+be two widths one at distinct positive heights by
+concavity with the central section. This gives uniqueness.
+In the second range replace \(a,b\) by
+\(\Psi(a-b),\Psi(a)\), where
+\(\Psi(x,y)=(u(x-y),u(x+y))\). The first-range parameter
+becomes \(u(p-q/2)\), by substitution.
+In the first range the three covectors assigned to
+\(0,a,b\), respectively,
+\[
+              (-2q,-(2-r)),\qquad(1,-q),\qquad(-q^2,1)
+\]
+are in the dual unit ball and sum to zero. Evaluating
+against the displacements from the branch point gives
+at least \((1,-q)\cdot a+(-q^2,1)\cdot b=1+u\),
+which excludes a three-mark violation since
+\(1+u>2\alpha\).
+
+Uniqueness of the third vertex propagates across all
+triangles, so every label has integer coordinates in
+the lattice and every edge is one of
+\(\pm a,\pm b,\pm(b-a)\).
+To reduce \(q/4\le p\le q/2\) further, put
+\(\Phi(x,y)=(u(x-y),-u(x+y))\)
+and change basis to \(\Phi(a-b),\Phi(-b)\).
+The new parameter is \(q/2-p\). These changes of basis
+preserve the integer lattice and the six steps up to
+isometry. We now fix the pure tree frame, rotate lattice
+coordinates clockwise by \(k\pi/4\), \(0\le k\le3\),
+and multiply positions and costs by 40. A common half
+turn only negates both lattice indices. Reflections add no
+cases since \((x,y)\mapsto(-y,-x)\) preserves the pure
+triple and reverses orientation.
+
+With \(s=4p/q\in[0,1]\) the two basis vectors before
+rotation are
+\[
+ A=(40+(-30+20r)s,(-10+10r)s),\qquad
+ B=(20+(-20+10r)s,60-20r+(-40+30r)s).
+\]
+Write \(A,B\) for the rotated pair from now on and
+\(T(v)=v_1A+v_2B\).
+The six possible directed lattice steps, in cyclic order,
+are
+\[
+ \mathcal D=((1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)).
+\]
+If \(s>0\), their sectors before rotation are respectively
+\(0,1,2,4,5,6\) in units of \(45^\circ\),
+numbering a sector by its lower endpoint. None is on
+a compass ray. Their supports are then fixed throughout,
+given in sector \(j\) by rotating \((1,q)\) through
+\(j\pi/4\) in the actual frame. At \(s=0\) we omit
+all pressure and sector restrictions.
+
+An essential feature of the reduction is
+that every boundary vertex is a mark. In the embedded
+tree on the abstract disk the leaf order is the boundary
+order. Each component remaining after cutting an arm
+has a consecutive block of leaves. This follows by
+separating paths between alternating boundary endpoints.
+See Appendix~\ref{app:secants} for the leaf order and
+the exact turn count on the abstract disk.
+In particular the successive leaves of any such block
+differ by steps of \(\mathcal D\), even if distant
+labels have the same projection.
+
+\input{Nonedge}
+\input{MetricControl}
+
+\subsection{A measure on spanning trees}
+
+Use one common frame for the pure directions
+\[
+ U_0=(1,0),\qquad U_1=(-u,u),\qquad U_2=(0,-1).
+\]
+At each positive junction the three outgoing arms have
+these directions. At negative junctions the directions
+are negated, with alternating signs. All balance statements
+below use forces in the indicated direction. At a leaf
+the word \emph{inward} means directed into the tree.
+
+\begin{lemma}[Spanning-tree pressure]\label{rp:loads}
+For a diagram satisfying the standing conditions with
+\(s>0\), there are coefficients \(y_e\)
+on the triangulation edges, and supporting unit covectors
+\(g_{ab}\in\partial N(p_b-p_a)\) with \(g_{ba}=-g_{ab}\).
+At every leaf \(a\),
+\begin{equation}\label{rp:balance}
+                F_a(t)=\sum_{ab} y_{ab}g_{ab},
+\end{equation}
+where \(F_a(t)\) is the support for its inward arm from
+the common assignment
+\[
+ f_0=(1,t),\quad f_2=(t-2+r,-1),\quad
+ f_1=-f_0-f_2,\qquad q^2\le t\le q
+\]
+on the positive directions and their negatives on the
+opposite directions. Moreover \(y\) is \(S/(m-1)\) times
+a convex combination of incidence vectors of spanning
+trees of the triangulation. In particular,
+\begin{equation}\label{rp:cap}
+ y_e\ge0,\qquad
+ \sum_{e\subset A}y_e \le\alpha(|A|-1)
+ \quad\text{for every set of at least two labels } A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work in unscaled positions and allow
+arbitrary velocities of all labels and free junctions.
+A common translation is immaterial. The moving tree still
+lifts by the interior charts and the strict leaf fan
+in the first paragraph of the proof of
+Lemma~\ref{ord:motion}. Here arbitrary small changes of
+arm directions are allowed, since only a competing
+tree is needed. For a velocity vector \(v\)
+its one-sided cost derivative is
+\(\max_{\phi}\Phi_\phi(v)\), where \(\Phi_\phi\)
+sums the pairings of arm velocities with a choice of
+supports from the product of the compact convex supporting
+faces. For a triangulation edge \(ab\) let
+\[
+ c_{ab}(v)=\nabla N(p_b-p_a)\cdot(v_b-v_a).
+\]
+At small positive time \(\epsilon\), the distance on
+that pair is at least \(1+\epsilon c_{ab}(v)\)
+by displacement and convexity. The preceding lattice argument ensures that nonedges retain strict
+slack, and the active edge distances tend to one.
+All labels are marked. Consequently the new spanning
+price is at least
+\[
+ (m-1)+\epsilon\min_{T}\sum_{e\in T}c_e(v),
+\]
+where \(T\) ranges over the spanning trees of the active
+triangulation. Here the bottleneck list has the same
+total as the ordinary spanning tree list on all labels.
+
+With \(\beta=S/(m-1)\), local optimality gives
+\[
+         \max_\phi\Phi_\phi(v)
+                \ \ge\ \min_T\beta\sum_{e\in T}c_e(v)
+                   \qquad\text{for every }v .
+\]
+Both sides are extrema over compact convex sets of
+linear functionals, taking the convex hull on the right.
+Those sets intersect by strict separation. Thus a single
+choice of arm supports gives the same functional as a
+nonnegative mixture of the edge functionals. The latter
+has zero coefficient at each free junction, so the arm
+supports balance. At leaves use the negatives of the two
+outward coefficients to obtain the inward equation.
+
+For clarity, an east support \((1,t)\) and a south support
+\((b,-1)\) determine their northwest partner by balance.
+Evaluation on \(U_1\) gives \(b=t-2+r\). The face restrictions
+give exactly \(q^2\le t\le q\). Each of the three forces
+determines \(t\) injectively, so every junction uses the same
+parameter. Each spanning tree has
+at most \(|A|-1\) edges on \(A\). Multiplying by
+\(\beta\le\alpha\) proves \eqref{rp:cap}.
+\end{proof}
+
+\section{Exhaustion of rooted components}\label{eq:exhaust}
+
+\begin{lemma}[Unit exhaustion]\label{eq:unit}
+Every diagram satisfying the standing conditions has
+\(m=6\) and \(S=5\alpha\). The developed edge set of its
+tree equals that of the model, up to translation and an
+octagonal symmetry.
+\end{lemma}
+We give an exact finite proof using \texttt{proof.py}.
+The tests are necessary conditions. A surviving row
+need not solve the complete pressure equations, as
+Section~\ref{eq:lean} illustrates. The argument assumes no upper bound
+on the number of leaves.
+
+\subsection{Credits and translations}
+
+Put \(H=40\alpha=28+4r\). For a component with \(n\)
+leaves and scaled length \(L\), excluding the cut edge,
+write \(C=Hn-L\). If \(x\) is the length of the cut edge,
+the lower bounds on the component and its complement give
+\begin{equation}\label{rp:credit}
+                          x>0,\quad C-x\ge0,\quad C\le H .
+\end{equation}
+Indeed the complement costs at least \(H(m-n-1)\).
+A one-leaf component has length zero and credit \(H\).
+
+Normalize the missing arm to point along \(U_h\)
+from the component root to the complement, by taking a
+central reflection when necessary. Translate a chosen
+leaf to the origin. Neither operation changes the
+pressure parameter. A row consists of the missing color
+\(h\), the root position \(J\), the credit \(C\), two
+closed intervals for \(s\) and \(t\), the ordered list of
+lattice indices, the two child rows and their shift, and
+directions and turns specified below. Both \(J,C\) are
+affine in \(s\). Start with three single leaves at zero,
+one in each color. Use
+\([q^2,q]\) for the force interval, and use \([0,0]\)
+or \([0,1]\) for the two runs in \(s\). In the latter
+a row with no positive \(s\) is dropped.
+
+Take rows \(X,Y\) of colors \(i<j\) and set \(h=3-i-j\).
+Intersect both pairs of intervals. At the new positive
+root reflect the two subtrees centrally and translate the
+second by \(T(v)\). The new arms \(x,y\) and root \(P\)
+satisfy
+\[
+           -J_X=P+xU_i,\qquad T(v)-J_Y=P+yU_j .
+\]
+For \((a,b)=J_Y-J_X-T(v)\) one gets, in increasing
+order of \(h=0,1,2\),
+\[
+               (x,y)=(-ra,a+b),\quad (a,b),\quad(a+b,-rb).
+\]
+The left and right children in the leaf order after the
+missing arm have colors \(h+1,h+2\) modulo three.
+Thus \(X\) is first unless \(h=1\). In each child's
+transformed list preserve its order. The last leaf of
+the first child and first leaf of the second differ by
+one directed step. For each of the six steps there is
+exactly one possible shift \(v\), obtained by subtraction.
+No bound on lattice coordinates is needed.
+
+Write \(u_X=C_X-x\), \(u_Y=C_Y-y\). Intersect the
+interval in \(s\) with
+\[
+      x,y>0,\quad u_X,u_Y\ge0,\quad 0<u_X+u_Y\le H .
+\]
+The new credit is \(u_X+u_Y\), positive since the new
+component itself must attach by a positive arm. For every affine interval
+test the implementation first takes the weak versions
+and then drops the interval if any strict row has
+nonpositive maximum there. The stored interval can retain
+spurious endpoints. None of these operations discards
+a strict solution.
+
+\subsection{Reading an ear from a partial tree}
+
+For the generic run \(s>0\), store the direction \(d_a\)
+of the inward arm at each leaf in compass units modulo
+eight. Start a singleton of color \(h\) with \(d_a=3h\).
+When merging, add four to all child directions.
+Store also the total clockwise turns \(\tau_a\) on each
+path from a leaf to its successor in the block, and
+the turns from the missing edge to the first leaf and
+from the last leaf to that edge. Single leaves have zero
+end turns. A positive junction of missing color \(h\)
+adds
+\[
+                     1+[h=2],\quad 1+[h=1],\quad 1+[h=0]
+\]
+to the left end, the new middle path, and the right end,
+respectively. Add to the middle contribution the adjacent
+end turns of the two children. Indeed the angular gaps
+between outgoing arms are \(3,3,2\), and each turn is
+four minus the corresponding gap. Central reflection
+preserves the cyclic order.
+
+If the directed boundary side from \(a\) to \(a+1\)
+has sector \(g\), write its angle as \(g+\epsilon\),
+\(0<\epsilon<1\). The two end angles between the side
+and tree path in the abstract disk add to \(\tau_a\).
+This follows from the angle sum on the polygon cut off
+by the path, whose internal path corners have angles
+four minus their respective turns. The end angles are
+\(1+A-\epsilon\) and \(B+\epsilon\), with nonnegative
+integers satisfying
+\[
+ A\equiv d_a-g-1,\qquad B\equiv g+4-d_{a+1}\pmod8,\qquad
+                        1+A+B=\tau_a .
+\]
+The program checks the minimum possible sum and its
+residue modulo eight. Write
+\[
+ w_a=(\tau_a-1-[d_a-g-1]_8-[g+4-d_{a+1}]_8)/8
+\]
+with least nonnegative residues. For each gap, distribute
+these \(w_a\) complete turns between the two endpoints
+in all \(w_a+1\) ways. Use the product over the gaps.
+Let \(e_i\) count the complete turns assigned to leaf
+\(i\) from its two neighbouring gaps.
+
+For each interior leaf of the current block this determines
+the lifted fan. Let \(g,b\) be the sectors from this leaf
+toward its successor and predecessor. If its inward
+direction is \(d\), the lifted sector difference is
+\[
+              c=1+[d-g-1]_8+[b-d]_8+8e_i .
+\]
+Count the indices among \(g+1,\ldots,g+c\) congruent
+to the six lattice sectors after rotation. This is
+precisely the number of incident triangles, including
+multiplicities, since every triangle is elementary and
+consecutive spokes have consecutive directions in the
+six-step cyclic order. In particular each complete turn
+adds six triangles. The two outer leaves of the block
+always have unknown counts.
+
+\paragraph{Eliminating ears.}
+Start with the inward demands \(F_a(t)\) of
+Lemma~\ref{rp:loads}. Work only at the known counts.
+A zero count is impossible, since at least one other
+leaf exists outside the block and its two extreme
+leaves are never removed. A count of one at \(i\)
+means an ear with its two current neighbours \(a,b\).
+Check that \(a,b\) are lattice neighbours and the
+oriented triangle \(a,i,b\) has lattice determinant one.
+The residual pressure equation is
+\[
+                    P_i=x g_{ia}+y g_{ib}
+\]
+with \(P_i\) its current demand. Here \(x,y\) are
+pressures, independent of the earlier arm notation.
+The two covectors have angle \(45^\circ\) or \(90^\circ\)
+between them. Hence the two pressures are affine in
+\(t\) by solving this equation. Impose \(0\le x,y\le\alpha\).
+Add \(xg_{ia}\) to \(P_a\) and \(yg_{ib}\) to \(P_b\),
+using the opposite orientations in their original
+equations. Delete \(i\), decrement the known counts of
+its neighbours, and repeat until no known ear remains.
+
+There is a further cut at each deletion. For adjacent
+remaining indices \(a<i\) let \(W_{ai}\) be the sum of
+pressures of edges already eliminated within their
+original index interval. Initially these sums vanish.
+By \eqref{rp:cap} on the two intervals, impose
+\[
+           W_{ai}+x\le(i-a)\alpha,\qquad
+           W_{ib}+y\le(b-i)\alpha .
+\]
+The updated \(W_{ab}\) is the sum of the two left sides.
+The two edge sets are disjoint and contained in the
+indicated subintervals by construction. Even a partial
+sum gives a valid test by nonnegativity. Discard a row if all assignments
+of complete turns fail. Otherwise propagate the interval
+hull of all surviving intervals in \(t\) to the next row. It is
+independent of the geometric interval in \(s\). A true
+diagram has a single common parameter for each and
+passes every test.
+
+\subsection{The last edge}
+
+Visit every row, including all newly produced rows,
+pairing it with every earlier row of different color.
+Every true rooted component is covered by induction on
+the leaf count. Both children have smaller counts, their
+different colors ensure that their pair is visited, and
+the actual shift is one of the six rim choices. The
+tests proved above preserve the actual parameters.
+
+For \(m\ge4\) a full trivalent tree has a junction with
+two leaf neighbours, by counting leaves and junctions.
+Cut the other edge of this junction. Try every two-leaf
+row \(X\) with every row \(Y\) of size at least two and
+the same missing color \(h\), including itself. Keep
+\(X\) fixed and reflect \(Y\) centrally, translating it
+by \(T(v)\). The first boundary gap between the two
+blocks fixes \(v\) up to six choices. Check the second
+gap as well. On the intersection of intervals the
+necessary final equations are
+\[
+        T(v)-J_X-J_Y=z U_h,\qquad
+        0<z\le\min(C_X,C_Y),\quad C_X+C_Y-H-z\ge0 .
+\]
+The last expression is \(H(m-1)\) minus total scaled
+length. The program solves one coordinate for \(z\)
+and checks the other as two weak inequalities.
+
+
+\begin{center}
+\small
+\begin{tabular}{ccrrrrrrr}
+\toprule
+\(s\)&\(k\)&Rows&Largest&Pairs&Pressure&Final pairs&Shifts&Survivors\\
+\midrule
+\(0\)&0&9&10&26&0&5&22&0\\
+&1&3&1&3&0&0&0&0\\
+&2&9&10&26&0&5&22&0\\
+&3&6&2&12&0&3&18&0\\
+\midrule
+\(>0\)&0&16&7&73&3&9&38&0\\
+&1&3&1&3&0&0&0&0\\
+&2&50&14&471&77&36&112&1\\
+&3&302&29&8700&1375&295&814&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table is reproduced by
+\(\texttt{python -B -S proof.py}\)
+using the Python standard library and assertions.
+All arithmetic belongs to \(\mathbb Q(\sqrt2)\).
+Rows include the three seeds per run. Largest denotes
+the largest number of leaves of a stored row. Pairs
+count intersecting row pairs in the growth step.
+Pressure counts rejections by the partial ear test,
+and shifts count the final rim-compatible translations.
+
+\begin{proof}[Completion of Lemma~\ref{eq:unit}]
+The finite closure has 398 rows with no leaf-count cutoff.
+Across the eight runs the calculation uses 9,314 growth
+pairs and 1,026 final shifts from 353 final pairs.
+The two survivors have \(s=1\) as their only possible
+parameter and zero final surplus. Their frame, row pair
+with zero-based indices, and shift are respectively
+\[
+             (2,3,8,(1,-1)),\qquad(3,5,19,(-2,3)).
+\]
+Recursively reconstruct all nine edges at the singleton
+parameter. In each case the script applies all octagonal
+symmetries until translation aligning lexicographically
+least leaves gives equality of the unordered edge sets
+with the model scaled by 40. All nine edges are distinct
+and positive. This proves the lemma.
+\end{proof}
+
+In particular there is no strict violation.
+Thus the inequality \eqref{eq:all-disks} holds on every
+marked disk.
+By lifting, the same bound holds in the plane. The
+six-point example proves sharpness, finishing the
+ratio assertion of Theorem~\ref{rp:main}.
+
+\input{margin}

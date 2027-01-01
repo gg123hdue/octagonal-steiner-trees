@@ -1,0 +1,576 @@
+\section{Exponential instability with freely moving levels}\label{fr:sec}
+
+We now drop every restriction on the target bottlenecks.
+For \(m\ge2\), let \({\cal E}_m\) consist of the nonempty
+sets of at most \(m\) sites attaining \(S=\alpha M\), including
+singletons. Let \({\cal W}_m\) consist of their shortest
+networks. Write \(d(P,{\cal E}_m)\) and \(d(X,{\cal W}_m)\)
+for the infima of Hausdorff distance in \(N\). The latter
+even forgets which points of a network are terminals.
+
+\begin{theorem}[Free displacement]\label{fr:main}
+Write \(m=50n+1+5k+j\) with \(n\ge1\), \(0\le k\le9\)
+and \(0\le j\le4\). Put \(\theta=2-r,\ d=\theta^n\).
+There are sets \(P_\varepsilon\) of \(m\) distinct
+terminals with a unique shortest network \(X_\varepsilon\),
+for all sufficiently small \(\varepsilon>0\), such that
+\begin{align}
+ S(P_\varepsilon)-\alpha M(P_\varepsilon)
+   &=\alpha\big(d\varepsilon/2+r\,\mathbf 1_{\{j>0\}}\varepsilon^2\big),
+       \label{fr:excess}\\
+ d(P_\varepsilon,{\cal E}_m)&=\varepsilon R_n/2,\qquad
+ d(X_\varepsilon,{\cal W}_m)=\varepsilon R_n^*/2 .
+       \label{fr:lower}
+\end{align}
+The radii in \eqref{fr:radius} satisfy
+\(R_n\ge R_n^*>(2+u)/2\). For even \(n\) and for \(n=1\)
+they coincide. For odd \(n\ge3\), forgetting the terminals
+reduces the minimum error by \(q d\varepsilon/4\).
+\end{theorem}
+
+For either error the best constant multiplying the excess
+grows as \(\exp(\Theta(m))\).
+The upper estimates follow from Theorem~\ref{sn:moving}
+with the actual bottlenecks. The lower estimates use two
+chains that meet at their smallest scale. In the basic construction
+the perturbation changes the spanning cost relative to the
+network only at the joint. Any nearby equality set must
+scale the two outermost original blocks by the same factor.
+Taking \(\varepsilon\) to zero at fixed \(m\) gives
+the respective lower bounds \(R_n/(\alpha d)\) and
+\(R_n^*/(\alpha d)\) on the best constants.
+
+\subsection{Recovering the terminals from the network}
+
+\begin{lemma}\label{fr:forget}
+Every nonsingleton equality network determines its entire
+unordered terminal set and the assembly that produced it.
+For fixed \(m\), the recovery of the terminal set from
+\({\cal W}_m\) is continuous in Hausdorff distance.
+\end{lemma}
+\begin{proof}
+Each block contributes four trivalent points, and there are
+no other branch points by Theorem~\ref{sn:rigid}. Make a
+tree on the branch points, joining successive ones along
+the network, ignoring degree-two points. The branch points
+of a block form a connected part of size four. Such a
+partition of a tree is unique. An edge separates parts
+exactly when one side has size divisible by four. If
+internal to a part, that side contains one, two or three
+vertices of the part and whole other parts. Each resulting
+four-point path gives the ordered junctions up to reversal.
+Two successive nonparallel displacements determine the
+model similarity. Reversal just applies the central
+symmetry of the model, so the six terminals are determined.
+
+For continuity take a converging sequence of network images.
+The terminals remain bounded. Pass to a subsequence of
+constant combinatorial type and converging terminal positions,
+allowing coincidences in the limit. The block segments
+converge, including possible contractions. Both costs
+converge to the costs on the limiting set, by continuity
+on labelled lists and invariance under duplication.
+Indeed, moving the labels changes \(S\) by at most the
+sum of their displacements, and \(M\) is a minimum over
+finitely many trees. The limiting image is connected and
+has length at most the limiting sum of segment lengths.
+It must therefore be a shortest network on the limiting
+equality set. Recovery gives the same set along every
+such subsequence. The singleton case is immediate.
+\end{proof}
+
+\subsection{Five blocks and two constraints on their relative size}
+
+For the rest of this section use coordinates \((x,y)\)
+in the orthogonal basis \(b,(c-b/2)/\tau\), where
+\(\tau=r-1/2\). In this frame
+\[
+ p_{2j}=(j/2,j\tau),\qquad p_{2j+1}=p_{2j}+(1,0),
+ \qquad N(x,y)=\max\{|x|,|y|,u(|x|+|y|)\}.
+\]
+Let \(R_k\) be rotation by \(k\pi/4\) in these coordinates
+and \(I(x,y)=(x,-y)\). Write \(D(x,y)=(u(x+y),u(x-y))\)
+and \(J(x,y)=(-y,-x)\), reserving \(D\) here for this reflection.
+For any block \(B\), \(B_i\) denotes its site of local index \(i\).
+Construct the following five labelled copies.
+\[
+\begin{array}{c|ccc}
+ &\text{translation}&\text{orientation}&\text{scale}\\ \hline
+ A&0&1&1\\
+ B&A_4&R_4 I&1\\
+ C&0&R_5&\theta\\
+ L&C_1&R_5 I&\theta\\
+ T&L_2&R_1&\theta
+\end{array}
+\]
+Set \(U=A\cup B,\ W=C\cup L\cup T,\ V=U\cup W\).
+The ends used in the next step are
+\[
+ a=B_2=(1/2,3\tau),\qquad
+ e=L_5=(-2,8-6r),\qquad f(z)=e+\theta D(z-a).
+\]
+Thus \(f(a)=e\). We will iterate \(f\) and join a second
+chain by reflection through the line
+\(H(z-e)=0\), where \(H(x,y)=u(x+y)\).
+
+Figure~\ref{fr:figure} illustrates both constructions.
+\input{paired-figure}
+
+\paragraph{Distance checks.}
+The indicated attachments are the only common points, so
+\(|U|=11,\ |W|=16,\ U\cap W=\{0\}\) and
+\(V\cap f(V)=\{e\}\). The next small table gives minimum
+distances by substitution. Equal points are omitted, as is
+the origin from \(U\) in its comparisons with \(f(U),f(W)\).
+\[
+\begin{array}{c|ccc}
+ &\text{internal minimum}& f(U) & f(W)\\ \hline
+ U&1& 5-2r &9-4r\\
+ W&\theta&\theta&2\theta
+\end{array}
+\]
+Between \(U\setminus\{0\}\) and \(W\setminus\{0\}\) the
+minimum is one, attained only by \(A_1 C_2\) and \(B_1 T_5\).
+For a direct finite check form each row of the construction
+table by applying its listed similarity to the six \(p_i\).
+For each ordered pair of lists in the distance test, take
+all differences, drop zeros and apply the displayed maximum
+formula for \(N\).
+
+Nonconsecutive copies are strictly separated.
+Indeed \(-2\le x\le2\) on \(V\), \(x<2\) on \(f(V)\), and
+\[
+       f^2(z)=(-30+18r,71-51r)+\theta^2 z .
+\]
+Thus \(x<-3\) on \(f^k(V)\) for \(k\ge2\), by induction.
+Consequently
+\[
+                 Z_n=\bigcup_{i=0}^{n-1} f^i(V)
+\]
+is an admissible assembly. Its two end scales are
+\(1,\theta^n\).
+
+\paragraph{Equal scales forced by a single pair.}
+Two blocks meeting at \(z\) have sites \(v,w\), one on
+each, forming a contact at their common scale \(l\).
+Suppose a unique functional \(g\) supports \(v-w\), with
+\(g(v-z)=\beta l\), \(0<\beta<1\).
+When orientations and incidences stay fixed, sufficiently
+nearby block scales \(l_1,l_2\) give this distance as
+\(\beta l_1+(1-\beta)l_2\). The path condition forces
+\(l_1=l_2\). Here are witnesses for every equal-scale
+join that we need. The reflected block \(L'\) in the
+last row is the image of \(L\) by \(z\mapsto e+J(z-e)\).
+\[
+\begin{array}{c|cc|cc}
+ z&v&w&g&\beta\\ \hline
+ A_4&A_2&B_1&(u,-u)&1-u\\
+ C_1&C_3&L_1&(1,0)&1-u\\
+ L_2&L_0&T_1&(0,-1)&1-u\\
+ e&L_3&f(B_4)&(u,u)&1/2\\
+ e&L_3&L'_3&(u,u)&1/2
+\end{array}
+\]
+Here and below unique support follows from strict inequality
+against the other seven linear forms.
+
+\paragraph{Forcing the smaller scale.}
+Inside \(V\), let the two large blocks now have common scale
+\(\lambda\) and the three smaller ones scale \(\mu\).
+For the two pairs \(A_1 C_2,B_1 T_5\) just identified, the
+same functional \((u,u)\) uniquely supports the difference.
+The distances near the original scales are
+\[
+       u\lambda+(1-u)\mu/\theta,\qquad
+       (2-u)\lambda-(1-u)\mu/\theta.
+\]
+Both must be at least \(\lambda\), so \(\mu=\theta\lambda\).
+It follows that all nearby realizations as equality sets
+with the indicated blocks, orientations and incidences are
+translates and positive dilates of the original chain.
+
+\subsection{Doubling the chain}\label{fr:double}
+
+Translate the last \(e\) to zero, putting
+\(Z=Z_n-f^{n-1}(e)\). In the frame of the last copy the
+reflection across the joint is \(J\). In our initial frame
+it is \(J_n=D^{n-1}JD^{n-1}\). Put
+\[
+       P_0= Z\cup J_n Z,\qquad
+       P_\varepsilon= Z\cup (1-\varepsilon)J_n Z .
+\]
+Denote by \(X_\varepsilon\) the union of the corresponding
+block trees. For now there are \(50n+1\) labels.
+
+\paragraph{The single new contact.}
+Use the last frame, with the last \(V\) at its original size.
+For \(z\in V\) both \(x(z-e)\) and \(H(z-e)\) are nonnegative.
+On \(U\setminus\{0\}\) the latter is at least
+\(6-5r/2>1\). On \(W\setminus\{e\}\) its minimum is
+\(\theta/2\), attained only by \(L_3\).
+Every point \(f^{-k}(z)\) from an earlier copy, \(k\ge1\),
+satisfies
+\[
+            H(f^{-k}(z)-e)>\theta^{-k}.
+\]
+Indeed \(f^{-1}(z)-e=a-e+\theta^{-1}D(z-e)\).
+The two functionals \(x,H\) are interchanged by \(D\),
+and both exceed \(1/\theta\) on \(a-e\). Keep just the
+last, largest term in this iteration.
+
+For a pair across the joint these projections add.
+Hence the path inequalities hold, with just one tight pair
+apart from the pairs at the joint itself, namely
+\(L_3 L'_3\). This proves admissibility of \(P_0\), and
+the last row of the witness table forces the same dilation
+on both sides. The two halves lie in opposite closed
+half-planes, each meeting the separating line only at
+zero. This holds for their networks too, since every
+block tree lies in the convex hull of its sites by the
+model coordinates.
+
+Put \(d=\theta^n\), the smallest original scale. For
+small \(\varepsilon>0\) only that one cross pair violates
+the path condition. Its length becomes
+\(d(1-\varepsilon/2)\) by the unique support in the table.
+A union of contact trees within the two halves loses
+exactly \(d\varepsilon/2\) in spanning cost when this edge
+is allowed. In fact it replaces a path edge of weight
+\(d\), and all other pairs were at least the corresponding
+path maxima before its insertion. Insertion and exchange
+do not increase any path maximum.
+
+\paragraph{Uniqueness as a terminal set.}
+We show that \(P_0\) admits no other assembly. Its
+bottleneck array equals the path maxima just constructed.
+At level \(\lambda\) collapse the classes connected
+strictly below \(\lambda\). A block of this scale uses six
+distinct classes, since all its mutual bottlenecks equal
+\(\lambda\). At every level except the smallest, one
+class contains all lower blocks, and the remaining sites
+involved in the merger are singletons, in two groups
+on the two sides. They have no contact across the sides.
+Deleting at most one site leaves the block contact graph
+connected, as it is the square of a path. Thus the singletons
+in a block are all from one side. The sole tight cross
+pair away from the joint is already in the lower class.
+
+In a frame with a large block at this level, the lower
+class on that side begins with \(W\). Only its origin can
+supply a site to a block of this level. Indeed any such
+site needs two contacts to singletons. The two extra pairs
+\(A_1 C_2,B_1 T_5\) have different lower endpoints, and
+all other possibilities are excluded by the distance
+checks above. In particular a preceding \(W\), when
+present, has distance at least \(2\theta\) to the next
+\(f(W)\) in the preceding frame. The strict separations
+across the joint give the same exclusion on the other side.
+
+There remain three small tests. The top level on one side
+must cover \(U\), an intermediate level on one side must
+cover \(W\cup f(U)\) in the preceding frame, and the last
+level must cover \(W\cup W'\) in the last frame, where
+\(W'=e+J(W-e)\). The first two covers include the origin
+of the lower class since they must attach to that class.
+There are respectively \(2,5,6\) blocks in these covers
+by tree incidence after contraction. Indeed, after
+contracting lower classes, the two groups meet only at
+the contracted lower vertex. Root each group there.
+Every block contributes five new sites.
+
+\[
+\begin{array}{c|c|r|r|r}
+ \text{sites}&\text{scale}&\text{blocks available}
+ &\text{forced by a single site}&\text{covers}\\ \hline
+ U&1&3&2&1\\
+ W\cup f(U)&\theta&14&4&1\\
+ W\cup W'&\theta&12&4&1
+\end{array}
+\]
+For reproducibility, translate the zero of the model to
+each site, try all sixteen orientations at the given scale,
+keep subsets and remove duplicates. Select all blocks that
+alone contain some site. Among the remaining blocks try
+each completion to the required size, discarding any two
+that share two or more sites. Count those covering all
+sites. These operations give the last three columns and
+complete the uniqueness proof.
+
+\paragraph{From uniqueness to stability.}
+It follows that in a neighbourhood of \(P_0\) every
+equality set with at most \(50n+1\) sites is a translate
+and positive dilate of \(P_0\). Indeed in a contrary
+sequence the sites must eventually correspond bijectively.
+Pass to fixed block incidences and orientations. No scale
+can vanish, and the limiting assembly must be the one
+just proved unique. A model block admits only one
+labelling up to reversing all six indices. Its two tips
+are the degree-two vertices and the contact along \(b\)
+at a tip has a different Euclidean length from the other
+contact. The two contact vectors are nonparallel and now ordered. This fixes the frame. The local scale
+constraints therefore apply. By Lemma~\ref{fr:forget}
+and Theorem~\ref{sn:rigid} the same conclusion holds for
+nearby unmarked equality networks.
+
+The perturbed image \(X_\varepsilon\) is the unique optimum
+for small \(\varepsilon>0\). At zero the minimizing topology
+is unique after expansion. Its trivalent points are the
+model junctions, with a further zero leaf at every shared
+terminal, as in Lemma~\ref{sn:fixed}. On this topology
+the same supporting covectors, including the strictly
+interior covectors of zero leaves, still calibrate the
+perturbed image. The ray intersection argument there
+still gives uniqueness. Every other labelled topology
+had a positive gap at zero and has continuous minimum
+cost, so remains more expensive. Every positive edge
+points along an extreme ray of a norm sector, hence has
+a unique geodesic. This also gives uniqueness among
+rectifiable images by the extraction argument of
+Section~\ref{sn:networks}. Subtracting the new MST cost
+times \(\alpha\) gives exactly \(\alpha d\varepsilon/2\).
+
+\subsection{Exact errors with and without the terminal marks}
+
+For the moment \(m=50n+1\). Write \(F_n=f^{n-1}(e)=(x_n,y_n)\).
+The two radii are
+\begin{equation}\label{fr:radius}
+ R_n=
+ \begin{cases}
+ (1+3r)/2 & n=1,\\
+ 4\tau-y_n & n\text{ even},\\
+ \theta(2-x_n) & n\ge3\text{ odd},
+ \end{cases}
+ \qquad
+ R_n^*=
+ \begin{cases}
+ R_n-qd/2 & n\ge3\text{ odd},\\
+ R_n & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Use coordinates \((\xi,\eta)=D^{n-1}D(x,y)\), so
+\(J_n(\xi,\eta)=(-\xi,\eta)\) in this frame. The formula
+for \(N\) is unchanged.
+
+\paragraph{Lower bounds from leaves.}
+It suffices to consider targets approaching the original
+set or network since \(P_0,X_0\) give errors tending to
+zero. In the terminal case the natural bijection then
+realizes Hausdorff distance. In the network case the
+Hausdorff error dominates the displacement of each
+corresponding leaf. Indeed the leaf and its target lie
+at the ends of parallel segments with the same inward
+direction \(v\). Near either leaf only the corresponding
+segment on the other network can be closest, by fixed
+positive separation at the limit. If \(g\) norms the
+difference of leaf positions \(p-p'\) and \(g(v)\le0\),
+every point of the target segment is at distance at
+least \(N(p-p')\) from \(p\). If \(g(v)>0\), interchange
+the roles and use \(-g\).
+
+For any chosen sites \(z\in Z\) together with their
+partners on the other side, the maximum displacement to
+the corresponding sites of \(\lambda P_0+b'\) is
+\[
+ \max_z\max\{N((1-\lambda)z-b'),
+                 N((1-\varepsilon-\lambda)J_nz-b')\}.
+\]
+This convex function is invariant under
+\((\lambda,b')\mapsto(2-\varepsilon-\lambda,-J_nb')\).
+Averaging reduces the lower bound problem to
+\(\lambda=1-\varepsilon/2,\ b'=(\varepsilon s/2,0)\)
+in the new frame. The original error divided by \(\varepsilon/2\)
+then dominates \(\max_z N(z-(s,0))\) for the chosen
+sites. For networks we choose only leaves.
+
+Here and below sites from a named copy are translated
+by \(-F_n\). If \(n=1\), at \(B_5\) and \(C_5\)
+respectively the values of \(\xi-\eta\) and \(\eta-\xi\)
+are \(20-10r\) and \(-14+11r\). The two tests give
+\[
+ \max\{20-10r-s,-14+11r+s\}/r\ \ge\ (1+3r)/2.
+\]
+For even \(n\), \(B_5\) in the first copy has
+\(\eta=4\tau-y_n\). For odd \(n\ge3\), the first \(A_5\)
+gives the bound
+\((r(2-x_n)-s)/r\) from \(\xi+\eta\). Combine it with
+the bound \(s\) from the joint in the terminal case, or
+\(s-d/2\) from \(L_3\) of the last copy in the network
+case, since the latter has \(\xi=d/2\). Minimizing the
+maximum of these two affine functions gives precisely
+\eqref{fr:radius}. All the indicated sites except the
+joint are leaves.
+
+\paragraph{Matching translations.}
+Use the averaged dilation above. For the two problems
+take the following pairs of radius and translation parameter.
+\[
+\begin{array}{c|cc}
+ &\text{terminals }(R,s)&\text{network }(R,s)\\ \hline
+ n=1 &(R_1,(34-21r)/2)&(R_1,(34-21r)/2)\\
+ n\text{ even}&(R_n,R_n)&(R_n,R_n)\\
+ n\ge3\text{ odd}&(R_n,R_n)&(R_n^*,R_n^*+d/2)
+\end{array}
+\]
+In each case \(0<qs<R\), \(R>(2+u)/2\) and
+\[
+            N(z-(s,0))\le R                                      \tag{*}
+\]
+in the \((\xi,\eta)\) frame at every site and every
+junction of the first half, except that in the network
+column we omit the central joint. In the terminal column
+the inequality is strict at the first \(A_3\).
+
+Here is a finite verification for every \(n\).
+Let \(F=((-6-30r)/7,(-53+29r)/7)\), the fixed point of \(f\).
+For a vertex \(p\) of the five original block trees in
+\(V\) and copy index \(0\le i<n\), put
+\(t=\theta^i,\ h=\theta^{n-1}\). In the original
+\(b\)-axis frame,
+\[
+ F_n=F+hD^{n-1}(e-F),\qquad
+ z=tD^i(p-F)-hD^{n-1}(e-F).
+\]
+For fixed parities and a fixed row of the table, each
+linear support inequality in (*) is affine in \(t,h\),
+since \(d=\theta h\). For \(n=1\) use \((1,1)\) only.
+For the other two rows take the origin and the two
+listed vertices of each triangle.
+\[
+\begin{array}{c|c|cc}
+ n&i& (t,h)&(t,h)\\ \hline
+ \text{even}&\text{even}&(1,0)&(1,\theta)\\
+ \text{even}&\text{odd}&(\theta,0)&(\theta,\theta)\\
+ \text{odd}\ge3&\text{even},\ i<n-1&(1,0)&(1,\theta^2)\\
+ \text{odd}\ge3&\text{odd}&(\theta,0)&(\theta,\theta^2)
+\end{array}
+\]
+For odd \(n\ge3,\ i=n-1\), use the segment from the
+origin to \((\theta^2,\theta^2)\). Indeed in the third
+row \(h\le\theta^2t\), and in the fourth \(h\le\theta t\).
+The first two rows use \(h\le\theta t\) and \(h\le t\)
+respectively.
+
+To reproduce the substitutions, take the 26 sites and
+the images under the five similarities of
+\[
+ (1/2,q/2),\quad(3/4,(3r-1)/4),\quad
+ (5/4,(5r-3)/4),\quad(3/2,(3r-1)/2).
+\]
+At each endpoint convert \(z\) to \((\xi,\eta)\) and
+compare \(|\xi-s|,|\eta|,u(|\xi-s|+|\eta|)\) with \(R\).
+Omit \(p=e\) in the network column only on the last
+segment and for \(n=1\). This gives 1377 tests, all
+satisfying (*). For strictness at \(A_3\) use \(i=0\)
+and just the two endpoints with \(t=1\) for its parity,
+or the single test for \(n=1\).
+The scalar bounds on \(R,s\) use the same endpoints.
+
+Convexity on each segment proves the network upper
+bound except possibly on the two arms ending at the
+joint. In our final frame these arms form the graph
+\(\eta=q|\xi|\) on
+\([-(1-\varepsilon)d/2,d/2]\). The target graph is
+\(\eta=q|\xi-c_0|\) on
+\([c_0-\lambda d/2,c_0+\lambda d/2]\) with
+\(c_0=\varepsilon s/2\). For small \(\varepsilon\) both
+intervals contain \([0,c_0]\). Pair the two left endpoints,
+the two right endpoints, and the points over each of
+\(0,c_0\) with the same abscissa. The end errors satisfy
+(*) after rescaling. The two interior errors are
+\(qc_0<\varepsilon R/2\). Interpolating on each of the
+three pieces covers both graphs. This proves
+\eqref{fr:lower} when \(m=50n+1\).
+
+\subsection{All intervening sizes}
+
+\paragraph{Larger blocks.}
+We keep the leaves used in the lower bounds free. Attach
+\(k\) further blocks to the first half in orientation
+\(R_2I\), matching site \(0\) to the previous site \(5\)
+after starting at the first \(B_4\). Use successive scales
+\(2,3,\ldots,k+1\). Each new site has distance strictly
+greater than its block scale to every earlier site except
+the attachment itself.
+
+To see this for the first attachment, observe that at the
+first \(B_4=(0,4\tau)\), before the common translation,
+\(y\) is maximal on the first half with just the tie
+\(B_5=(-1,4\tau)\). The value \(H(B_4)\) is exceeded
+only at \(A_5\), with no tie. These tests on \(V\) persist
+because the maxima on \(f(V)\) are \(5r-6,(-6+3r)/2\)
+respectively, and \(f^2\) contracts with both translation
+projections negative. Reflection at the joint increases
+neither projection. The only further possible ties in
+\(y\) occur for even \(n\) at the reflected \(B_4,B_5\),
+whose horizontal separations from \(B_4\) are at least
+one as \(x_n\le-2\).
+Here \(x_1=-2\), \(x_2=-27+16r<-2\), and
+the remaining bound follows from the separation of
+nonconsecutive copies.
+The first two new displacements are \((0,2),(2\tau,1)\).
+For the first, the horizontal gap at any \(y\)-tie
+is at least one, and \(3u>2\).
+For the second use \(H(2\tau,1)=2\), except at \(A_5\)
+and its partner, where the vertical difference is at least
+\(2\tau+1>2\). For the other three use \(H\), since each
+displacement has projection at least \(2(1+u)\), and
+\(H(A_5)-H(B_4)<1\). All these strict inequalities
+persist for small perturbations. The new end is a strict
+maximizer of \(y,H\). All subsequent attachments work
+because each nonzero site of the rotated model has
+\(y\) or \(H\) as a norming functional.
+
+At zero this proves admissibility and forces each extra
+block uniquely, starting at the largest level. With the
+earlier sites in one class only the prescribed joint can
+attach the five new sites by contacts of that scale.
+At the top level those five sites are singletons,
+so the one block of that level is completely determined.
+The preceding optimality and uniqueness argument therefore
+applies. The larger blocks add no excess. In every nearby
+equality target the original two halves still have a
+common dilation, which suffices for the lower bounds.
+For the matching targets translate all extra blocks by
+the displacement of their first attachment, retaining
+their scales. The strict separations persist, and (*) at
+\(B_4\) bounds the entire additional error.
+
+\paragraph{Extra labels.}
+For \(j>0\) place \(j\) labels at distances
+\(\ell\varepsilon^2/j,\ 1\le\ell\le j\), along the arm
+from the first \(A_3\) towards its junction. The network
+and its uniqueness persist, since it already contains
+the new sites. In the \(b\)-axis frame the unit direction
+of the arm is \((-1,q)\). The small chain including \(A_3\)
+costs \(\varepsilon^2\) and contracts first in Kruskal's
+algorithm for fixed \(m\). The only old pairs from \(A_3\)
+tight at their path maxima are to \(A_1,A_2,A_4,A_5\).
+This is a direct test on \(V\), with strict separation
+from later copies, the other half and the added blocks.
+Their distances from a point moving inward at unit speed
+have slopes \(-q,-1,-1,q\) at zero, with unique supports.
+Contracting the chain therefore reduces the first three
+costs by \(q\varepsilon^2,\varepsilon^2,\varepsilon^2\)
+respectively, leaving the fourth unchanged.
+These three edges can be used together. Just below level
+one in the old graph, \(A_3,A_1,A_2,A_4\) are four
+singleton classes. Thus the edges form a forest on these
+classes, extendible to an old MST at level one.
+All other strictly separated pairs stay above their old
+path maxima, so cannot give a further saving. The net
+reduction is \(r\varepsilon^2\), proving \eqref{fr:excess}.
+
+An equality target close to the limiting configuration
+needs at least \(50n+1+5k\) sites, also in the unmarked
+case by Lemma~\ref{fr:forget}. It has exactly this many,
+one near each old site, since the count is one modulo
+five. The lower bounds therefore still follow from the
+old sites and leaves. In the terminal upper bound the
+strict slack at \(A_3\), of order \(\varepsilon\) for
+fixed \(m\), absorbs all the extra labels.
+This proves Theorem~\ref{fr:main}.\hfill\(\square\)
+
+The exact local distance, support, cover and radius
+calculations are in \texttt{free\_displacement.py}.
+The arguments above treat the iteration and all
+neighbourhood assertions.

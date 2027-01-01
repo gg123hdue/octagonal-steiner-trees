@@ -1,0 +1,543 @@
+{
+  "title": "The Steiner ratio of the regular octagonal plane and all equality networks",
+  "scope": "Signed edition 8. README commands and the standalone three_tests.py check from SUPPORT.md. No Lean or TeX build. Finite checks do not certify the full article.",
+  "inputs": {
+    "SHA256SUMS": "969b4a2689fa6cea4433a99d339fe4cd01c3fe54fe5f3786eb399a7891cf14d1",
+    "verified_entries": 105
+  },
+  "python": "3.14.11",
+  "compiler_version": "15.2.0",
+  "checks": [
+    {
+      "directory": ".",
+      "command": "python -B -S verify.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS manifest 105 source files and records"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S proof.py",
+      "exit_code": 0,
+      "stdout": [
+        "case k rows largest pairs clipped angle pressure final translations P6",
+        "zero 0 9 10 26 6 0 0 5 22 0",
+        "zero 1 3 1 3 0 0 0 0 0 0",
+        "zero 2 9 10 26 6 0 0 5 22 0",
+        "zero 3 6 2 12 3 0 0 3 18 0",
+        "generic 0 16 7 73 17 1 3 9 38 0",
+        "generic 1 3 1 3 0 0 0 0 0 0",
+        "P6 2 3 8 (1, -1) s=1",
+        "generic 2 50 14 471 125 1 77 36 112 1",
+        "P6 3 5 19 (-2, 3) s=1",
+        "generic 3 302 29 8700 1684 10 1375 295 814 1",
+        "PASS 398 rows 2 strip joins"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S check.py",
+      "exit_code": 0,
+      "stdout": [
+        "boundary k rows largest pairs clipped final shifts models",
+        "1 0 9 10 26 6 5 22 0",
+        "1 1 3 1 3 0 0 0 0",
+        "1 2 9 10 26 6 5 22 0",
+        "1 3 6 2 12 3 3 18 0",
+        "0 0 16 7 73 17 9 38 0",
+        "0 1 3 1 3 0 0 0 0",
+        "0 2 50 14 471 125 36 112 1",
+        "0 3 302 29 8700 1684 295 814 1",
+        "Independent totals 398 2"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S circle.py",
+      "exit_code": 0,
+      "stdout": [
+        "s k rows max pairs final translations survivors",
+        "zero 0 9 10 26 5 22 0",
+        "zero 1 3 1 3 0 0 0",
+        "zero 2 9 10 26 5 22 0",
+        "zero 3 6 2 12 3 18 0",
+        "positive 0 16 7 73 9 38 0",
+        "positive 1 3 1 3 0 0 0",
+        "positive 2 50 14 471 36 112 1",
+        "verified nine edges 2 4 11 (1, -1)",
+        "positive 3 302 29 8700 295 814 1",
+        "verified nine edges 3 3 11 (-1, 2)",
+        "extra turns [(0, 1368), (1, 446)]",
+        "PASS unrestricted closure and both six-point models"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S row_bridge.py .",
+      "exit_code": 0,
+      "stdout": [
+        "mode 0 rows 9 readings 0 failed readings 0 wind/ok []",
+        "mode 1 rows 3 readings 0 failed readings 0 wind/ok []",
+        "mode 2 rows 9 readings 0 failed readings 0 wind/ok []",
+        "mode 3 rows 6 readings 0 failed readings 0 wind/ok []",
+        "mode 4 rows 16 readings 16 failed readings 3 wind/ok [((0, 0), 3), ((0, 1), 13)]",
+        "mode 5 rows 3 readings 0 failed readings 0 wind/ok []",
+        "join 6 (3, 8, (1, -1)) -> (4, 11, (1, -1))",
+        "mode 6 rows 50 readings 150 failed readings 103 wind/ok [((0, 0), 51), ((0, 1), 47), ((1, 0), 52)]",
+        "join 7 (5, 19, (-2, 3)) -> (3, 11, (-1, 2))",
+        "mode 7 rows 302 readings 2094 failed readings 1795 wind/ok [((0, 0), 955), ((0, 1), 299), ((1, 0), 840)]",
+        "PASS. Matched rows, individual readings, failed readings: (398, 2260, 1901)"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S network_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "anchored models 48 compatible pairs 120 compatible triples 0",
+        "maximum dual norm 0 + 1/2 * sqrt(2)",
+        "unit directions 6 admissible linear maps 4",
+        "periodic array forced pairs verified",
+        "26 sites 12 candidate blocks 2 admissible decompositions",
+        "chains k=1..8 verified, last site count 131 decompositions 256"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S stability_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS calibrated junctions 4 arc tests 48",
+        "PASS two-way projection bounds, signed transfers 48",
+        "PASS sharp coefficient 2+3 sqrt(2)/2",
+        "PASS 36 sites, 16 candidates, 2 decompositions at t=0, 1 for 0<t<=1/8",
+        "PASS one-block gap, surviving topologies [30, 25, 18, 16, 10, 1]",
+        "PASS minimum gap certificate, 9 rows or 6 half-turn orbits",
+        "PASS terminal cover and clipping factor",
+        "PASS longer arms and their continuations",
+        "PASS moving-terminal constants"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S drift_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS chain contacts, MST levels, widths and motions 28",
+        "PASS enclosing radii, visible leaves and centres 66"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S check_interface.py",
+      "exit_code": 0,
+      "stdout": [
+        "circle.py 88c3d3dfa080a418aa242a1dc96a0e273589a45471aeffb26193692f422f662e",
+        "PASS two triangle charts, four rotations, six steps, ear signs and force reflection",
+        "PASS 7200 local lifted fans up to four revolutions (regression only)",
+        "PASS all nine contact derivatives and 21 trees of total mass alpha",
+        "PASS K 6 shift (1, -1) six marks, nine rods, physical t=1-u, formal-only residual + (3r-4)",
+        "PASS K 7 shift (-1, 2) six marks, nine rods, physical t=1-u, formal-only residual - (3r-4)",
+        "PASS. No closure search or generated tables used."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S sparse_laws.py",
+      "exit_code": 0,
+      "stdout": [
+        "support 1 mass patterns tested 0 laws 0",
+        "support 2 mass patterns tested 0 laws 0",
+        "support 3 mass patterns tested 0 laws 0",
+        "support 4 mass patterns tested 10 laws 0",
+        "support 5 mass patterns tested 172 laws 4",
+        "PASS all four labelled minimum laws on 55 contact trees"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S assembly_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS strict interior at all 56 nontrivial proper subsets of six vertices",
+        "PASS printed affine coefficients",
+        "PASS all subset, arm and nonnegativity tests at the four vertices",
+        "ear -1/2+2/5r 79/140+6/35r",
+        "spoke -3/70+4/35r 1/4+1/4r",
+        "rim 0 7/10+1/10r",
+        "rim tail 0 11/35+6/35r",
+        "rim head 0 71/140+19/140r",
+        "spoke slack 6/5-1/5r 9/5+3/20r",
+        "PASS second proof by four ear deletions and a wheel"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S verify_global.py",
+      "exit_code": 0,
+      "stdout": [
+        "Model, pressure interval, split sectors, joint supports: 48 480 (0+1r)/2",
+        "Multiplicity lattice and periodic forced blocks verified.",
+        "Ear intervals, six-force equations and four five-atom laws verified.",
+        "Both routed force systems, 8188 subset bounds and the wheel verified.",
+        "Unrestricted-support example: 3456 systems, 3176 nonsingular, 232/24/2/1 survivors; forced cycle.",
+        "Projected triple spans with >=5 rows: 68 ; five-subsets: 98",
+        "Independent minimum-support verification: 4 laws, all masses positive.",
+        "Positive-external-pressure seven-atom witness verified."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S five_global.py",
+      "exit_code": 0,
+      "stdout": [
+        "Systems, nonsingular, distinct candidates: 3456 3176 232",
+        "After contact index 0 remaining 24",
+        "After contact index 6 remaining 2",
+        "After contact index 2 remaining 1",
+        "PASS all laws on at most five trees have zero external pressure."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S spiral_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS two crossing contacts, gap, radii, five-site extension and bend",
+        "PASS spiral examples, full bottleneck arrays, diameters and displacements 25"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S spiral_upper_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS relative frames 144, admissible 15, endpoint and slope tests",
+        "PASS external contacts form matchings omitting terminal 5 [0, 1, 1, 0, 1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2]",
+        "PASS positive rank margin (3-sqrt(2))/20",
+        "PASS anchored 18 by 18 system and inverse row sums",
+        "PASS growth constants",
+        "PASS two-parameter spirals, arrays, diameters and motion 25"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S free_displacement.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS separation table and iterate bounds",
+        "PASS 5 equal-scale joins, 2 cross constraints, projection and padding",
+        "sites, candidates, forced, covers (11, 3, 2, 1)",
+        "sites, candidates, forced, covers (26, 14, 4, 1)",
+        "sites, candidates, forced, covers (31, 12, 4, 1)",
+        "PASS both sharp radii and 1377 vertex tests",
+        "PASS larger blocks and extra labels",
+        "PASS all local tests for free displacement"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S paired_geometry.py --samples",
+      "exit_code": 0,
+      "stdout": [
+        "Pass. Original and rotated norms, 5-block geometry, contact forcing, joint.",
+        "Covers 11 2 3 2 1",
+        "Covers 26 5 14 4 1",
+        "Covers 31 6 12 4 1",
+        "Pass. Two sharp radii, active leaves, central arms, all 1377 affine endpoint tests.",
+        "Pass. B4 attachment, A3 contacts, exact quadratic residue.",
+        "Pass. Independent interval elimination, n=1,...,24 (48 minimax problems).",
+        "Pass. MST, levels and singleton contacts m = 51 k = 0 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 52 k = 0 j = 1 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 51 k = 0 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 52 k = 0 j = 1 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 96 k = 9 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 100 k = 9 j = 4 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 96 k = 9 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 100 k = 9 j = 4 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 116 k = 3 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 118 k = 3 j = 2 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 116 k = 3 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 118 k = 3 j = 2 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 156 k = 1 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 159 k = 1 j = 3 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 156 k = 1 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 159 k = 1 j = 3 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 246 k = 9 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 250 k = 9 j = 4 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 246 k = 9 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 250 k = 9 j = 4 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 251 k = 0 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 253 k = 0 j = 2 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 251 k = 0 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 253 k = 0 j = 2 eps = (1+0r)/4096 joint B4",
+        "Pass. MST, levels and singleton contacts m = 366 k = 3 j = 0 eps = 0 joint A5",
+        "Pass. MST, levels and singleton contacts m = 370 k = 3 j = 4 eps = (1+0r)/4096 joint A5",
+        "Pass. MST, levels and singleton contacts m = 366 k = 3 j = 0 eps = 0 joint B4",
+        "Pass. MST, levels and singleton contacts m = 370 k = 3 j = 4 eps = (1+0r)/4096 joint B4"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S seven_witness.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS 7 distinct terminal MSTs. x=0, y=sqrt(2)/10.",
+        "13569 14569 0",
+        "12589 12589 0",
+        "3569 14569 1",
+        "23689 24689 0",
+        "24689 2689 1",
+        "12479 23479 0",
+        "13578 13578 0"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S check_catalog.py seven-laws.txt",
+      "exit_code": 0,
+      "stdout": [
+        "PASS 16116 distinct labelled supports, 22 pressure pairs, 198 mass multisets."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S pressure_dimension.py seven-laws.txt",
+      "exit_code": 0,
+      "stdout": [
+        "PASS 2837 equal pairs, 78 unequal pairs, 452 exact rank tests.",
+        "PASS three segments and ten-tree triangle of area 1/100."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S recovery_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS ordinary-ray attachments, 64 frames and one exception",
+        "PASS five local constants and the forced equal scales at index 2",
+        "PASS 2 blocks, 18 edges, 10 leaves and visibility",
+        "PASS chain endpoint margins and 55 site pairs on [0,1/100]",
+        "PASS 4 blocks, 36 edges, 18 leaves and visibility",
+        "PASS chain endpoint margins and 210 site pairs on [0,1/100]",
+        "PASS 6 blocks, 54 edges, 26 leaves and visibility",
+        "PASS chain endpoint margins and 465 site pairs on [0,1/100]",
+        "PASS 8 blocks, 72 edges, 34 leaves and visibility",
+        "PASS minimum eight-block incidence pattern and orientations, 3 x 48 tests",
+        "PASS chain endpoint margins and 820 site pairs on [0,1/100]",
+        "PASS model lengths, separations and numerical margins",
+        "PASS induced grid tree at j = 1 blocks 5 sites 26",
+        "PASS induced grid tree at j = 7 blocks 51 sites 256",
+        "PASS induced grid tree at j = 40 blocks 289 sites 1446",
+        "PASS induced grid tree at j = 80 blocks 581 sites 2906",
+        "PASS induced grid tree at j = 151 blocks 1107 sites 5536"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S grid_recovery_check.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS variation, centred blocks, clearance point, padding and lower slope",
+        "PASS k = 1 steps 0 blocks 1 padding 0",
+        "PASS k = 2 steps 0 blocks 1 padding 1",
+        "PASS k = 7 steps 1 blocks 3 padding 4",
+        "PASS k = 37 steps 15 blocks 31 padding 6",
+        "PASS k = 80 steps 38 blocks 73 padding 7",
+        "PASS k = 301 steps 145 blocks 289 padding 12",
+        "PASS k = 3120 steps 1557 blocks 3115 padding 5"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S local_envelope.py",
+      "exit_code": 0,
+      "stdout": [
+        "Feasible vertices across all 64 shared-site choices 1010",
+        "PASS upper constants and the maximizing shared-site lists",
+        "PASS equality displacements and allowed relative orientations",
+        "PASS both endpoints at two blocks and all nine ordered frames at four"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S verify_support.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS 88 patterns, 82856 mask pairs, 9804 feasible lines.",
+        "Intersections, positive, subset sums, block totals, viable trees: 561219 44263 2044 153 0",
+        "PASS possible planes and lines 198161 1451990",
+        "Lines needing exceptional point tests 3026",
+        "Points, subset hits, retained 8518016 835466 29168",
+        "PASS 7 distinct terminal MSTs. x=0, y=sqrt(2)/10.",
+        "13569 14569 0",
+        "12589 12589 0",
+        "3569 14569 1",
+        "23689 24689 0",
+        "24689 2689 1",
+        "12479 23479 0",
+        "13578 13578 0",
+        "x y mass-multisets laws",
+        "0:0:1 14:-9:170 1 1",
+        "0:0:1 8:-5:70 1 4",
+        "0:0:1 2:-1:10 4 25",
+        "0:0:1 2:3:70 1 1",
+        "0:0:1 8:-5:10 3 5",
+        "0:0:1 16:3:170 1 1",
+        "0:0:1 0:1:10 53 8617",
+        "0:0:1 10:1:70 2 3",
+        "0:0:1 6:5:70 3 18",
+        "0:0:1 1:1:10 2 3",
+        "-1:1:10 6:-3:20 1 4",
+        "2:-1:10 1:0:10 11 654",
+        "2:-1:10 -1:2:10 11 419",
+        "11:-6:35 0:0:1 4 32",
+        "-1:1:5 1:0:5 24 812",
+        "4:-1:30 3:1:30 6 45",
+        "2:3:70 5:4:70 3 36",
+        "8:-5:10 3:-1:10 45 1426",
+        "1:0:10 4:-1:20 11 1112",
+        "-2:3:20 3:-1:20 8 752",
+        "2:-1:5 2:-1:10 4 50",
+        "-5:4:5 0:0:1 14 2096",
+        "PASS 16116 labelled laws and supports. 22 pressure pairs, 198 mass multisets."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S verify_corners.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS corner C. 4897 mass candidates, 31 realizable, 101 labelled laws.",
+        "PASS corner Y. 105124 mass candidates, 107 realizable, 1482 labelled laws.",
+        "PASS both twelve-tree tables, ranks 11 and 10, areas.",
+        "PASS 29 and 829 spaces, 1318 supports, 24 extensions, matched 34 edges.",
+        "PASS 29 and 829 spaces, 6209 triples, 7 survive O, none survive C.",
+        "PASS 1296 single-row and 22 two-row obstructions, 115248 H trials.",
+        "PASS three tests [346, 253, 212] and 12 pooled vertex representations on lists [18, 225, 463]",
+        "PASS analytic extension tests, 811 span survivors, 5 survive O,C and none H."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S pressure_selector.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS both twelve-tree tables, ranks 11 and 10, areas.",
+        "PASS. Three and four regions, unique corner laws, smooth and affine selectors.",
+        "O 12 admissible columns, 8 vertex supports",
+        "H 18 admissible columns, 199 vertex supports",
+        "C 14 admissible columns, 32 vertex supports",
+        "Y 11 admissible columns, 5 vertex supports",
+        "PASS. Precisely two lists of size at most twelve within the column span."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S affine_origin.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS one G zero at O, 16 joined tests, none at Y.",
+        "PASS two G zero at O, 44 single and 80 double omissions, none at Y."
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S pressure_selector.py 1/20 1/10",
+      "exit_code": 0,
+      "stdout": [
+        "lower 11",
+        "  156b3  7:-3:80",
+        "  19ccd  3:4:80",
+        "  1cce5  8:1:80",
+        "  2ab55  -10:9:40",
+        "  2ab56  13:-3:40",
+        "  3278b  7:-1:80",
+        "  33599  13:-5:80",
+        "  66953  0:1:40",
+        "  73589  2:-1:40",
+        "  998cb  1:1:40",
+        "  9cae1  3:-1:40",
+        "upper 11",
+        "  156b3  7:-3:80",
+        "  19ccd  3:0:80",
+        "  1cce5  8:3:80",
+        "  2ab55  -10:11:40",
+        "  2ab56  13:-4:40",
+        "  3278b  7:-1:80",
+        "  33599  13:-5:80",
+        "  55cca  0:1:40",
+        "  73589  2:-1:40",
+        "  998cb  1:2:40",
+        "  9cae1  3:-2:40",
+        "smooth 12",
+        "  156b3  7:-3:80",
+        "  19ccd  419:-184:1680",
+        "  1cce5  -2:31:336",
+        "  2ab55  -388:323:840",
+        "  2ab56  181:-65:420",
+        "  3278b  7:-1:80",
+        "  33599  13:-5:80",
+        "  55cca  -89:67:840",
+        "  66953  89:-46:840",
+        "  73589  2:-1:40",
+        "  998cb  -17:22:210",
+        "  9cae1  19:-11:105",
+        "affine 13",
+        "  998cb  0:1:20",
+        "  3278b  7:-1:80",
+        "  156b3  7:-3:80",
+        "  66953  1:0:40",
+        "  19ccd  7:0:80",
+        "  2ab55  -13:19:80",
+        "  1cce5  -7:6:80",
+        "  6ab45  2:-1:40",
+        "  33599  17:-7:80",
+        "  55cc9  -1:1:40",
+        "  9cae1  2:-1:20",
+        "  2ab56  13:-3:80",
+        "  1cce6  13:-3:80"
+      ]
+    },
+    {
+      "directory": "single",
+      "command": "python -B -E -S -s check_one.py",
+      "exit_code": 0,
+      "stdout": [
+        "Attainment by two explicit blocks. All eighteen closed rods covered.",
+        "All 21 pairs certified {'far': 73, 'done': 607, 'terms': 2482, 'hit': 75, 'tight': 1}"
+      ]
+    },
+    {
+      "directory": "single",
+      "command": "python -B -E -S -s check_profile.py",
+      "exit_code": 0,
+      "stdout": [
+        "Verified all 24 ordered bounds {'far': 94, 'done': 802, 'terms': 3295, 'tight': 323, 'hit': 119}",
+        "10 nearest site value (-230, 320) drawing upper bound (217, 0) all 36 half rods covered",
+        "30 nearest site value (-1269, 1041) drawing upper bound (199, 0) all 36 half rods covered",
+        "51 nearest site value (36, -10) drawing upper bound (20, 0) all 36 half rods covered",
+        "60 nearest site value (-154, 144) drawing upper bound (46, 0) all 36 half rods covered"
+      ]
+    },
+    {
+      "directory": "single",
+      "command": "python -B -E -S -s check_corners.py",
+      "exit_code": 0,
+      "stdout": [
+        "Corner-only upper and lower {'far': 7, 'done': 51, 'terms': 239, 'hit': 1, 'tight': 1} {'unique': 1}"
+      ]
+    },
+    {
+      "directory": ".",
+      "command": "python -B -S three_tests.py",
+      "exit_code": 0,
+      "stdout": [
+        "PASS three tests [346, 253, 212] and 12 pooled vertex representations on lists [18, 225, 463]"
+      ]
+    }
+  ],
+  "passed": 32,
+  "total": 32
+}

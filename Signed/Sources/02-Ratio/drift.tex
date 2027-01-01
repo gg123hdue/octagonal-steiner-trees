@@ -1,0 +1,278 @@
+\subsection{Exact errors on chains of blocks}\label{sn:drift-section}
+
+The coefficient in \eqref{sn:sharp} is independent of cardinality.
+Both errors in the moving-terminal problem require coefficients
+growing at least linearly. This remains true even if the levels
+can change arbitrarily. Write
+\[
+  \sigma=2r-1,\qquad \tau=2-u,\qquad \nu=1-u,\qquad
+  c_s=s\tau/2+u,\qquad \rho_s=\max\{s\sigma/2,c_s\}.
+\]
+
+\begin{theorem}[Exact motion of a chain]\label{sn:drift}
+For integers \(j,k\ge1,\ n=j+k\) and sufficiently small \(t>0\)
+there are \(5n+1\) terminals \(P_t\) and a tree \(X_t\)
+through them with excess \(\alpha t\) in Theorem~\ref{sn:moving}
+for \(B=b(P_t)\). Over equality targets \(P'\) and their
+shortest networks \(Y\), consider the two errors
+\[
+       \max_i N(p_i-p'_i),\qquad d_H(X_t,Y).
+\]
+Under \(b(P')=h\circ B\) for \(h\) as in that theorem,
+the minimum of each error is \(t\rho_k\).
+Without this condition each minimum is \(tR_{j,k}\), where
+\(R_{j,k}=R_{k,j}\) and, for \(j\le k\),
+\[
+ R_{j,k}=
+ \begin{cases}
+    jk\sigma/(2n), & j\ge3,\\[2pt]
+    c_j\displaystyle\max\left\{
+       \frac{k\sigma}{k\sigma+2c_j},
+       \frac{k\tau+u}{n\tau+2u},
+       \frac{\nu k\sigma}{c_j+\nu(k\sigma-2)}
+             \right\},&j=1,2.
+ \end{cases}
+\]
+In either problem one target attains both minima.
+\end{theorem}
+
+In particular for \(n\ge2\), taking \(j=1\) shows that
+\(C_{5n+1}\) in Theorem~\ref{sn:moving} must be at least
+\(16\rho_{n-1}/\alpha\ge 8(n-1)\sigma/\alpha\). Without the condition on the
+levels take \(j=\lfloor n/2\rfloor,\ k=n-j,\ n\ge6\) for
+a linear lower bound.
+
+\begin{proof}
+Put \(d=b-2c\), so \(N(d)=2r-1\). Define
+\[
+     H_s=\bigcup_{i=0}^{s-1}\big(id+P_6-2c\big).
+\]
+The successive joints, including the two outer ends, are
+\(0,d,\ldots,sd\). Adding \(2c\) gives the chain of blocks
+\(I(i,-2i)\) in lattice coordinates. Only neighbours meet,
+each in a single site. Thus the lattice separation test gives
+equality. Denote its union of block trees by \(W_s\).
+
+Take
+\[
+    P_t=H_j\cup\big(jd+(1+t)H_k\big),\qquad
+    X_t=W_j\cup\big(jd+(1+t)W_k\big).
+\]
+At \(t=0\) these give \(H_n,W_n\). The two trees still meet
+only at \(jd\) for small \(t\), by separation of nonincident
+segments and the unchanged directions there.
+Between the two parts excluding the joint there are just two
+unit contacts at \(t=0\). Indeed the last row on the left and
+the first on the right have one site on either side of the
+joint. Only the next row on each side can contribute another
+endpoint, since a unit step changes the row by at most one.
+Relative to the joint the pairs at parameter \(t\) are
+\[
+       -b,\; -(1+t)c \qquad\text{and}\qquad c,\; (1+t)b .
+\]
+Their lengths are \(1+(1-u)t\) and \(1+ut\), since
+\((1,q)\) supports both differences in the indicated order.
+All other cross distances stay above \(1+t\).
+The left part merges at one, then the two contacts add distinct
+sites of the right part, and all other mergers occur at \(1+t\).
+Thus
+\[
+     M(P_t)=5n+(5k-1)t,\qquad
+     \mathcal H^1_N(X_t)=5\alpha(n+kt).
+\]
+
+\paragraph{Local rigidity of the chain.}
+The decomposition of \(H_n\) is unique. The spanning list
+consists entirely of ones so every block has unit scale.
+These blocks can only be of types \(I,J\), as proved for the lattice above.
+After adding \(2c\), the row at \(1-2i\), \(0\le i<n\), consists of
+\(i,i+1\) in the horizontal lattice coordinate. No block
+starts on an odd row, since the next odd row shifts by one
+to the left, whereas a block would require zero or two.
+A block centred on this row must be \(I(i,-2i)\) or
+\(J(i+1,-2i)\). At \(i=0\) the second option leaves the
+array. Thereafter it meets the preceding forced block in two
+sites. This proves uniqueness by induction.
+
+All labelled equality sets sufficiently close to \(H_n\)
+have these same block incidences and directions. Indeed in
+any sequence converging to the labelled \(H_n\), take a
+subsequence with fixed incidences, model labellings and
+symmetries. Scales converge to positive limits by the contact
+distances. The path inequalities persist in the limit,
+so uniqueness applies. Each labelled displacement within a
+block in the subsequence is a positive multiple of its limit.
+
+At successive scales \(l,l'\) near one, the cross contact
+from \(-lb\) to \(-l'c\), relative to their joint, has
+length \(ul+(1-u)l'\). It must be at least
+\(\max(l,l')\), forcing equality. Thus every such target
+is a translate of \(aH_n\) for one \(a>0\), with the
+corresponding labels.
+
+\paragraph{Recovering the terminals from the network.}
+Even for the Hausdorff error alone, a sequence of target
+networks converging to \(W_n\) has terminal sets converging
+to \(H_n\) up to relabelling. Indeed pass to a subsequence
+with convergent terminals, fixed coincidences, block
+incidences and symmetries. Single-point targets cannot
+converge to \(W_n\). The union of the limiting block trees,
+allowing zero scales, is \(W_n\). Their summed length is
+\(\alpha\) times the spanning cost of the limiting terminals
+by continuity. Thus for the limiting set \(P_\infty\),
+\[
+ \alpha M(P_\infty)\le S(P_\infty)
+       \le \mathcal H^1_N(W_n)\le\alpha M(P_\infty).
+\]
+Here limiting coincidences simply remove zero spanning edges.
+Thus \(W_n\) is a shortest equality network on those terminals.
+
+Suppress degree-two points and consider the graph on
+trivalent vertices, joining neighbours. For \(W_n\) it is
+a path on \(4n\) vertices. Each model path runs from \(J_3\)
+to \(J_0\) and successive blocks meet at \(p_1\) of one
+and \(p_4\) of the next. In any equality representation,
+Theorem~\ref{sn:rigid} makes the trivalent vertices exactly
+the free junctions. Each block occupies four consecutive
+vertices of this path, forcing the partition starting at
+one end. Each group has scale one by the lengths of its
+three internal edges. The edge between successive groups
+has length one and contains their shared terminal at its
+midpoint, since every terminal arm has length at most \(1/2\).
+All remaining terminals are the leaves. This recovers
+\(H_n\) with no labels coalesced. Thus every sufficiently
+close target network is a translate of \(aW_n\), with
+\(a\) near one, by local rigidity and uniqueness.
+
+The Hausdorff distance bounds every displacement between
+corresponding leaves of such nearby trees. Indeed if \(x,y\)
+are two corresponding leaves, their incident segments have
+the same inward direction \(w\). Take a norming covector \(f\)
+for \(x-y\). If \(f\cdot w\le0\), the distance from \(x\)
+to the segment at \(y\) is \(N(x-y)\). Otherwise interchange
+the leaves and negate \(f\). All nonincident segments stay
+away by separation in \(W_n\).
+
+\paragraph{Two scaled chains.}
+Only nearby targets matter since the desired errors tend
+to zero. Use the given labels for the terminal problem and
+the geometric correspondence for the network problem.
+Write \(a=1+\delta t\) and dilate about \(jd\), then
+translate by \(tz\). Since \(H_j-jd=-H_j\), the terminal
+displacements, from target to source, are exactly \(t(K-z)\)
+for
+\[
+                   K=\delta H_j\ \cup\ (1-\delta)H_k .
+\]
+Matching corresponding points of the trees gives the same
+upper estimate as for the terminals, since each block tree
+lies in the parallelogram of its terminals. We show that
+the least enclosing radius of \(K\) is already forced by
+the displacements of the unshared leaves, giving the same
+lower bound for the network problem.
+
+Use four unit covectors
+\[
+ g_1=(1,-q),\quad g_2=(q,-1),\quad
+ g_3=(1,q),\quad g_4=(-q,-1).
+\]
+The convex hull of \(H_s\) is the sum of the three segments
+\([0,b],[0,d-b],[0,(s-1)d]\). Its projection intervals are
+\[
+ [0,s\sigma],\qquad[-u,s\tau+u],\qquad
+ [0,s\tau],\qquad[-1,1]
+\]
+in this order. The first two widths give radius at least
+\(\rho_s\), attained by the centre \(sd/2\) by symmetry.
+These widths persist using just the three leaves at offsets
+\(b,sd,sd-b\) in each part measured out from the joint,
+with inversion on the left. Indeed \(g_1\) attains its
+extremes at \(b,sd\), and \(g_2\) at \(b,sd-b\).
+
+Under the condition on levels all target levels are
+\(a=h(1)\le1\), so \(\delta\le0\). The second part alone
+requires radius at least \(\rho_k\), and \(\delta=0\),
+\(z=kd/2,\ h(x)=\min(x,1)\) give equality. Without this
+condition we need only \(0\le\delta\le1\). Outside this
+range one of the two parts already requires the radius
+at the nearer endpoint or more.
+
+\paragraph{The enclosing radius.}
+For \(0\le\delta\le1\) set
+\[
+  M=\max\{j\delta,k(1-\delta)\},\qquad
+  m_0=\max\{\delta,1-\delta\},\qquad
+  P=\max\{(j\tau+u)\delta,(k\tau+u)(1-\delta)\}.
+\]
+The eight vertices of \(D\) in clockwise order are
+\(g_1,g_2,g_4,-g_3,-g_1,-g_2,-g_4,g_3\). Their maxima
+on \(K\), indexed from zero, are
+\[
+  (h_0,\ldots,h_7)=(\sigma M,P,m_0,0,0,um_0,m_0,\tau M).
+\]
+We claim the least enclosing radius is
+\begin{equation}\label{sn:three}
+ \max\{A,B_0,T_5\},\quad
+ A=\sigma M/2,\qquad B_0=(P+um_0)/2,\qquad
+ T_5=\nu(\sigma M+2m_0).
+\end{equation}
+Indeed write \(f_i\) for the ordered covectors and minimize
+\(\max_i(h_i-f_i\cdot z)\) over centres \(z\). At a minimum
+the active covectors contain zero in their convex hull, since
+a strict separator gives a descent direction. Three or fewer
+suffice by Carath\'eodory's theorem. The radius equals their
+weighted average of the \(h_i\), with weights balancing the
+covectors. Conversely every such average is a lower bound.
+Opposite pairs give at most \(\max\{A,B_0\}\), with both
+values attained. For a minimal triple the three angular gaps
+are \(90^\circ,135^\circ,135^\circ\). The averages are
+\[
+     T_i=q h_i+\nu(h_{i-3}+h_{i+3})
+                  \qquad (i\bmod 8),
+\]
+by direct balance. Using \(M\ge m_0\) and
+\(2m_0\le P\le\tau M+um_0\), substitution gives
+\[
+ T_6\le T_1\le B_0,\qquad
+ \max\{T_2,T_3,T_7\}\le T_5,\qquad
+ T_4\le T_0\le 2\nu A+q T_5.
+\]
+Here \(q\tau=\nu\sigma\) and \(2\nu+q=1\).
+This proves \eqref{sn:three}. All its lower bounds use
+only \(g_1,-g_1,g_2,-g_2,g_4\), with \(g_4\) maximized
+at \(sd-b\) in each unscaled part. Thus the same three
+leaves of each part suffice, as claimed.
+
+\paragraph{Optimizing the dilation.}
+Interchange the two parts if necessary so that \(j\le k\).
+We can restrict \(\delta\) to \([1/2,k/n]\). Moving to the
+nearer endpoint from outside this interval can only decrease
+\(M,m_0,P\) weakly. On this interval \eqref{sn:three} becomes
+\[
+ \max\left\{
+ c_j\delta,\quad
+ \frac{k\sigma(1-\delta)}2,\quad
+ \frac{k\tau(1-\delta)+u}2,\quad
+ \nu\big(k\sigma(1-\delta)+2\delta\big)
+ \right\}.
+\]
+For \(j\ge3\) take \(\delta=k/n\). The two centres then
+coincide, and \(\rho_s=s\sigma/2\) for \(s\ge3\), giving
+the minimum by the second term. For \(j=1,2\) the first term
+is largest at \(k/n\) by the same common-centre argument,
+since \(c_j/j\ge\rho_k/k\), and at \(1/2\) the third
+term is at least the first.
+The last three terms decrease for \(k\ge2\). Hence the
+minimum occurs at the last intersection of the first term
+with these three lines. The three intersection parameters
+are exactly the fractions in the statement. For \(j=k=1\)
+the interval is a singleton and substitution gives the same
+formula. This proves the theorem.
+\end{proof}
+
+For \(j=1\), the middle fraction is largest up to \(k=6\)
+and the third takes over at \(k=7\). For \(j=2\), the
+middle fraction is largest up to \(k=3\) and the first
+takes over at \(k=4\). These comparisons are affine in
+\(k\) after clearing denominators. In particular the diameter bound alone is
+strictly too small at \(j=1,\ k\ge7\).

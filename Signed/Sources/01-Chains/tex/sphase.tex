@@ -1,0 +1,116 @@
+\section{A one-parameter family beyond the local ball}\label{ss:family}
+Let \(d,t\ge0\), not both zero. Define \(X(d,t)\) by
+\begin{equation}\label{se:family}
+\begin{aligned}
+ A&=(-t,2d+t),& B&=(0,0),& C&=(d+t,3d),\\
+ D&=(d+2t,d-t),& E&=(2d+3t,4d-t),& F&=(2d+4t,2d-2t).
+\end{aligned}
+\end{equation}
+Up to translation \(P=X(1,r)/2\). Write \(x=t/d\), using \(\infty\) when \(d=0\). Denote a homogeneous linear function \(ad+bt\) by \([a,b]\). The following result uses finite exact certificates.
+
+\begin{theorem}[Family and sharp one-sided bounds]\label{st:family}
+Throughout \eqref{se:family} the minimum length is given by
+\[
+ S=\begin{cases}
+ [4+2r,\,4+3r],&0\le x\le(8-r)/31,\\
+ [5r,\,17-7r],&(8-r)/31\le x\le 1/3,\\
+ [4+2r,\,5+2r],&1/3\le x\le (8-2r)/7,\\
+ [8,\,2+3r],&(8-2r)/7\le x\le\infty.
+ \end{cases}
+\]
+These expressions agree at common endpoints. The principal topology is uniquely optimal for \(x>(8-2r)/7\). Furthermore
+\begin{equation}\label{se:asym}
+ S-\alpha M \ \ge\
+   \frac{3q}{2}\max\{rd-t,0\}+\frac{7r}{10}\max\{t-rd,0\}.
+\end{equation}
+Equality holds exactly on \(t=0,\ t=rd,\ d=0\), so both coefficients are sharp. The unique minimum ratio within this family is \(\alpha\), at \(x=r\).
+\end{theorem}
+
+\subsection{Terminal cost}
+The spanning lengths, with a choice of tree at each stage, are as follows.
+\begin{center}
+\begingroup\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range of \(x\)&\(M\)&Tree edges\\\midrule
+\(0\) to \(3r-4\)&\([5r,13-2r]\)&\(AC,AD,BD,CE,DF\)\\
+\(3r-4\) to \(1\)&\([2+4r,12-3r]\)&\(AB,AC,BD,CE,DF\)\\
+\(1\) to \(r\)&\([10-4r,4+5r]\)&\(AB,AC,BD,CE,DF\)\\
+\(r\) to \(2\)&\([10+2r,5r-2]\)&\(AB,BC,CD,DE,EF\)\\
+\(2\) to \(\infty\)&\([2+6r,2+3r]\)&\(AB,BC,CD,DE,EF\)\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+One verification splits the nonnegative parameter interval at all zeroes of the two components of each pair difference and their sums and differences. Within each resulting piece split again at all crossings of distinct edge-length functions. Kruskal's algorithm gives the displayed costs on the 13 resulting open pieces. Continuity gives the endpoint values. Substituting the values for \(S\), it suffices by linearity to check \eqref{se:asym} on the rays in the union of both breakpoint lists. The positive differences at all rays except \(0,r,\infty\) give the stated equality test.
+
+\subsection{First and second distinct topology values}
+Use the following groups of topologies. The letters in this subsection are names for sets of trees.
+\[
+\begin{array}{rl@{\qquad}rl}
+ X&\topo{AB.ABC.EF}& U&\topo{CE.ACE.BD}\\
+ V&\topo{AB.ABC.DF},\ \topo{AC.ABC.EF}& Z&\topo{BD.ABD.CE}\\
+ Y&\topo{AC.ACE.BD},\ \topo{CE.ACE.DF}& W&\topo{AB.ABD.CE},\ \topo{BD.ABD.EF}\\
+ J&\topo{AB.ABC.DE},\ \topo{BC.ABC.EF}&&
+\end{array}
+\]
+The first four linear forms \(f,a,b,c\) below are the four successive lines of the formula for \(S\) in \cref{st:family}. Three other forms are needed for the second distinct value.
+\[
+       \ell=[4+2r,\,11r-6],\qquad e=[6+r,\,5r],\qquad j=[5r,\,3+3r].
+\]
+Rows in the following table refer to open intervals, each starting at the preceding endpoint, the first starting at 0. A subscript gives the dimension of the minimizing placement polytope on \emph{each} indicated topology. A plus sign denotes union.
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Right endpoint&Minimum&Topologies&Next value&Topologies\\\midrule
+\((16-3r)/119\)&\(f\)&\(U_1\)&\(\ell\)&\(Z_3\)\\
+\((8-r)/31\)&\(f\)&\(U_1\)&\(a\)&\(Y_0\)\\
+\(1/3\)&\(a\)&\(Y_0\)&\(f\)&\(U_1\)\\
+\(1/2\)&\(b\)&\(Y_1\)&\(f\)&\(U_1+W_1\)\\
+\(r/2\)&\(b\)&\(Y_1\)&\(e\)&\(V_1\)\\
+\((8-2r)/7\)&\(b\)&\(Y_1\)&\(c\)&\(X_0\)\\
+\((4+r)/7\)&\(c\)&\(X_0\)&\(b\)&\(Y_1\)\\
+\(2\)&\(c\)&\(X_0\)&\(e\)&\(V_1\)\\
+\(\infty\)&\(c\)&\(X_0\)&\(j\)&\(J_2+V_2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The knots require separate attention. A tie between the first two values changes which level counts as second. The following entries are the complete knot data for positive finite \(x\), in the same order as above. The minimum is obtained by continuity.
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Knot&Minimizers&Next value&Next topologies\\\midrule
+1&\(U_1\)&\(a\)&\(Z_3+Y_0\)\\
+2&\(U_1+Y_0\)&\((140+91r)d/31\)&\(W_2\)\\
+3&\(Y_0\)&\(f\)&\(U_1+W_0\)\\
+4&\(Y_1\)&\(f\)&\(U_0+W_1+V_1\)\\
+5&\(Y_1\)&\(e\)&\(V_1+X_0\)\\
+6&\(Y_1+X_0\)&\(e\)&\(V_1\)\\
+7&\(X_0\)&\(b\)&\(Y_1+V_1\)\\
+8&\(X_0\)&\(e\)&\(V_1+J_1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(x=\infty\) the values and names in the last open interval still apply, with all four second-level dimensions reduced to one. At \(x=0\) the minimum is attained by \(U,Z,\topo{AF.BD.CE}\). The next value is \(5rd\), attained by \(Y,W\) and \(\topo{AD.ABD.CE},\topo{BD.ABD.CF},\topo{AE.ACE.BD},\topo{CE.ACE.BF}\). All eleven placements at this endpoint are rigid on their respective topologies.
+
+\subsection{Finite proof of the tables}
+\begin{proof}[Proof of \cref{st:family} and the two rank tables]
+For each of the 105 topologies we use a partition into cones between successive parameter rays. There are 454 cones in total, counting different topologies separately. On each cone a single ten-component covector \(y\) satisfies \(C_T^\top y\le c\). For each of the two boundary rays the certificate gives a nonnegative vector \(z\) supported only on columns where equality holds, with \(C_Tz=b(X(d,t))\). We use the ray representative \((1,x)\) at finite \(x\) and \((0,1)\) at infinity. By linear combination the whole cone is certified, with value \(y\cdot b(X(d,t))\). In particular the cones need not be inferred from numerical sampling.
+
+Intersect every such piece with every applicable row interval. The listed topologies must have the stated affine values. Each unlisted function is compared with the second value at both ends of the intersection. Equality at an interior endpoint of the row is forbidden and identical functions are forbidden there. This proves that no unlisted function can reach either rank in the open interval. Sorting the 105 values at each knot proves the remaining assertions.
+
+For dimensions we use a second witness at one interior ray in each row and at every knot. Let \(I_y=\{i:C_i^\top y=c_i\}\). The new witness has \(z_i>0\) on \emph{every} index of \(I_y\), with the same equality of displacements. Hence the dimension is
+\begin{equation}\label{se:nullity}
+                 |I_y|-\operatorname{rank}(C_T[:,I_y]).
+\end{equation}
+Any one edge can have at most two tight rays and these are independent. Thus this dimension also counts placements of free vertices. For a given topology whose value is linear on an interval the union of possible positive supports is constant on the open interval. Indeed any interior ray is a positive combination of any other interior ray and a boundary ray on the opposite side, with the identical-ray case immediate. Combine optimal vectors, using linearity of the value and continuity at that boundary. This justifies one rank calculation per listed topology per interval.
+
+The data files \texttt{family.json} and \texttt{family\_rank.json} supply these witnesses. The checkers described in \cref{ss:repro} verify all arithmetic in \(\Q(r)\). The terminal computation above and \eqref{se:asym} then complete the proof.
+\end{proof}
+
+\step{Direct check on the central interval}
+For \(1\le x\le2\) a smaller certificate also works. On \(\X\) place \(O,U,V,W\) at
+\[
+            (0,2d),\quad(d+t,2d),\quad(d+2t,2d-t),\quad(2d+3t,2d-t).
+\]
+The directions agree with those at \(P\), so \(g\) gives the exact length \(8d+(2+3r)t\). In \texttt{six\_witness.json} one support per remaining topology gives a strictly larger lower bound at both endpoints. This proves unique topology on that closed interval without the longer partition.

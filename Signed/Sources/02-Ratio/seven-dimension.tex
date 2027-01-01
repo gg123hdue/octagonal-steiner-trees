@@ -1,0 +1,130 @@
+\subsection{The dimension of the pressure image}
+Let \(\mathcal P_k\) denote the pairs \((x,y)\) attained by laws
+on at most \(k\) trees of this assembly. Put
+\[
+ O=(0,0),\quad H=((4r-5)/5,0),\quad V=(0,(1+r)/10),\quad
+ D=((8-5r)/10,(3-r)/10).
+\]
+Write \([A,B]\) for the closed segment with those endpoints.
+\begin{theorem}\label{rp:dimension}
+The accumulation points of \(\mathcal P_8\) form exactly
+\[
+     [O,H]\ \cup\ [O,V]\ \cup\ [O,D] .
+\]
+In particular, on these segments the minimum support is eight
+except at \(O\) and those pairs of Theorem~\ref{rp:law-count}
+that belong to the segments,
+where the respective minima are five and seven.
+The set \(\mathcal P_9\) lies in a finite union of lines.
+\(\mathcal P_{10}\) contains the triangle of area
+\(1/100\) with vertices \(O,H\) and
+\[
+     B=((2+3r)/70,(5+4r)/70).
+\]
+Thus ten trees are necessary and sufficient almost everywhere
+in this triangle.
+\end{theorem}
+
+The left side of Figure~\ref{rp:dimensions} shows the three segments and the individual pressure pairs.
+
+\begin{proof}
+On a fixed list of trees \(I\), write \(m\) for the nonnegative
+atom masses. Their pressure pair \(\pi(m)=(x,y)\) is linear in \(m\).
+The law polytope has the form
+\[
+             m\ge0,\qquad A_I m=b .
+\]
+Indeed take the total-mass equation and the eighteen contact equations
+in Theorem~\ref{rp:global-five}, moving the linear terms in \(x,y\)
+to the left. The tree cuts \eqref{rp:xy} imply \(|x-ry|<1\),
+so both arms are admissible. The first row is all ones, with right
+side \(\alpha\), hence this polytope is bounded. At a vertex the
+columns on its support are independent, since a dependence would
+allow a small displacement in both directions. Any nonzero
+pressure image therefore requires rank at least seven, by choosing
+a vertex of positive total external pressure.
+
+\paragraph{One-dimensional images on eight trees.}
+With at most eight columns a nonconstant image requires eight
+columns and rank seven. The polytope is a segment. Each endpoint
+with nonzero pressure has exactly seven trees. If both images
+are nonzero the two supports share six trees. Group the supports
+from Theorem~\ref{rp:law-count} by their six-element subsets.
+Among the resulting unordered pairs, \(2{,}837\) have equal images.
+For the other 78 the two images belong to the same one of the
+three stated segments.
+
+Suppose one endpoint maps to \(O\). All its trees are compatible.
+Among the seven trees at the other endpoint at most five are
+compatible, by the catalogue. Hence the endpoint at \(O\) has
+five or six trees. In the five-tree case at least four must be
+shared. Comparing the 32 supports of Theorem~\ref{rp:couple} with
+the catalogue, all such links end on the stated segments.
+
+In the six-tree case all five compatible trees at the positive
+endpoint must be shared. Among seven-tree laws away from the three
+segments, exactly 516 have five compatible trees, giving 452 distinct
+sets \(W\) of five. We detail a short exclusion test. Compatible
+columns have entries \(1\) followed by eighteen contact indicators.
+Their span over the reals is defined over the rationals. If six
+such columns span \(b\), they also span the rational part \(b_0\)
+of \(20b\), by taking rational annihilators. This vector starts
+with \(14\), followed twice by
+\[
+        (10,10,5,5,10,5,5,10,10).
+\]
+For every \(W\) the five columns augmented by \(b_0\) have rank
+six. A sixth column completing the span would belong to this
+augmented span with a nonzero coefficient on \(b_0\).
+There is no such compatible tree column. Indeed take six independent rows starting with the
+first and try the \(2^5\) binary choices on the other five.
+Reconstruct the full column by linearity, testing for binary entries,
+ten edges and connectivity. For 316 sets this gives just \(W\),
+and for 136 sets one further tree with zero coefficient on \(b_0\).
+This excludes every proposed sixth column.
+
+\paragraph{Realizing the segments and the triangle.}
+The table gives three laws in the edge numbering of
+Theorem~\ref{rp:global-five}. The third column denotes the external
+edge, if present. The last three columns give masses with the
+indicated scale factors.
+\[
+\begin{array}{ccc|rrr}
+ \text{first}&\text{second}&\text{external}&20m_O&10m_H&140m_B\\ \hline
+ 12478&23468&-&0&0&6+2r\\
+ 23478&23478&-&2+r&3r-3&10+8r\\
+ 23678&23678&-&2+r&7r-8&0\\
+ 14579&13569&-&0&8-5r&0\\
+ 14569&14569&-&3-r&0&16-11r\\
+ 13579&13579&-&1+3r&12-7r&14+21r\\
+ 12589&12589&-&6-2r&8-5r&38-20r\\
+ 13479&3579&47&0&4r-5&0\\
+ 1289&24589&47&0&4r-5&4+6r\\
+ 14678&3678&06&0&0&10+8r
+\end{array}
+\]
+Direct summation verifies the columns. Interpolating the three
+laws fills the triangle since \(\det(H,B)=1/50\).
+The pairs \(O,H\) and \(O,B\) each use eight trees in union.
+For \(R=(0,r/10)\), the five-tree comparison above gives a link
+from \(O\) to \(R\), and the six-element groups give one from
+\(R\) to \(V\). Those groups also link
+\(E=((4-r)/30,(3+r)/30)\) to \(D\). Since \(E\in[O,B]\)
+and \(B\in[O,D]\), interpolation covers all three segments.
+The support comparisons, span tests and table are checked by
+\texttt{pressure\_dimension.py}. There are only finitely many
+choices of \(I\), so singleton images add no accumulation points.
+
+\paragraph{Nine trees.}
+Rank at least eight on at most nine columns leaves an image of
+dimension at most one. In rank seven choose a vertex with positive
+external pressure, if one exists. Its seven columns form a basis.
+For each remaining tree express its column in this basis. Increasing
+its mass by \(t\) and subtracting \(t\) times the basis coefficients
+from the original masses preserves the equations. For small \(t>0\)
+this move is feasible and uses just eight trees. Its image lies on
+the line through \(O\) and the original pressure pair by the
+eight-tree result, including when the move has constant image.
+These directions form a basis of the kernel, so the entire image
+lies on that line. Finiteness of the set of lists finishes the proof.
+\end{proof}

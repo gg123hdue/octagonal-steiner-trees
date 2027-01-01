@@ -1,0 +1,167 @@
+\subsection{A secondary choice in the plane}
+\label{sn:direct}
+
+In the plane a tie breaker suffices to select common
+directions. Here and below secondary length is the sum of
+the secondary norms of the straight edge displacements.
+This distinction matters when a shortest connection in
+\(N\) also has a drawing with a bend.
+
+For related results in uniform orientation metrics see
+Brazil, Thomas, Weng and Zachariasen~\cite[Sections~3--4]{rp:Brazil}.
+They give directional restrictions and length-preserving
+shifts. Their cross theorem assumes that every minimum for
+the terminals is full. We describe the tie breaker explicitly
+because we shall need to select within only some of the
+minimizing topologies, and to obtain a single direction
+even in a shared sector of the norm.
+
+\begin{theorem}[Secondary selection]\label{sn:secondary}
+Let a reduced straight minimum in the octagonal plane have
+at least three leaves and no internal terminal. Suppose
+that among all sufficiently close minima on the same sites
+it locally minimizes secondary length for some strictly
+convex norm \(H\). Closeness here allows resolving a junction
+by a short edge. Then it is a regular uniform tree in the
+sense of \eqref{ord:directions}, or a single four-leaf cross.
+\end{theorem}
+
+\begin{proof}
+\textbf{Angles.}
+In any fixed resolution there are supporting forces on
+the oriented edges, reversed on reversal and balancing
+at every free vertex. On positive edges the force pairs
+with the displacement to give its norm. At zero it can be
+any member of the dual unit ball \(D\), subject to balance.
+Indeed displacements of the free vertices give a subspace
+of edge variations. A minimum of the sum of the norms on
+the corresponding affine space has a norming functional
+annihilating that subspace, by taking a support in the
+quotient. Its edge components belong to \(D\) and the
+sums at the vertices are zero. The assertion also applies
+after grouping any pair of arms at a junction by a zero
+link. Thus the two supporting forces can be chosen with
+sum in \(D\).
+
+Consequently the angular gap between two arms is at least
+\(90^\circ\), with equality only for compass rays. In fact
+each supporting direction lies within \(22.5^\circ\) of
+the ray, and the extreme directions of its possible supports
+have angles in \(22.5^\circ+45^\circ\mathbb Z\).
+For a gap less than \(90^\circ\) the outer ends of the
+two angular ranges are separated by less than \(135^\circ\),
+hence by at most \(90^\circ\). The same holds for a right
+angle unless both rays are compass rays. But two such
+forces have Euclidean lengths at least one and their sum
+has Euclidean length at least \(\sqrt2\), larger than the
+radius of \(D\). This proves the angle assertion. The only
+possible free vertices are tripods and compass crosses.
+At a tripod opposite rays would force a perpendicular
+third ray and are impossible by \(2q<1\) and balance.
+
+\paragraph{Removing a cross with a neighbor.}
+Take the cross at \(O=0\), with its neighboring free vertex
+at \(E=(e,0)\), \(e>0\). In this frame use the transported
+secondary norm. If the neighbor is a cross, the strict
+shortening in Lemma~\ref{ord:select} applies. If it is
+a tripod, its other rays lie to the right of the vertical
+through \(E\), possibly on it, one above and one below.
+Their angles from east add to at least \(90^\circ\).
+If one angle is greater than \(45^\circ\), take that arm
+above, and put \(P=(t,t)\), \(Q=(e-t,t)\).
+Move the north and east pair at \(O\) to \(P\), add \(OP\),
+and move the tripod to \(Q\). For sufficiently small \(t>0\)
+the steep arm and the north arm each change by \((q-1)t\)
+in \(N\). The remaining tripod arm increases by at most
+\(rt\). Counting \(OP\) and the shortening of \(PQ\), the
+net change is at most \((4r-6)t<0\).
+
+The remaining rays at \(E\) are northeast and southeast.
+Keep \(P\) but now use \(Q=(e+t,t)\). The new edge \(OP\)
+is paid for by the decrease on the northeast arm for both
+norms. The horizontal edge has unchanged displacement.
+Write the old north and southeast vectors as
+\((0,a)\), \((b,-b)\). Their replacements are
+\[
+ (-t,a-t)=(0,a-2t)+t(-1,1),\qquad
+ (b-t,-b-t)=(b-t)(1,-1)+(0,-2t).
+\]
+For \(0<2t<\min(a,b)\) the total \(N\)-length is unchanged.
+Each displayed sum lies in a linearity cone of \(N\).
+In \(H\) both triangle inequalities are strict and the
+transferred vectors cancel in length by central symmetry.
+This contradicts the secondary choice. Any cross left in
+the tree has only leaves as neighbors.
+
+\paragraph{Synchronizing the directions.}
+We may thus assume the tree is trivalent with positive
+edges. In the dual octagon one unit force determines the
+other two balancing unit forces up to order, by the chord
+argument in Lemma~\ref{ord:select}. Hence a single force
+triple and its negative alternate throughout the tree.
+If each force lies inside a side the resulting frame is
+pure, as in that lemma. Otherwise use \eqref{ord:forces}.
+The two fixed colors have directions \(e_0,e_1\), while
+each edge of the remaining color may initially have its
+own \(\lambda\) in \eqref{ord:directions}.
+
+Consider adjacent junctions joined by an edge of one fixed
+color. Write \(B\) for the other fixed direction and let
+\(X,-Y\) be the two outward vectors of the remaining color,
+so \(X,Y\) lie in the same sector. If they are not parallel,
+the line through \(B\) meets neither this sector nor its
+negative except at zero. Thus the coefficients of \(B\)
+in the basis \(X,Y\) have opposite signs. Translate both
+junctions by a small signed multiple of \(B\) so that
+the two remaining vectors, written with consistent signs,
+become
+\[
+              (1-c)X+dY,\qquad cX+(1-d)Y,
+              \qquad 0<c,d<1 .
+\]
+Indeed the common translation is \(cX-dY\). The joining
+edge is unchanged and the two arms of color \(B\) trade
+equal displacements, preserving total length in both
+norms. The displayed vectors have unchanged total cost
+in \(N\) by linearity on the sector, and strictly smaller
+total cost in \(H\). This is impossible. Across an edge
+of the remaining color the two incident parameters already
+agree. Connectivity now gives a common \(\lambda\).
+\end{proof}
+
+\paragraph{Why the choice matters.}
+There are full minima with an extra junction next to a cross.
+In order \(0,\ldots,4\) take
+\[
+      (-1,0),\ (0,1),\ (1+u,u),\ (1+u,-u),\ (0,-1).
+\]
+Use a cross at the origin joined to a tripod at \((1,0)\).
+The six edges all have length one. For completeness here is
+a short certificate for the minimum. Use the following rows
+of leaf forces and the horizontal-axis reflections of the
+first two, permuting the leaves with the reflection.
+\[
+\begin{array}{c|ccccc}
+ &0&1&2&3&4\\ \hline
+ A&(-1,-q^2)&(q,1)&(q,1)&(2-r,-2q)&(-q,-1)\\
+ B&(-1,-q)&(0,2q)&(2q,2-r)&(1,-q)&(-2q,r-2)\\
+ C&(-1,0)&(-1/2,r-1/2)&(1,0)&(1,0)&(-1/2,1/2-r)
+\end{array}
+\]
+The sums vanish, all forces belong to \(D\), and the works
+are \(6,2+3r,2+3r\). Each binary topology on five leaves
+specifies two disjoint pairs of sibling leaves. A row is
+valid when both pair sums belong to \(D\), since this
+checks every internal edge. For the first three rows the
+allowed pairs are respectively
+\[
+\begin{array}{c|ccccccc}
+ A&01&02&03&13&14&23&24\\
+ B&01&02&03&13&14&24&34\\
+ C&02&03&12&13&14&24&34 .
+\end{array}
+\]
+With the two reflections they cover all fifteen choices,
+as also verified in \texttt{cross\_check.py}.
+The equal-cost motion in the proof already gives distinct
+shortest drawings for \(0<t<1/2\).

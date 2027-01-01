@@ -1,0 +1,216 @@
+\subsection{The sharp estimate at all excesses on one block}
+\label{sn:blocksharp}
+
+Take \(P=P_6\) by similarity. Keep \(K,e,R\) from the
+proof of Theorem~\ref{sn:stability-thm}, without the
+smallness condition, and let \(Y\) be the unique
+minimizer. Put
+\[
+            L=(1+r)/4,\qquad g=(1-u)/2=2\gamma L .
+\]
+We certify a gap \(g\) for all other topologies, then
+clip the arcs while retaining that gap. This leaves only
+the model topology with \(R<1\).
+
+\paragraph{A minimum collection of force rows.}
+A row of six vectors \(f_i\in D\) summing to zero
+certifies a lower bound \(\sum_i f_i\cdot p_i\) on any
+topology where each internal split has force sum in
+\(D\) on one side, hence on both. Indeed root the tree
+and sum the leaf pairings along the paths from the root.
+Each edge displacement is paired with the sum on its
+descendant side. This works also for arcs and zero lengths.
+
+Here are six rows, also used after a half-turn, which
+negates the vectors and reverses the columns. Put
+\(a=2q,\ d=2-r,\ s=q^2,\ t=3r-4\).
+\[
+\renewcommand{\arraystretch}{1.08}
+\begin{array}{c|cccccc}
+ &0&1&2&3&4&5\\\hline
+ 1&(-s,-1)&(1,q)&(-s,-1)&(1,q)&(-a,d)&(-a,d)\\
+ 2&(-q,-1)&(1,s)&(-q,-1)&(q,1)&(-1,-s)&(q,1)\\
+ 3&(s,-1)&(a,d)&(-d,-d)&(1,-s)&(-1,s)&(-q,1)\\
+ 4&(q,-1)&(1,-s)&(-1,s)&(1,-s)&(-1,s)&(-q,1)\\
+ 5&(s,-1)&(t,0)&(q,-1)&(d,d)&(-1,q)&(-q,1)\\
+ 6&(q,-1)&(1,-q)&(0,0)&(0,0)&(-1,q)&(-q,1)
+\end{array}
+\]
+All six lower bounds are at least \(4+r/4=5\alpha+g\)
+by substitution. Index the topologies by their three
+internal splits. If the four junctions form a path,
+choose the three labels on the side of the middle
+split containing 0 and one pair in each triple,
+giving \(10\cdot3^2=90\) choices. Otherwise take a
+partition into three pairs, giving 15 choices.
+Delete a topology when the three sums for a row or its
+half-turn have both coordinates of magnitude at most one
+and absolute coordinate sum at most \(r\). After successive
+rows the counts are
+\[
+              105,\ 30,\ 25,\ 18,\ 16,\ 10,\ 1 .
+\]
+Only the model splits \(01,45,012\) remain, writing a
+string for either side of a split. The test is reproduced
+in \texttt{stability\_check.py}. The bound is sharp for
+\(01,35,012\). Use junctions, in path order,
+\[
+          J_0,\quad p_2,\quad z=(-L,3/2),\quad z+(q,q)/4
+\]
+incident respectively with \(01,2,4,35\), for a total of
+\(4+r/4\). The arm at 2 has length zero.
+
+At this threshold at least nine distinct rows and at
+least six orbits under half-turn are needed, as used
+above. Here each topology must be covered by a single
+row. Consider
+\[
+\begin{array}{ccc}
+ T_1=(01,35,012)&T_2=(01,45,013)&T_3=(02,35,012)\\
+ T_4=(01,24,35)&T_5=(01,24,013)&T_6=(02,13,024).
+\end{array}
+\]
+Adjoin the half-turns of \(T_1,T_4,T_5\). The union of
+any two of the nine lists contains one of the split
+collections in the table below or its half-turn. The same
+holds between \(T_i\) and the half-turn of \(T_j\) for
+distinct \(i,j\le6\), by direct inspection. We list
+\(v_I\) in the order of the indicated splits, with
+the displayed sides.
+\[
+\begin{array}{c|c|c|c}
+ \text{splits}&z&(v_I)&\text{cost}\\\hline
+ 01,02 & b+c& -c,-b&4\\
+ 01,13,45 & c&-c,b,c&4\\
+ 13,012&2c&b-c,-c&4\\
+ 01,024&b+c&-c,-b&4\\
+ 01,45,012&J_2&J_0-J_1,J_3-J_2,J_1-J_2&5\alpha\\
+ 02,013&J_3&c-J_3,(L,-L)&3/2+2r
+\end{array}
+\]
+In each case the split constraints bound the row value by
+\[
+  \sum_I N(v_I)+\sum_i N\Big(p_i-z-\sum_{I\ni i}v_I\Big)
+       =\text{cost}<4+r/4 ,
+\]
+by expanding the pairing. The half-turn preserves the
+bound. Thus no row reaching the threshold covers two
+of the nine topologies and no orbit covers two of the
+first six.
+
+\paragraph{Clipping and covering.}
+Let \(Q\) be the intersection of the eight closed
+supporting half-planes of \(P\) with compass outward
+normals. Every point of \(Q\) lies within \(3/5\) of a
+terminal. To check this, put
+\[
+       a_0=(u,u)/2,\qquad h_0=(u,3-u)/2 .
+\]
+The vertices of \(Q\) in order are \(0,a_0,h_0,p_5,
+p_5-a_0,p_5-h_0\). Inside the parallelogram use the four
+unit triangles on consecutive triples. In each triangle
+call the ends of its edge parallel to \(b\) the points
+\(x,y\) and the third vertex \(z\). The point
+\(5(x+y)/16+3z/8\) is within \(3/5\) of all three by
+substitution. Joining it to the edge midpoints proves the
+claim by convexity of the three balls.
+
+Outside the parallelogram it suffices by central symmetry
+to cover the two triangles with vertices
+\(0,a_0,p_1\) and \(p_1,h_0,p_5\).
+The first splits at the midpoint of \(0p_1\) since \(a_0\)
+is at distance \(1/2\) from both ends. For the second take
+the two points on \(h_0p_5\) at distances \(1/4,\,1/2+u\)
+from \(h_0\), measured along \((-u,u)\). The first is
+within \(3/5\) of \(p_1,p_3\), the second of \(p_3,p_5\),
+and \(N(h_0-p_1)=1-u\). Join those points to the
+respective midpoints of \(p_1p_3,p_3p_5\) to finish
+the cover.
+
+Set \(R_0=L\) for a non-model topology of \(K\), and
+\(R_0=0\) for the model topology. In both cases the
+length is at least \(5\alpha+2\gamma R_0\).
+If \(z\in K\) exceeds one supporting line of \(Q\)
+by Euclidean height \(h>0\), orthogonally clip all arcs
+to its inner half-plane. In the compass frame the cost
+drop on each step is at least \(q\) times the absolute
+difference of the two excess heights, by the formula for
+\(N\). Indeed the tangential component is unchanged, and
+the normal component drops in absolute value by exactly
+this difference. Choose a leaf-to-leaf path through \(z\).
+Taking suprema over partitions refined at \(z\) gives
+a total saving of at least \(2qh\). The clipped placement on the same topology
+has the same lower bound. Consequently
+\[
+    K\subset Q+(1-u)(R-R_0)D .
+\]
+Indeed \(h\le\gamma(R-R_0)/q\), and moving out all
+eight lines by this amount adds the indicated multiple
+of the dual octagon. This follows from support functions,
+since every edge normal of the sum is a compass direction
+and the support of \(D\) in each such direction is one.
+
+Now \(Y\subset Q\), and \(\max_D N=1+q^2\).
+Since \((1-u)(1+q^2)<2/5\), the terminal cover gives
+\[
+ d_H(K,Y)\le 3/5+(1-u)(1+q^2)(R-R_0).
+\]
+This suffices for \(R\ge1\), and also for every non-model
+topology since then \(R\ge R_0=L>3/5\).
+
+\paragraph{Extending the projection argument.}
+For the remaining case the scalar balance and
+\eqref{sn:budget} hold at every \(R<1\). The block
+leaves are fixed. We verify the places where smallness
+was used to keep projections on finite edges.
+
+For a vertical overshoot \(z=(h,k)\), \(k>0\), at the
+junction with south arm, write \(C'=-rh\) for the
+remaining branch sum. The sums \(A,B,C'\) are disjoint,
+so with the backward reserve \(b_0\) and
+\(R'=R-b_0/\gamma\),
+\[
+ u(k+|h|)\le (|A|+|B|+|C'|)/2+u b_0\le R .
+\]
+Use the longer adjacent diagonal, taken northeast by
+reflection. Put \(\tau=u(k+h)\), \(\sigma=u(k-h)\).
+If \(\tau<0\), then \(k\le|h|\le uR\) so \(N(z)\le R\).
+If \(0\le\tau\le L\), project onto the diagonal at
+distance \(|\sigma|\le R\). If \(\tau>L\), that
+diagonal is followed by a vertical segment of length
+\(1/2\) heading north, at all four junctions. We have
+\[
+ |h-uL|\le uR,\qquad
+ uL-uR\le k\le rR\le uL+1/2+uR ,
+\]
+using \(h=u(\tau-\sigma)\) and \(|h|\le uR\).
+Projection onto this vertical segment with truncation
+therefore gives distance at most \(R\).
+
+For a northeast overshoot use \(a_z,b_z\) as before.
+If \(a_z\le0\), then \(-a_z-b_z\le R'+b_0\le R\),
+since \(a_z\) is a tail sum disjoint from \(B\) and
+\(b_z\ge B-b_0\). This bounds distance to the junction.
+If \(a_z>0\), the projection onto the south ray suffices
+unless \(-k>1/2\). In that case the distance to its end
+is at most \(|h|-k-1/2\le rR-1/2<R\).
+
+In reverse we may assume \(R<3/5\) by the terminal
+cover. In the earlier argument for a missed initial
+portion, an adjacent diagonal arc always reaches the
+needed projection. Its far end is fixed or its model
+length is \(L\) and the longitudinal endpoint error is
+at most \(R<L\). The needed projection is nonpositive.
+For a missed northeast point \(p=t(u,u)\) with
+\(A<0\), the south arc might fail to reach the desired
+projection. Its far end must then be a junction displaced
+upwards by more than \(1/2+ut\). The absolute branch
+sums of its two outgoing diagonals total more than
+\(r(1/2+ut)=u+t\) and are disjoint from \(A,B\).
+The initial junction itself is thus at distance at most
+\[
+      |A|+B-t\le 2R-u-2t\le R
+\]
+from \(p\). Reflection covers the other cases.
+This proves \(d_H(K,Y)\le R\) for every excess.
+The passage to \(X\) and sharpness are as before.

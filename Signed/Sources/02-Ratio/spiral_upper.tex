@@ -1,0 +1,401 @@
+\subsection{Sharp dependence on the number of blocks and distinct scales}
+\label{sn:local-upper-section}
+
+The growth factor \(3+2r\) is optimal locally in a class
+containing the spirals. In fact it is the number of distinct
+scales that controls the exponent. We consider arbitrary
+nearby sites and networks. The competitors need not carry
+any prescribed block structure.
+
+\begin{theorem}\label{sn:local-upper}
+Let \(P^*\) be an equality set with a decomposition
+into \(n\ge1\) blocks at \(p\) distinct scales. Suppose
+the path inequality of Theorem~\ref{eq:assembly} is strict
+whenever the incidence path between two sites visits at
+least three blocks. Then the decomposition is unique.
+Moreover, in a neighbourhood of \((P^*,0)\) in the variables
+\((P,E)\), all conclusions of Theorem~\ref{sn:moving}
+hold with
+\[
+             C=2^{20}(n-p+1)(3+2r)^{p-1}.
+\]
+Here \(P\) has the same number of labels as \(P^*\).
+The neighbourhood may depend on \(P^*\).
+For each \(1\le p\le n\) the best common coefficient
+over these reference sets is bounded below by an absolute
+positive constant times \((n-p+1)(3+2r)^{p-1}\).
+\end{theorem}
+
+In particular the worst local growth over all \(n\)-block
+assemblies satisfying this strictness hypothesis is of order
+\((3+2r)^{n-1}\), while for a single scale it is linear.
+
+\begin{proof}
+We determine the allowable scale ratios at a joint.
+We then compare each part of a competitor with a single
+copy of the model and adjust all scales together.
+
+\paragraph{The two-block test.}
+Consider two adjacent blocks \(i,j\) at prescribed scales
+\(\lambda_i\ge\lambda_j>0\). In units of the first
+scale put \(s=\lambda_j/\lambda_i\). Using central
+inversion, take the joint indices \(h,k\) in
+\(\{0,1,2\}\). Encode the relative symmetry \(g=2v+e\)
+by reflecting in the horizontal axis if \(e=1\), then
+rotating by \(v\pi/4\), \(0\le v<8\). The table gives
+the allowed \(g\) by the lower endpoint \(c_{ij}\) of
+the admissible interval \(0<s\le1,\ s\ge c_{ij}\).
+Blank entries admit no such symmetry.
+\[
+\begin{array}{c|cccc}
+ (h,k)\backslash c_{ij}&0&3-2r&2-r&1\\ \hline
+ (0,0)&1,3,6,8&&10&15\\
+ (0,1)&4,5&&&7\\
+ (0,2)&&&&15\\
+ (1,0)&&12&5&7\\
+ (1,1)&&&&8\\
+ (2,0)&&&&15
+\end{array}
+\]
+The other three joint pairs are impossible. To reproduce
+the finite test take
+\(x=p_\ell-p_h,\ y=g(p_d-p_k)\) for all nonzero choices.
+For an omitted symmetry some unit \(x,y\) have \(N(x-y)<1\),
+excluding every \(s>0\) up to one by convexity.
+For a listed symmetry write \(\chi=c_{ij}\). For each pair
+one of the eight vertices of the dual ball evaluates to
+at least one on both \(x-\chi y\) and \(x-y\), proving
+sufficiency. For \(\chi>0\) some unit pair has
+\(N(x-\chi y)=1\) and left slope at least \(1-u\)
+for \(N(x-sy)\) at \(s=\chi\). This is checked by taking the minimum of
+\(-f\cdot y\) over the maximizing vertices there.
+It proves necessity by convexity from \(s=0\). These
+tests use 144 frames and are reproduced in
+\texttt{spiral\_upper\_check.py}.
+
+A further test describes the possible equalities. Drop
+every pair \(x,y\) for which a single dual vertex gives
+values strictly above one at both endpoints \(\chi,1\),
+allowing equality at \(\chi\) if \(\chi=0\). At most two pairs
+remain in each listed frame. They form a matching and none
+uses index 5 in either block. This is also checked by the
+script. Thus any such cross contacts miss the designated
+end of each block.
+
+\paragraph{Uniqueness.}
+Consider the graph of all site pairs whose distance equals
+their bottleneck. Every contact of every admissible
+decomposition belongs to this same graph. No three blocks
+meet by Theorem~\ref{sn:rigid}, so the adjacency graph of
+the prescribed blocks is a tree. For \(n>1\) take a leaf
+block, sharing just one site \(v\) with its neighbour.
+The designated end of the leaf block has degree two in the
+site graph. Indeed the only possible extra contacts go
+across the joint with that neighbour, by our strictness
+hypothesis. They miss this end by the matching test.
+
+In any other decomposition, that site must be an end in
+just one block and both its contacts are prescribed.
+Their distinct Euclidean lengths determine which incident
+vector is the copy of \(c\) after normalizing the end to 0.
+As in Lemma~\ref{sn:spiral-rigid}, this fixes the whole
+block. Two blocks cannot share two labels by the incidence tree
+condition. Hence no site in this leaf block except \(v\)
+can meet another block, since that would require at
+least two contacts outside it,
+contrary to the matching property. Removing its five
+unshared sites retains the hypothesis. Induction proves
+uniqueness, the one-block case being immediate.
+
+\paragraph{One block at a time.}
+Use \(X,B,E\) as in Theorem~\ref{sn:moving}. Extract an
+arc tree \(K\) and expand it to a full trivalent topology.
+For \(P\) sufficiently close to \(P^*\) and \(E\) small
+this must be the expansion of the unique optimum on
+\(P^*\). Indeed the other finitely many topologies have
+a positive gap there, continuous under moving the marks,
+and \(\mathcal H^1_N(K)\le\alpha M(P)+E\). The expansion
+is unique since the only extra vertices needed are those
+for zero leaves at shared terminals.
+
+Use the supports of Lemma~\ref{sn:fixed} on this topology.
+As before write the defect of each arc as \(l-f\cdot z\)
+for length \(l\), support \(f\) and displacement \(z\),
+and write \(\epsilon\) for the total defect. On a block
+\(i\), let \(d_e\) be the actual distances in \(P\) of
+the nine prescribed contacts and \(y_e\) the nine pressures
+of Theorem~\ref{rp:bands}. Write
+\[
+ \lambda_i=\max d_e,\qquad \omega_i=\max d_e-\min d_e,
+ \qquad D_i=\sum_{e\text{ in }i} y_e d_e-\alpha M_i ,
+\]
+where \(M_i\) is the cheapest tree on those contacts.
+The maximizing covectors of the contacts stay unchanged
+by proximity. Hence the same six leaf equations on each
+block, paired with the new positions, give
+\[
+ E=\mathcal H^1_N(X)-\mathcal H^1_N(K)
+      +\epsilon+\sum_i D_i+
+            \alpha\left(\sum_i M_i-\sum\Lambda(B)\right).
+\]
+The last term is nonnegative since the union of those
+trees spans all the marks.
+
+In fact \(D_i\ge\mu\omega_i\) for \(\mu=(3-r)/20\).
+For a nonempty proper subset \(F\) of the nine contacts,
+let \(\operatorname{rank}(F)\) be its forest rank. Then
+\[
+          \alpha\operatorname{rank}(F)-\sum_{e\in F}y_e
+                    \ge\mu .
+\]
+For a connected spanning subset use the missing mass at
+least \(1/4\). Otherwise sum over nonsingleton components,
+using the table of proper subsets in the proof of
+Theorem~\ref{rp:cone}. The least margin is attained
+on a triangle. Integrate over thresholds from the smallest
+to the largest \(d_e\), taking \(F\) to be the edges up to
+the threshold. This proves the bound by the spanning tree
+rank formula.
+
+We record a quantitative form of the resulting approximation.
+Let \(\epsilon_i\) sum the defects of the arcs of block \(i\),
+including in full any incident zero-leaf defects from the
+reference topology. Thus
+\(\sum_i(D_i+\epsilon_i)\le2E\).
+In its model frame, anchor terminal 0. Use an \(18\) by
+\(18\) matrix on the coordinates of the other five terminals
+and four junctions. The first nine entries of its output
+are the contact displacements evaluated on their model
+unit covectors. The last nine are the model tree edge
+displacements paired with \(Jw\), where \(w\) is the
+corresponding compass direction. Use the actual terminal
+in place of the attachment to a zero leaf. The following
+figures follow by elimination, also implemented in
+\texttt{spiral\_upper\_check.py}.
+\[
+\begin{array}{c|cc}
+  |\det| & \multicolumn{2}{c}{\text{maximum inverse row sum of absolute values}}\\
+       &\text{first nine columns}&\text{last nine columns}\\ \hline
+   160-112r&2+5u&3+3u
+\end{array}
+\]
+Relative to the exact block of scale \(\lambda_i\),
+the first nine residuals have magnitude at most
+\(\omega_i\le13D_i\). The other nine are at most
+\(9\epsilon_i\) by \eqref{sn:budget} and the zero-leaf
+bound, since \(1/\gamma<9\). Both inverse row sums are
+below six and \(N(x,y)\le r\max(|x|,|y|)\). Hence each
+anchored position is within \(120(D_i+\epsilon_i)\) of
+its model value. In particular each relative displacement
+within this block has error at most \(240(D_i+\epsilon_i)\).
+
+\paragraph{Deficits at joints.}
+Let \(U\) be the ultrametric of path maxima on the
+incidence tree with scales \(\lambda_i\). Every pair is
+joined by a chain of contacts at most its path maximum,
+so \(B\le U\). Also
+\[
+ \sum\Lambda(U)-\sum\Lambda(B)
+    =5\sum_i\lambda_i-\sum\Lambda(B)
+    \le 5\sum_i\omega_i+E/\alpha\le65E .
+\]
+Sort the blocks by \(\lambda_1\ge\cdots\ge\lambda_n\),
+using now the scales chosen from the actual contact lengths.
+Assign each pair of distinct labels \(x,y\) to the least index
+\(i(x,y)\) on its incidence path, so \(U_{xy}=\lambda_{i(x,y)}\).
+We claim the stronger estimate
+\[
+  \Omega_i=\max_{i(x,y)=i}(\lambda_i-B_{xy}),\qquad
+  \sum_i\Omega_i\le\sum\Lambda(U)-\sum\Lambda(B)\le65E .
+\]
+Indeed, at threshold \(s\) select one maximizing pair for
+each \(i\) with \(\lambda_i-\Omega_i\le s<\lambda_i\).
+The selected pairs form a forest on the classes of
+\(U\le s\). No pair gives a loop. If there were a cycle,
+even of length two, take the smallest index \(i\) on it.
+The other selected pairs on the cycle use only blocks of
+index greater than \(i\). Paths within classes also avoid
+block \(i\) since \(\lambda_i>s\). Concatenating gives a
+walk joining the selected endpoints for \(i\) while
+avoiding that block, impossible in the incidence tree.
+Every selected edge is internal to a class of \(B\le s\),
+so the difference of the two class counts is at least the
+number of selected edges. Integration proves the claim.
+
+For adjacent \(i<j\) apply the two-block test with the
+reference orientations in that order. If
+\(s=\lambda_j/\lambda_i<c_{ij}\) nearby, the reference ratio
+must equal \(c_{ij}\) by admissibility and the left slope
+applies by piecewise linearity. The corresponding pair in
+the scaled models has distance at most
+\(\lambda_i-(1-u)(c_{ij}\lambda_i-\lambda_j)\).
+Its actual distance is at least \(\lambda_i-\Omega_i\)
+since the pair is assigned to \(i\). With
+\(A_i=D_i+\epsilon_i\), the two relative position errors
+total at most \(240(A_i+A_j)\). Therefore, writing
+\(\mathcal J_i\) for the neighbours of \(i\) of greater index and
+taking empty maxima as zero,
+\[
+  \eta_i=\max_{j\in \mathcal J_i}(c_{ij}\lambda_i-\lambda_j)_+
+  \le \frac{\Omega_i+240(A_i+\max_{j\in \mathcal J_i} A_j)}{1-u}.
+\]
+The adjacency tree has degree at most six. Thus
+\(\sum_i\eta_i\le(65+240\cdot 7\cdot2)E/(1-u)\).
+
+\paragraph{Choosing one contraction for all labels.}
+We require \(h\) to be constant on each interval in the
+union \(I=\bigcup_i[\lambda_i-\Omega_i,\lambda_i]\).
+Put \(\lambda_{n+1}=\theta_{n+1}=0\), and write
+\[
+   \zeta_i=\operatorname{length}\big(I\cap[\lambda_{i+1},\lambda_i]\big),
+   \qquad w_i=\max\{\zeta_i,\eta_i\}.
+\]
+Since \(\sum\zeta_i\le\sum\Omega_i\), we have
+\(\sum_i w_i\le 2^{14}E\). For \(i=n,\ldots,1\) choose
+\[
+ \theta_i=\min\left\{
+   \theta_{i+1}+\lambda_i-\lambda_{i+1}-\zeta_i,\quad
+   \min_{\substack{j\in \mathcal J_i\\c_{ij}>0}}\theta_j/c_{ij}
+              \right\},
+\]
+omitting an empty inner minimum. At this step replace
+each already chosen \(\theta_j,\ j>i\), by
+\(\min(\theta_j,\theta_i)\).
+This truncation preserves all previously established
+comparisons \(\theta_j\ge c_{kj}\theta_k\), since the
+coefficients are at most one. It also preserves
+nonnegative successive gaps and can only decrease them.
+The final gaps satisfy
+\[
+       0\le\theta_i-\theta_{i+1}
+            \le\lambda_i-\lambda_{i+1}-\zeta_i .
+\]
+Set \(h(\lambda_i)=\theta_i\), including \(h(0)=0\).
+Interpolate in each gap with slope zero on \(I\) and a
+single slope in \([0,1]\) on the rest of that gap, then
+continue with slope one after \(\lambda_1\). The gap
+bounds guarantee this is possible, even if intervals overlap.
+
+At \(P=P^*,E=0\) the recursion keeps every scale unchanged,
+by admissibility. With any fixed sorting it is continuous,
+and only finitely many sortings occur. Thus the new scales
+tend to their reference values. Reassemble the model blocks
+on the same incidence tree with these scales, directions
+unchanged, anchoring one terminal at its position in \(P\).
+The new assembly satisfies the path inequalities within one
+or two blocks by construction and on longer paths by the
+strictness hypothesis and continuity. All sites are still
+distinct. This gives the equality set \(P'\) and network
+\(Y\). The new bottlenecks are exactly \(h\circ B\), since
+every entry of \(B\) lies in the prescribed interval of its
+corresponding path maximum in \(U\).
+
+\paragraph{Summing the losses.}
+Group consecutive indices of equal \emph{reference} scale.
+Write \(b_v\) for the size of group \(v=1,\ldots,p\) in
+descending order, and \(W_v\) for the sum of \(w_i\)
+in that group. For small perturbations the truncations can
+operate only within a group, and comparisons with
+\(c_{ij}<1\) within a group are slack.
+Let \(R_v\) be the largest loss \(\lambda_i-\theta_i\) in
+group \(v\) or any later group. Then
+\[
+ R_p\le W_p,\qquad R_v\le a^{-1}(R_{v+1}+W_v)\quad(v<p).
+\]
+Indeed a comparison in step \(i\) against a later group
+can give loss at most \((R_{v+1}+w_i)/a\), since
+\(c_{ij}\ge a\) whenever positive. A comparison within a
+group or a gap constraint increases the previous maximum
+loss by at most \(w_i\). Truncating a smaller level
+cannot cause greater loss than at the level doing the
+truncation. This proves the recurrence, including the
+last group where no division is needed.
+
+Write \(L=n-p+1\), so \(b_v\le L\). Iteration gives
+\[
+ R_v\le a^{v-p}\sum_{z=v}^p W_z,\qquad
+ \sum_i(\lambda_i-\theta_i)
+    \le\sum_{v=1}^p b_v R_v
+    \le \frac{2^{14} L a^{1-p}}{1-a}\,E .
+\]
+Along any incidence path the relative position errors
+sum to at most \(480E\), and the scale changes move
+the endpoint by at most \(D_0\sum_i(\lambda_i-\theta_i)\)
+in addition. Allow also \(4E\) for a zero-leaf arc.
+Since \(484+D_0 2^{14}/(1-a)<2^{16}\), every terminal
+and junction moves by at most \(A=2^{16}L a^{1-p}E\).
+The loss of \(h\) is bounded by the same number, since
+its maximum occurs at \(\lambda_1\).
+The arc argument of Theorem~\ref{sn:moving} now gives
+\(d_H(X,Y)\le16A\), as every arc's excess over its chord
+is at most its defect. The bound on the sum of the
+forced jumps follows as there.
+
+\paragraph{Matching lower bounds.}
+For \(p=1,\ n\ge2\) apply Theorem~\ref{sn:drift} with
+\(j=1,\ k=n-1\). The reference chain meets our strictness
+hypothesis. Indeed the functional \((1,-q)\) has width
+\(\sigma\) on one block and increases by \(\sigma\) per
+step, so pairs two or more steps apart have distance at
+least \(\sigma>1\). This gives \(C\ge8(n-1)\sigma/\alpha\).
+For \(n=p=1\) take the model and its tree with all
+off-diagonal \(B\)-entries equal to \(1-t\). Then
+\(E=5\alpha t\), and the target diameter is at most
+\(D_0(1-t)\), giving a positive lower bound.
+
+For \(p\ge2\) start with the spiral of \(p\) blocks from
+Lemma~\ref{sn:spiral-rigid}, with \(\delta=a^{p-1}\).
+Adjoin the \(L-1\) translates \(P_6-hp_5\) for
+\(h=1,\ldots,L-1\), so the outer \(L\) blocks are at unit
+scale. Consecutive translates meet at an end and all their
+other cross distances exceed one. Indeed these distances
+are norms of sums of two nonzero model sites, each having
+one of \((\pm q,1)\) as a norming covector and giving
+positive values on both. Translates two or more steps
+apart have vertical separation at least \(p_{5,y}>1\).
+Every added site has nonpositive ordinate, whereas sites
+of the smaller spiral blocks have ordinate at least
+\(3/2-aD_0>1\). This verifies all path inequalities and
+the strictness hypothesis.
+
+Decrease only the last scale by \(t\), as in the case
+\(j=0\) of Theorem~\ref{sn:spiral}. Its gap and calibration
+proof applies unchanged by uniqueness at the reference set.
+With \(B\) the actual bottleneck array, the spanning list
+has the same changes as there, hence \(E=\alpha t/2\).
+We claim that for sufficiently small \(t>0\) the exact
+minimum of each error in \eqref{sn:spiral-rate} is now
+\[
+                       \frac{L D_0 t}{2\delta}.
+\]
+
+Indeed for either error tending to zero the target sites
+converge to the reference set up to relabelling, using
+Lemma~\ref{fr:forget} for the network error.
+The same compactness and uniqueness argument as for the
+spiral fixes all block incidences and directions locally.
+Each target scale is near its reference value, and there
+are \(5n+1\) distinct target sites. The single lowered
+penultimate entry must coalesce under \(h\) with the
+unchanged entries at that reference level, by proximity
+and divisibility of the positive multiplicities by five.
+Consequently all \(L\) outer scales are equal, including
+when \(p=2\). The innermost scale is at most \(\delta-t\), so
+\eqref{sn:lock-iterated} bounds each outer scale by
+\(1-t/\delta\).
+
+The source has diameter at least \(LD_0\) between
+\(-(L-1)p_5\) and \(p_5\). The target set and tree have
+diameter at most \(LD_0(1-t/\delta)\), by summing the
+diameter bounds along the chain and using the first
+spiral block's bound for the whole spiral.
+This proves the lower estimate. For attainment use the
+homothety of the reference assembly about
+\((2-L)p_5/2\) with factor \(1-t/\delta\), with the same
+\(h\) as in Theorem~\ref{sn:spiral}. The reference assembly
+is inside the ball of radius \(LD_0/2\) about this centre,
+by the individual midpoint balls. As before the shortened
+last block need only be translated by the motion of its
+joint. This proves the claim and gives
+\(C\ge16 LD_0 a^{1-p}/\alpha\).
+\end{proof}

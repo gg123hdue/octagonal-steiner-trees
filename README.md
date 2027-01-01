@@ -1,6 +1,25 @@
 # Octagonal Steiner trees
 
-Six anonymous preprints on the Steiner problem in the regular octagonal norm.
+## Signed preprints
+
+Siyuan Huang · The Chinese University of Hong Kong
+
+| Paper | Current signed manuscript | Pages | Reproducibility materials |
+| --- | --- | ---: | --- |
+| 01 | [Octagonal Steiner trees and the four-point conjecture](Signed/01-Octagonal-Chains.pdf) | 25 | [Exact checks and TeX](Signed/Sources/01-Chains/) · [Lean](Lean/Lean-Four-Six/) |
+| 02 | [The Steiner ratio of the regular octagonal plane and all equality networks](Signed/02-Octagonal-Ratio.pdf) | 103 | [Code and TeX](Signed/Sources/02-Ratio/) · [Lean 4 proof index](Signed/Proof-index.md) · [Kernel verification](Signed/Kernel/report.json) |
+
+The [signed release](Signed/README.md) includes the formal proof of the
+sharp ratio $(7+\sqrt{2})/10$, its equality criterion and a separate
+unit-diagram supplement. The independent kernel checked 60,873 declarations
+in the export of the 627 named targets of Paper 02, checkpoint 36.
+The release guide distinguishes formal statements from finite computations
+and provides commands to reproduce both.
+
+## Earlier anonymous collection
+
+These six PDFs and their supporting files preserve the earlier versions.
+The links and commands below refer to that collection.
 
 | No. | Manuscript (PDF) | Pages |
 | ---: | --- | ---: |
@@ -11,7 +30,7 @@ Six anonymous preprints on the Steiner problem in the regular octagonal norm.
 | 05 | [Counting shortest networks at equality in the regular octagonal plane](05-Octagonal-Counts.pdf) | 13 |
 | 06 | [Multiplicity and flexibility of octagonal Steiner minima with prescribed spanning lengths](06-Plane-Minimizers.pdf) | 47 |
 
-## Code, certificates and proofs
+### Code, certificates and proofs
 
 | Paper | Programs and data | LaTeX entry point | Lean 4 supplement |
 | --- | --- | --- | --- |
@@ -24,7 +43,7 @@ Six anonymous preprints on the Steiner problem in the regular octagonal norm.
 
 Each directory has a README. Source files are available for browsing, and the adjacent ZIP contains the same files for isolated replay. See [verification scope](Verification.md) for the distinction between geometric arguments, finite checks and formal proofs. Paper 06 cites earlier geometric notes that are outside this code release. The papers describe the contributions of OpenAI Codex.
 
-## Reproduce the results
+### Reproduce the earlier results
 
 From the repository root, use Python 3.11 or later with assertions enabled. Check file integrity, then run the exact tests for the first paper with the standard library.
 

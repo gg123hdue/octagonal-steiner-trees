@@ -1,0 +1,354 @@
+\section{Regular trees and their variations}
+
+A regular tree is embedded in the disk, develops edge by edge to straight segments,
+has positive edges, leaves exactly at the marks and all other
+vertices trivalent, and meets the boundary only at its leaves.
+On the disk the entire tree need not develop injectively. In the plane omit the boundary requirement. A uniform tree has
+alternating junction signs and, at each positive junction, the
+following three outgoing \(N\)-unit directions in a single common
+frame up to a symmetry of \(N\),
+\begin{equation}\label{ord:directions}
+ e_0=(1,0),\qquad e_1=(-u,u),\qquad
+ e_2=(-\lambda u,-1+(1-u)\lambda),\qquad 0\le\lambda\le1 .
+\end{equation}
+Negative junctions have the negatives of these directions.
+The indices are called colours. The systems at the two endpoints
+of the parameter interval are called pure. All others are mixed.
+
+
+Use two separate applications of the smooth norms
+\[
+ G_j(v)=\left(\sum_{a\in E}|a\cdot v|^{2j}\right)^{1/(2j)},
+ \qquad
+ E=\{(1,q),(1,-q),(q,1),(-q,1)\}.
+\]
+The norms \(G_j\) are smooth away from zero and strictly convex,
+and \(N\le G_j\le\kappa_j N\) with \(\kappa_j=4^{1/(2j)}\to1\).
+These comparisons pass to intrinsic paths, distances and bottlenecks.
+
+For selecting directions we first minimize in these norms
+at fixed sites and then pass to \(N\). For the rank argument
+we smooth only the comparison between labels. Its competing
+network is always measured in \(N\). The smoothing index
+used to select a tree is sent to infinity on each fixed
+disk before we vary the comparison index.
+
+\begin{lemma}[Selection and internal collapse]\label{ord:select}
+On a positive disk with \(m\ge3\), suppose no minimizing
+\(N\)-tree meets a label except at its leaves. Some
+minimum is regular and uniform, or there are four terminal
+arms on a single cross of perpendicular lines in compass
+directions.
+
+More generally take an \(N\)-minimum with the signed
+trivalent description above allowing zero internal edges,
+with positive terminal arms and no label in its interior.
+Either all edges are positive or the contraction is the
+four-terminal cross. In particular a cross with an
+additional junction anywhere beyond one arm is excluded.
+\end{lemma}
+\begin{proof}
+First fix the disk and minimize with lengths measured
+by \(G_j\). Eventually no such minimum meets a label in the
+interior of the tree. Otherwise fix a label and a division
+of the branches there along a subsequence. Each part leads
+to a mark different from that label. Include the label
+in each of the two groups of marks. The two \(N\)-minima for these groups sum to at
+least the full \(N\)-minimum by gluing, and to at most
+\(\kappa_j\) times it by comparing with the two parts
+of the smooth minimum. Let \(j\) tend to infinity and glue
+minimizers for the two groups. Both have positive lengths leading away
+from the label, since these other marks are distinct from it.
+Any positive circuit or redundant positive branch would allow
+shortening. This would give an interior label in a reduced
+\(N\)-minimum, contrary to hypothesis.
+
+In the smooth minimum all edges are straight away from labels
+by local shortening in plane or boundary half-plane charts.
+At a free junction let \(w_i\) be outgoing unit vectors for
+\(G_j\) and \(f_i=\nabla G_j(w_i)\).
+Connecting two short arms first at a displaced point and
+returning to the junction by a short segment gives, to first
+order in the displacement,
+\[
+                  G_j(z)\ge (f_i+f_k)\cdot z
+\]
+for \(z\) in the nonnegative cone of \(w_i,w_k\), including
+in a half-plane. Use \(z=w_k\) to get \(f_i\cdot w_k\le0\).
+Equality is impossible by differentiating at \(s=0^+\) along
+\(z=w_k+s w_i\), where the right side has derivative one
+greater. Three rays cannot lie in a closed half-plane. For
+opposite extremes the middle functional cannot be negative on
+both, and otherwise the middle ray is a nonnegative combination
+of the extremes. Among four cyclic rays, some three lie in a
+closed half-plane by averaging sums of two successive gaps.
+The junctions are therefore interior and trivalent, with
+balanced forces \(f_0+f_1+f_2=0\) by free variation.
+An open straight arm cannot touch an open boundary edge unless
+it continues along that boundary to a label or a boundary
+junction. An edge with both ends leaves would be the whole
+tree. These facts exclude every extra boundary contact.
+
+In a centrally symmetric strictly convex planar ball, prescribing
+one of three unit vectors summing to zero determines the others
+up to interchange. Chord lengths parallel to the prescribed
+unit vector are even and concave functions of transverse height.
+The central length is two in those units and the extreme
+length is zero, so there is a unique chord of length one on
+each side. The opposite chords give the same unordered pair.
+Smoothness makes the dual ball strictly convex, since a
+nontrivial boundary segment there would give distinct
+supports at one primal direction. Primal strict convexity
+makes the primal unit vector for a given support unique. Propagation over the tree now gives one triple of
+directions and its negative, with alternating signs.
+
+Take limits with fixed topology, signs and colours. Each edge
+uses finitely many face intervals, bounded by the face count
+after shortcutting repeated faces. Compactness gives convergent
+itineraries and crossing parameters. The developed steps of
+each edge remain collinear and consistently directed. The
+limiting network has minimum length by norm comparison.
+Normalize edge directions before taking limits, even
+on edges tending to zero. If \(w_j\) is a \(G_j\)-unit ray
+and \(f_j\) its support, then \(N(w_j)\to1\),
+\(f_j\cdot w_j=1\) and \(f_j\cdot z\le\kappa_j N(z)\)
+for all \(z\). Thus the limiting unit forces belong to the boundary of
+\(D=\{f:N^*(f)\le1\}\), where \(N^*\) is the dual norm,
+and balance and support the limiting unit directions, including
+the assigned directions of edges tending to zero.
+
+Explicitly \(N\) is the maximum of the linear forms
+from \(E\cup(-E)\), so \(D=\operatorname{conv}(E\cup(-E))\)
+and
+\[
+       N^*(a,b)=\max\{|a|,|b|,(|a|+|b|)/r\}.
+\]
+The same chord uniqueness at width one works for \(D\).
+Every side has length \(2q<1\) in \(N^*\), and concavity
+with central width two forbids repeated widths one at positive
+heights. If a force is a vertex, take it to \((-q,-1)\)
+by a symmetry. The resulting triple is
+\begin{equation}\label{ord:forces}
+   (1,q^2),\qquad (r-2,2q),\qquad (-q,-1),
+\end{equation}
+by substitution and uniqueness. Its supported directions are
+exactly those of \eqref{ord:directions}. If all three forces
+are in relative interiors of sides, their primal directions
+are multiples of \(45^\circ\). Two consecutive forces make an
+angle strictly greater than \(90^\circ\) since each Euclidean
+length is at least one and \(D\) has radius less than \(\sqrt2\).
+Their cyclic gaps are less than \(180^\circ\) by balance.
+Each deviates from its normal by at most \(22.5^\circ\).
+Thus the normal gaps are \(90,135,135\) or \(90,90,180\)
+degrees. The second option has normals east, west and north
+up to symmetry, giving vertical force sum at least \(1-2q>0\).
+The first is a pure system.
+
+It remains to check vanishing edges. The following local
+argument uses only minimality and the signed directions
+at the limiting placement. The map after contraction is
+injective in the intrinsic space by the circuit argument
+above. In particular the outgoing positive branches
+of a contracted component remain distinct. The same argument
+also applies to the union of the two parts in the first
+paragraph of this proof. Distinct
+sheets with identical developed coordinates are never identified
+on a positive disk.
+A zero terminal arm would contract
+a cluster of \(k\ge1\) trivalent junctions into its terminal.
+Distinct terminals have positive intrinsic distance. The remaining
+\(k+1\) positive arms would put that terminal in the interior
+of a minimum. A cluster of \(k\ge2\) junctions with only
+internal zero edges has \(k+2\) positive arms. No two can
+repeat a ray since deleting a repeated initial segment shortens
+the network. All local comparisons below take place at a
+nonlabel in a plane or half-plane chart.
+
+\input{BridgeDirections}
+\input{BridgeCrossGap}
+
+\subsection{Motions and active arcs}
+
+\begin{lemma}\label{ord:motion}
+On a positive disk of \(n\) labels with \(m\ge3\) marks,
+one fixed at zero,
+a regular uniform tree admits a linear space \(W\) of label
+velocities of dimension at least \(2n-4\), or at least
+\(2n-3\) if mixed. Along every sufficiently small two-sided
+linear motion in this space the varied disk admits a tree of
+the same length, topology and colours.
+\end{lemma}
+\begin{proof}
+Small changes satisfying the developed tree equations still lift.
+Take interior charts at the junctions and a finite chain of
+overlapping interior charts along the middle of each edge.
+At a leaf the incident ray is strictly inside the actual fan
+sector, using its chosen lift even if the fan winds more than
+once. Under small changes inverses on a face or across an
+interior edge still agree on the overlapping neighbourhoods.
+Equivalently in a small leaf fan use the lifted angle of the
+ray between the two boundary rays, allowing moves across
+interior spokes. The resulting segments connect the varied
+junctions and leaves through the same neighbourhoods. Compact
+disjoint portions stay apart and incident rays stay distinct.
+
+Fix the directions first. The \(2m-3\) edge lengths map linearly
+and injectively to \(2m-2\) relative leaf coordinates. Root at
+a leaf. If all leaves have zero velocity, a junction with two
+stationary children is stationary by their nonparallel rays.
+Induction toward the root proves injectivity. Fixing the sum
+of lengths costs one dimension and free labels add \(2(n-m)\).
+
+For a mixed tree work in the frame of \eqref{ord:directions}
+and write \(J(s,t)=(-t,s)\). Put
+\[
+ g_c(\lambda)=a_c Je_c,\qquad
+ (a_0,a_1,a_2)=
+ \left(1+q\lambda,\frac{1-(1-u)\lambda}{u},1\right).
+\]
+These three vectors are affine in \(\lambda\) and sum to zero.
+Pair each leaf position with the \(g_c\) signed according
+to the outgoing arm from its junction. Denote the sum by
+\(L_\lambda(p)\). On a placement from edge lengths \(l_e\)
+and parameter \(\mu\), cancellation at junctions gives
+\[
+       L_\lambda(p)=-u(\mu-\lambda)
+                   \sum_{e\ \text{of colour }2}l_e .
+\]
+Indeed the first two colours contribute zero, and the last
+uses \(\det(e_2(\lambda),e_2(\mu))=-u(\mu-\lambda)\).
+Since at least one junction is present, colour two
+occurs with positive total length. Consequently the root
+in \(\lambda\) is simple, and remains
+in \((0,1)\) for all nearby leaf positions. For each fixed
+parameter the image of the length map equals the kernel of
+this nonzero functional by dimension. A fixed nonsingular
+minor gives continuously varying positive lengths at that root.
+The total length is linear in the leaf positions by the same
+cancellation with the constant supports \eqref{ord:forces}.
+Imposing constancy of this linear function proves the
+extra dimension.
+\end{proof}
+
+For the outer comparison norm \(G=G_j\), call a pair of
+distinct labels active if \(d_G(i,j)=b_G(i,j)\).
+A shortest path of an active pair contains no third label in
+its open part. Such a label would lower its bottleneck by the
+two shorter subpaths. Hence the path is a straight lift, with
+\(d_G(i,j)=G(p_i-p_j)\). An open boundary contact forces the
+path to follow a boundary side. Choose one shortest arc for each active unordered pair,
+using the boundary side when available. The arcs are considered
+in the abstract disk. No claim about noncrossing of their
+developed images is needed.
+
+At an interior transverse intersection of two active arcs take
+a shortest endpoint portion of length \(a\) among the four.
+The other arc has portions \(b,c\) with \(a\le b,c\).
+From the selected endpoint one can reach the two ends of that
+arc at costs strictly below \(a+b,a+c\) respectively, by
+rounding the corner using strict convexity in an interior
+chart. Both costs are strictly below \(b+c\), contradicting
+activity. Collinear overlaps continue uniquely at nonlabels
+and must coincide or encounter a third label. Thus the active
+arcs do not cross. Include any missing boundary edges.
+This introduces no parallel edge, since two labels on
+the same boundary side admit the side as a shortest
+path. The resulting simple graph on the disk is outerplanar
+and has at most \(2n-3\) edges. Every edge of any label MST
+is active, since an edge of higher cost than its bottleneck
+can be replaced across its cut. The minimax paths on the active
+graph therefore give the entire bottleneck matrix.
+
+The restriction to the strictly convex comparison norm here is
+essential. In the \(N\)-plane let \(a=(1,0)\), \(b=(u,u)\)
+and take the four sites \(\pm a,\pm b\). The two short sides
+have length \(2q\) and each of the four other pairs has length
+two. Each of the latter can complete the two short sides to a
+minimum spanning tree, including both crossing diagonals as
+alternative choices. In contrast, with \(p=2j\) one has
+\[
+ G_j(a+b)^p=2^p+2r^p<2^p(2+2q^p)=G_j(2a)^p=G_j(2b)^p,
+ \quad G_j(a-b)=qG_j(a+b).
+\]
+The limiting argument retains one fixed triangulation along
+a subsequence. Extra active pairs for \(N\) are harmless.
+
+When the edge count is \(2n-3\), all boundary edges occur and
+the abstract regions are triangles. Each has its two greatest
+lengths equal by the ultrametric inequality, and every side
+has positive length. The developed vertices cannot be collinear
+by the strict triangle inequalities. The triangular region maps
+homeomorphically onto its developed triangle. Indeed the
+interior map is locally planar. A nonconstant linear functional
+takes its maximum on the boundary, so the image lies in the
+closed triangle. Its interior image is open and relatively
+closed in the open triangle by compactness and the boundary
+map, hence fills it. Subdivision along the old and new edges
+and cancellation of internal directed area terms show that
+the total positive area equals the area of the developed
+triangle. Two interior preimages would give a doubly covered
+open subset, which is impossible. Thus the new triangulation
+preserves the development and intrinsic costs in \emph{every}
+norm.
+
+
+\begin{lemma}[Varying all comparison levels]\label{eq:rank}
+On a positive disk with \(m\ge3\) marks and a regular
+uniform tree of cost one, consider \(G=G_j\) and the objective
+\[
+         \alpha M_G(X,A)+\epsilon D_G,\qquad \epsilon\ge0.
+\]
+Here \(D_G\) is any function admitting a local affine
+lower support along the motions of
+Lemma~\ref{ord:motion}, or the least bottleneck over a
+nonempty fixed set of pairs. In the latter case assume
+the tested set omits every boundary pair consisting of
+one marked and one unmarked label.
+Suppose there is a local maximum under these motions,
+with ties broken by maximizing the sum of squared label
+radii at fixed first mark. Then the tree is pure, all
+labels are marked and the active arcs triangulate the
+disk with one common \(G\)-length.
+\end{lemma}
+\begin{proof}
+For every distinct positive bottleneck level \(l\) on
+\emph{all} labels introduce an independent real
+\(\eta_l\). For \(v\in W\) of Lemma~\ref{ord:motion}
+impose on each active pair \(i,h\) the row
+\[
+       \nabla G(p_i-p_h)\cdot(v_i-v_h)=\eta_{b_G(i,h)} .
+\]
+In a kernel motion reparametrize the old levels by
+\(l+t\eta_l\). Both signs of sufficiently small \(t\)
+preserve level order and hence the ultrametric property.
+The new distances dominate the reparametrized array.
+For active pairs use displacement and convexity at the
+old straight lift, and for the others use strict slack.
+The new bottlenecks thus dominate the array as well.
+
+On this array the marked spanning sum is affine because
+the number of mergers at each old level is fixed. A
+minimum over tested bottlenecks is likewise a fixed
+level. The actual objective therefore has an affine
+minorant exact at zero. Two-sided maximality makes the
+minorant and the actual objective constant locally. The
+tie breaker forces \(v=0\) by summing squared radii at
+opposite times. Every \(\eta_l\) then vanishes since
+every level occurs on an active edge.
+
+For \(k\) levels and \(e\) active pairs we obtain
+\[
+             2n-4+k\le\dim W+k\le e\le2n-3 .
+\]
+This forces \(k=1\), purity by the extra dimension for
+a mixed tree, and a triangulation. If any label is free,
+omit the row of a boundary edge joining a free label to
+a mark. A nonzero kernel vector now exists. Every pair
+except the omitted one still has bottleneck at least
+\(l+t\eta_l\), since only one step can be shorter.
+Indeed a chain witnessing a smaller bottleneck could
+use only that pair and repetitions. All marked pairs and
+every tested pair retain the bound. The affine minorant
+and tie breaker again force \(v=0\). At least one active
+row remains to force \(\eta_l=0\), a contradiction.
+\end{proof}
